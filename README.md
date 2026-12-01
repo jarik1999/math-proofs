@@ -1,5 +1,9 @@
 # Math proofs
 
+## Subsets avoiding a pair sum determined by their size
+
+For every fixed integer $c$, the number of subsets $S\subseteq\{1,\ldots,n\}$ in which no two distinct members sum to $|S|+c$ has a rational generating function in $n$. This answers The Omega Institute’s follow-up to OEIS A367400. The first public proof we located for all integer shifts appeared in this repository on 1 December 2026 at 15:16:21 UTC. The paper gives an explicit denominator, and the Lean audit checks the statement directly on the counted subsets. [Two-page proof](proofs/shifted-pair-sums/shifted-pair-sums.pdf) · [Lean source and reproduction](proofs/shifted-pair-sums/README.md) · [Dated priority record and earlier cases](proofs/shifted-pair-sums/PRIOR-WORK.md)
+
 ## MathOverflow 516653 · Integer solutions of a six-term exponential equation
 
 For integers $a,b,c\ge2$, the equation $a^c+c^b-b^a=c^a-b^c+a^b$ holds exactly when $a=c$. This settles the question of distinct solutions and gives an explicit sequence of moduli detecting every unequal pair. The argument and the original signed equation have been verified in Lean. [Original question](https://mathoverflow.net/questions/516653) · [Readable proof](proofs/mo-516653/README.md) · [Lean source](proofs/mo-516653.lean) · [Verification record](proofs/mo-516653/verification.json)

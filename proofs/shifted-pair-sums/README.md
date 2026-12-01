@@ -10,6 +10,8 @@ $$
 
 The proof splits the subsets of $\{1,\ldots,n+1\}$ by whether they contain $n+1$. Removing $n+1$ raises the shift by one. A pair involving the removed element can interfere only when $n\le 2c$. Beyond that point $a_c(n+1)=a_c(n)+a_{c+1}(n)$. This finite boundary supplies a polynomial correction, so the known formula at $c=0$ propagates in both directions. The two-page paper proves the boundary estimate and derives the zero-shift formula from the subset count. [Read the paper (PDF)](shifted-pair-sums.pdf) · [LaTeX source](shifted-pair-sums.tex) · [Earlier results and scope of the search](PRIOR-WORK.md)
 
+The first public proof we located for all integer shifts is the one in this repository. GitHub recorded it on 1 December 2026 at 15:16:21 UTC. The priority record gives the dated source of the question, earlier special cases, and the results of a second search using OEIS terms and equivalent formulations. [First proof commit](https://github.com/jarik1999/math-proofs/commit/a0348ddcf7fd2f92dbd3f48b367571911fa26ca9) · [Priority record](PRIOR-WORK.md#first-public-proof-located-for-the-all-shifts-theorem)
+
 ## Lean verification
 
 The package pins Lean 4.33.1 and Mathlib. From this directory, run the following commands with the Lean toolchain manager installed.
