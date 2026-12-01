@@ -1,0 +1,8 @@
+import ContinuantPeriods
+
+#print axioms ContinuantPeriods.full_least_period
+#print axioms ContinuantPeriods.even_least_period
+#print axioms ContinuantPeriods.modulus_dvd_four_mul_even_period
+#print axioms ContinuantPeriods.even_modulus_period_iff
+#print axioms ContinuantPeriods.index_reduction
+#print axioms ContinuantPeriods.large_output

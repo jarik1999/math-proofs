@@ -1,0 +1,105 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=27mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\hypersetup{pdftitle={The least periods of A001040 modulo an integer}}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak\smallskip}
+\begin{document}
+{\small MathOverflow 487169 \hfill 1 December 2026}
+
+\smallskip
+{\LARGE\bfseries The least periods of A001040\\[2pt] modulo an integer\par}
+\medskip
+Start with $a_0=0$, $a_1=1$, and form each new term by the rule
+\[
+        a_{j+1}=j a_j+a_{j-1}\qquad(j\geq 1).
+\]
+The sequence begins $0,1,1,3,10,43,225,\ldots$. For a positive integer $N$,
+reduce each term to its remainder on division by $N$. A positive integer $t$
+is a \emph{period} if the remainders at $j$ and $j+t$ agree for every $j\geq0$.
+For example, modulo $3$ the block $0,1,1$ repeats from the start.
+
+\textbf{Theorem.} The least period of $(a_j)$ modulo $N$ is either $N$ or
+$2N$. For odd $N$, the even-indexed sequence $(a_{2j})$ has least period
+exactly $N$. For even $N$, the full sequence has least period $N$ if
+$8\mid N$ and $2N$ otherwise.
+
+\heading{Reflection gives a period}
+Set $a_{-j}=a_j$ for $j\geq1$. The recurrence still works at every integer
+index. At $-j$ it reads $a_{j-1}=-j a_j+a_{j+1}$, and at zero it reads
+$a_1=a_{-1}$. In what follows $\equiv$ means equality of remainders modulo $N$.
+
+Suppose an integer $c$ satisfies $2c\equiv0$ and $c a_c\equiv0$. Consider
+$u_i=a_{c+i}$ and $w_i=a_{c-i}$. Their values at $i=0$ coincide, and
+$a_{c+1}\equiv a_{c-1}$ by the recurrence at $c$. For $i\geq1$,
+\[
+ u_{i+1}=(c+i)u_i+u_{i-1},\qquad
+ w_{i+1}=-(c-i)w_i+w_{i-1}.
+\]
+The two coefficients of the middle term differ by $2c$. Induction gives
+$a_{c+i}\equiv a_{c-i}$ for all $i\geq0$, and exchanging the sides gives the
+same equality for negative $i$. Taking $i=c+j$ gives
+$a_{2c+j}\equiv a_{-j}=a_j$ for every integer $j$.
+
+Both conditions hold at $c=N$, so $2N$ is a period. Conversely, any period
+$t>0$ repeats the first three residues at positions $t,t+1,t+2$.
+The recurrence there gives
+\[
+       1\equiv a_{t+2}=(t+1)a_{t+1}+a_t\equiv t+1.
+\]
+Thus $N\mid t$. The least positive period is at most $2N$, so it is $N$ or $2N$.
+
+\newpage
+\heading{Three even terms force the odd-modulus answer}
+Let $b_j=a_{2j}$. The period $2N$ for $a$ gives period $N$ for $b$, including
+at signed indices. If $t$ is any period of $b$ for $j\geq0$, the equality
+$b_{j+t}\equiv b_j$ also holds for $j<0$. Indeed, add the same sufficiently
+large multiple of $N$ to both subscripts and use the equality at the resulting
+nonnegative indices.
+
+At $j=-1,0,1$ the terms of $b$ are $1,0,1$. Translate them by $t$ and put
+$c=2t$. Then
+\[
+       a_{c-2}\equiv1,\qquad a_c\equiv0,\qquad a_{c+2}\equiv1.
+\]
+The recurrence at $c$ gives $a_{c+1}\equiv a_{c-1}$. Write $y$ for their
+common remainder. The recurrences at $c-1$ and $c+1$ give
+\[
+       (c-1)y\equiv -1,\qquad (c+1)y\equiv 1.
+\]
+Multiplying the first by $c+1$ and the second by $c-1$ gives the same left
+side, so $-(c+1)\equiv c-1$. Hence $N\mid 2c=4t$. For odd $N$ this implies
+$N\mid t$. Since $N$ itself is a period of $b$, it is the least one. The
+argument includes $N=1$.
+
+\heading{Which full period occurs for even moduli?}
+Write $N=2k$. If $k a_k\equiv0$, reflection at $c=k$ gives period $2k$.
+Conversely, if $2k$ is a period, then
+$a_{k+1}\equiv a_{1-k}=a_{k-1}$. Here the signed shift is justified as above,
+using the known period $2N$ of $a$. The recurrence at $k$ gives $k a_k\equiv0$.
+Thus $N$ is a period exactly when $2k$ divides $k a_k$, or equivalently when
+$a_k$ is even. Modulo $2$ the known period $4$ repeats the first four residues
+$0,1,1,1$. Hence $a_k$ is even precisely when $4\mid k$, which is equivalent to
+$8\mid N$. This proves the refinement.
+
+\heading{Computing a residue}
+For fixed $N$, build a table of the first $2N$ residues in $O(N)$ modular
+recurrence steps. Given $m$ in binary, reduce $m$ modulo $2N$ while reading its
+bits, then look up the answer. With $N$ fixed this costs $O_N(\log(m+2))$ bit
+operations per query. If $N$ also varies, output size alone precludes a bit
+bound polynomial in $\log(m+2)$ alone. Indeed $a_2=1$ and
+$a_{j+3}\geq2a_{j+2}$ for $j\geq0$, so $a_m\geq2^{m-2}$ for $m\geq2$.
+Taking $N=a_m+1$ makes the output $a_m$ itself, with at least $m-1$ bits.
+
+\medskip\hrule\smallskip
+{\small The two conjectures were posed by \href{https://mathoverflow.net/questions/487169}{joro on MathOverflow}
+in 2025. The signed-index symmetry was recorded by Michael Somos in
+\href{https://oeis.org/A001040}{OEIS A001040} in 2005. For earlier return
+congruences and periods of related recurrences, see
+\href{https://doi.org/10.2307/2370436}{D.\ N.\ Lehmer (1918), \S XIV}, and
+\href{https://doi.org/10.1016/j.laa.2008.04.021}{C.\ Elsner and T.\ Komatsu (2008)}.}
+\end{document}
