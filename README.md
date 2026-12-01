@@ -1,5 +1,9 @@
 # Math proofs
 
+## MathOverflow 487169 · The least periods of A001040
+
+For every positive modulus $N$, the sequence defined by $a_0=0$, $a_1=1$ and $a_{j+1}=j a_j+a_{j-1}$ has least period $N$ or $2N$. For odd $N$, its even-indexed terms have least period exactly $N$. For even $N$, the full period is $N$ exactly when $8$ divides $N$. [Two-page proof](proofs/mo-487169/periods.pdf) · [Lean and reproduction instructions](proofs/mo-487169/README.md) · [Prior work](proofs/mo-487169/PRIOR-WORK.md) · [Verification record](proofs/mo-487169/verification.json)
+
 ## Subsets avoiding a pair sum determined by their size
 
 For every fixed integer $c$, the number of subsets $S\subseteq\{1,\ldots,n\}$ in which no two distinct members sum to $|S|+c$ has a rational generating function in $n$. This answers The Omega Institute’s follow-up to OEIS A367400. The first public proof we located for all integer shifts appeared in this repository on 1 December 2026 at 15:16:21 UTC. The paper gives an explicit denominator, and the Lean audit checks the statement directly on the counted subsets. [Two-page proof](proofs/shifted-pair-sums/shifted-pair-sums.pdf) · [Lean source and reproduction](proofs/shifted-pair-sums/README.md) · [Dated priority record and earlier cases](proofs/shifted-pair-sums/PRIOR-WORK.md)

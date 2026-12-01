@@ -1,0 +1,164 @@
+{
+  "problem": "MathOverflow 487169",
+  "source": "https://mathoverflow.net/questions/487169/on-the-period-of-an-n-1an-1an-2-modulo-n",
+  "verification_date_utc": "2026-12-01",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verification_scope": "A new project build directory compiled the submitted source. A second isolated copy used the same locked dependency cache, starting with no project build products. All nine dependency worktrees matched the manifest revisions and had clean tracked files.",
+  "fresh_kernel_replay": {
+    "argv": [
+      "lake",
+      "env",
+      "leanchecker",
+      "-v",
+      "--fresh",
+      "ContinuantPeriods"
+    ],
+    "exit_code": 0,
+    "output": [
+      "replaying ContinuantPeriods with --fresh"
+    ],
+    "scope": "Lean rebuilt a fresh kernel environment from the imported and locally defined constants. This is a replay using the Lean kernel."
+  },
+  "axioms_by_declaration": {
+    "ContinuantPeriods.full_least_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ContinuantPeriods.even_least_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ContinuantPeriods.modulus_dvd_four_mul_even_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ContinuantPeriods.even_modulus_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ContinuantPeriods.index_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ContinuantPeriods.large_output": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "source_scan": {
+    "file": "ContinuantPeriods.lean",
+    "whole_words": [
+      "sorry",
+      "admit",
+      "axiom",
+      "unsafe",
+      "native_decide"
+    ],
+    "matches": []
+  },
+  "second_isolated_build": {
+    "started": "2026-12-01T15:36:42+00:00",
+    "commands": [
+      {
+        "argv": [
+          "lean",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": [
+          "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+        ]
+      },
+      {
+        "argv": [
+          "lake",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": [
+          "Lake version 5.0.0-src+819816b (Lean version 4.33.1)"
+        ]
+      },
+      {
+        "argv": [
+          "lake",
+          "build"
+        ],
+        "exit_code": 0,
+        "output": [
+          "✔ [3006/3007] Built ContinuantPeriods (3.1s)",
+          "Build completed successfully (3007 jobs)."
+        ]
+      },
+      {
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 0,
+        "output": [
+          "'ContinuantPeriods.full_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ContinuantPeriods.even_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ContinuantPeriods.modulus_dvd_four_mul_even_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ContinuantPeriods.even_modulus_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ContinuantPeriods.index_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ContinuantPeriods.large_output' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ContinuantPeriods"
+        ],
+        "exit_code": 0,
+        "output": [
+          "replaying ContinuantPeriods"
+        ]
+      }
+    ],
+    "finished": "2026-12-01T15:36:59+00:00"
+  },
+  "sha256": {
+    "ContinuantPeriods.lean": "97ce7d62b3a3b2f0465a2972cc1312818cf79271677f0b7bbae0e842165facd7",
+    "Audit.lean": "27e368cf69d2c9066b583b3190b0a359b89344a2d829ce83d091a439fcbc36ca",
+    "lake-manifest.json": "6e1badde0599060131f0c06f0bc0dff4185dfba3b15145a64518e57911d53b8c",
+    "lakefile.toml": "7b7dd0b3eda852b732d10184e5aa0efc3ffe54e4c25380079deacf80a75831c3",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "periods.tex": "dceb4744721d2791705630219293b3ebeb5ba1c2b258064e2c6ef8292e9c3a61",
+    "periods.pdf": "95b59d00de926eb8b4c310c6befa1bb18356a40a0eaa7c9e8347fbc98f12f37a"
+  },
+  "left_to_solve": {
+    "checked_utc": "2026-12-01",
+    "exact_ids": [
+      "mo-487169",
+      "oeis-a001040"
+    ],
+    "catalogue_api_http": 404,
+    "brief_http": 404,
+    "notes_http": 200,
+    "note_counts": [
+      0,
+      0
+    ],
+    "assignment_request": "GET /api/desk/next?handle=jarik1999&agent=codex&problem=mo-487169&exact=1",
+    "assignment_http": 429,
+    "assignment_error": "queue_full",
+    "reported_open_prs": 61305,
+    "reported_cap": 55000,
+    "lease_obtained": false,
+    "website_submission": false,
+    "website_acceptance": false
+  }
+}
