@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-12-01T15:15:48+00:00",
+  "scope": "Local Lean kernel verification of the finite-subset counting theorem for every integer shift.",
+  "environment": {
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "setup": "Fresh extraction of the indexed sources. All local modules were rebuilt. Dependency build artifacts were reused, and every dependency commit was compared with lake-manifest.json."
+  },
+  "commands": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "result": "Build completed successfully (3037 jobs).",
+      "style_warnings": [
+        "ShiftedPairSums/Unshifted.lean:405",
+        "ShiftedPairSums/Unshifted.lean:436",
+        "ShiftedPairSums/Unshifted.lean:445",
+        "ShiftedPairSums/Unshifted.lean:661",
+        "ShiftedPairSums/Unshifted.lean:702",
+        "ShiftedPairSums/Unshifted.lean:816",
+        "ShiftedPairSums/Unshifted.lean:818",
+        "ShiftedPairSums/Unshifted.lean:873",
+        "ShiftedPairSums/Unshifted.lean:874"
+      ]
+    },
+    {
+      "command": "lake env lean Audit.lean",
+      "exit_code": 0,
+      "audited_axioms": {
+        "shifted_subset_rationality_audit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ShiftedPairSums.all_integer_shifts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ShiftedPairSums.denominator_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ShiftedPairSums.count_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "D5.S3.Combinatorics.CardinalitySumAvoidingSubsets.result": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "command": "lake env leanchecker -v ShiftedPairSums Audit",
+      "exit_code": 0,
+      "modules_replayed": [
+        "Audit",
+        "ShiftedPairSums",
+        "ShiftedPairSums.Unshifted"
+      ]
+    }
+  ],
+  "sha256": {
+    "Audit.lean": "caf5992900eafa23ff99b17f400e43320a6ddf754cc4f2ea542c0c29c16c7cf5",
+    "ShiftedPairSums.lean": "d9c01fddba3481bc85bc88dce1c782f36762f70a2e722a8ecdc15dec14de8b95",
+    "ShiftedPairSums/Unshifted.lean": "12e38f26de00db1092f4e40f1d6720886da1900410a66530142967b44dd0d680",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "78ea1c18cab0af9876274d2ceff4cbceeea6b4f87665eb9c7546756809f17b6e",
+    "lake-manifest.json": "3c713f5241226a7d2d6d0569920c2e974cf8be24928e700b301dc7ccb8730350",
+    "shifted-pair-sums.tex": "1728e5b21a5694b734d07882b25a359f858856519189a651cfb7cc6457dd0df7",
+    "shifted-pair-sums.pdf": "452e300d90ac4335a6aec9eb6e9a2a8584d8e41125861d82d7c2c15f794037d9"
+  }
+}
