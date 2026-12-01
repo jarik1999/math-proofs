@@ -1,0 +1,33 @@
+{
+  "source": "https://mathoverflow.net/questions/518349",
+  "checked_utc": "2026-12-01T14:53:43Z",
+  "proof": "proofs/mo-518349.lean",
+  "sha256": "892a8a894c7a1cb5cd60ac701c1de64d8179ac7d950bfea18d5260a16ded5bf2",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_options": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "lean_exit_code": 0,
+  "axioms": {
+    "ModularProductGraph.diagonal_of_odd_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularProductGraph.bipartite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel_replay": {
+    "command": "leanchecker --verbose ModularProduct",
+    "module": "ModularProduct.olean, compiled from a byte-identical copy of the proof named ModularProduct.lean",
+    "mode": "Replay declarations added by the proof against the pinned imports",
+    "exit_code": 0
+  },
+  "verification_scope": "Local Lean kernel with the pinned Mathlib imports"
+}

@@ -1,5 +1,9 @@
 # Math proofs
 
+## MathOverflow 518349 · Loopless modular product graphs are bipartite
+
+Can two power congruences define a loopless graph with an odd cycle modulo some positive integer? The answer is **no for every modulus**, including prime powers and arbitrary composite moduli. Any odd closed walk forces a solution to the same congruences with identical endpoints. The proof and axiom audit are verified in Lean 4.33.1. [Original question](https://mathoverflow.net/questions/518349) · [Proof and reproduction instructions](proofs/mo-518349/README.md) · [Lean source](proofs/mo-518349.lean) · [Verification record](proofs/mo-518349/verification.json)
+
 ## OEIS A366417 · A squarefree coefficient identity
 
 Mats Granvik asked whether the weighted count A366450 agrees with the coefficient sequence A006571 at every squarefree index. The Lean proof and the two-page paper establish the identity at every squarefree index and determine the weighted count at every positive index. The same question is indexed as MathOverflow 456149 and Left to Solve problem oeis-a366417. [Lean proof](proofs/oeis-a366417.lean) · [Read the paper (PDF)](proofs/oeis-a366417/squarefree-coefficients.pdf) · [Editable LaTeX](proofs/oeis-a366417/squarefree-coefficients.tex)
