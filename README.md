@@ -10,7 +10,7 @@ For every fixed integer $c$, the number of subsets $S\subseteq\{1,\ldots,n\}$ in
 
 ## MathOverflow 516653 · Integer solutions of a six-term exponential equation
 
-For integers $a,b,c\ge2$, the equation $a^c+c^b-b^a=c^a-b^c+a^b$ holds exactly when $a=c$. This settles the question of distinct solutions and gives an explicit sequence of moduli detecting every unequal pair. The argument and the original signed equation have been verified in Lean. [Original question](https://mathoverflow.net/questions/516653) · [Readable proof](proofs/mo-516653/README.md) · [Lean source](proofs/mo-516653.lean) · [Verification record](proofs/mo-516653/verification.json)
+For integers $a,b,c\ge2$, the equation $a^c+c^b-b^a=c^a-b^c+a^b$ holds exactly when $a=c$. This settles the question of distinct solutions and gives an explicit sequence of moduli detecting every unequal pair. The argument and the original signed equation have been verified in Lean. [Two-page paper (PDF)](proofs/mo-516653/six-term-exponential-equation.pdf) · [Readable proof](proofs/mo-516653/README.md) · [Lean source](proofs/mo-516653.lean) · [Verification record](proofs/mo-516653/verification.json) · [Original question](https://mathoverflow.net/questions/516653)
 
 ## MathOverflow 518349 · Loopless modular product graphs are bipartite
 

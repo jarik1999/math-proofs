@@ -1,8 +1,8 @@
 {
   "source": "https://mathoverflow.net/questions/516653",
-  "checked_utc": "2026-12-01T15:18:48Z",
+  "checked_utc": "2026-12-01T15:54:05Z",
   "proof": "proofs/mo-516653.lean",
-  "sha256": "acfa502e766f2293885ca2854b3a042c27aeaae12e089a8a356261d65b9c7ffc",
+  "sha256": "fce14e675c45724d3329827abb9a20af0e6e64fb54de4dba8b98da347a268aff",
   "lean": "4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "dependency_checkout": "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -53,7 +53,58 @@
     "command": "leanchecker --verbose SixPowers",
     "module": "SixPowers.olean, compiled from a byte-identical copy of the proof named SixPowers.lean",
     "mode": "Replay declarations added by the proof against the pinned imports",
-    "exit_code": 0
+    "exit_code": 0,
+    "fresh_command": "leanchecker --fresh --verbose SixPowers",
+    "fresh_exit_code": 0,
+    "fresh_mode": "Replay all imported and newly defined constants into a fresh Lean environment."
   },
-  "verification_scope": "Local Lean kernel with pinned Mathlib imports"
+  "verification_scope": "Local Lean 4.33.1 kernel with pinned Mathlib imports. A fresh replay rechecks imported and newly compiled constants with the same kernel.",
+  "original_public_version": {
+    "commit": "9c933ff18a488b7b5d2dbafaecdb1ce155528261",
+    "github_push_utc": "2026-12-01T15:20:52Z",
+    "sha256": "acfa502e766f2293885ca2854b3a042c27aeaae12e089a8a356261d65b9c7ffc",
+    "strict_compile_exit_code": 0,
+    "kernel_replay_exit_code": 0,
+    "fresh_kernel_replay_exit_code": 0
+  },
+  "statement_preservation": {
+    "public_theorems_in_main_source": 7,
+    "source_declaration_headers_byte_identical": true,
+    "elaborated_types_identical_in_check_output": true,
+    "all_seven_types_output_sha256": "c1f21ee4894ca7fe357fcd9f6181d9a9e1a08c0f1b459f11ebda2ec7c39a23e3",
+    "per_theorem_axiom_sets_identical": true
+  },
+  "length": {
+    "metric": "Left to Solve prooflen.py, complete main source excluding comments and whitespace",
+    "metric_url": "https://github.com/lefttosolve2/open-math-agents/blob/2b03d0bbb79ab21718828f3ba9dcee83d3c1316f/tools/prooflen.py",
+    "original": 3327,
+    "revised": 2972,
+    "characters_saved": 355,
+    "percent_reduction": 10.7
+  },
+  "companion": {
+    "source": "proofs/mo-516653/CheckQuestion.lean",
+    "sha256": "c6a5fafd1784c17ee2adfcc24d45e7de07b69b511faf03c6e230b2a290ffbc66",
+    "strict_compile_with_each_version_exit_code": 0,
+    "checks": [
+      "All seven public types",
+      "No triple of pairwise distinct integers satisfies the original signed equation",
+      "Every admissible diagonal triple is a solution",
+      "The signed sides on (2, 3, 2) both equal 3"
+    ],
+    "additional_theorem": "Every fixed finite list of moduli at least two admits one strictly increasing triple satisfying all its congruences, including the empty list.",
+    "axioms": {
+      "SixPowers.finite_moduli_have_distinct_triples": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "fresh_replay_command": "leanchecker --fresh --verbose CheckQuestion",
+    "fresh_replay_exit_code": 0
+  },
+  "paper": {
+    "path": "proofs/mo-516653/six-term-exponential-equation.pdf",
+    "sha256": "e8cebd7fd3d760a51fdd8a4aa83670cd9f153684781057ea209b6ca487dbad75",
+    "pages": 2
+  }
 }

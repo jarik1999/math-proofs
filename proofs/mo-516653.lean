@@ -17,12 +17,9 @@ private theorem cross_ge_three {a c : ℕ} (ha : 3 ≤ a) (hac : a ≤ c) :
   have hₐc : (a : ℝ) ≤ c := by exact_mod_cast hac
   have h := Real.log_div_self_antitoneOn hₐ (hₐ.trans hₐc) hₐc
   have ha_pos := (Real.exp_pos 1).trans_le hₐ
-  have hc_pos := ha_pos.trans_le hₐc
-  have hcross := (div_le_div_iff₀ hc_pos ha_pos).mp h
-  have hpow : (c : ℝ) ^ a ≤ (a : ℝ) ^ c :=
-    (Real.log_le_log_iff (pow_pos hc_pos a) (pow_pos ha_pos c)).mp
-      (by simpa only [Real.log_pow, mul_comm] using hcross)
-  exact_mod_cast hpow
+  have hcross := (div_le_div_iff₀ (ha_pos.trans_le hₐc) ha_pos).mp h
+  exact_mod_cast Real.le_pow_of_log_le (n := c) (x := (c : ℝ) ^ a) ha_pos
+    (by simpa only [Real.log_pow, mul_comm] using hcross)
 
 private theorem square_le_two_pow {c : ℕ} (hc : 4 ≤ c) : c ^ 2 ≤ 2 ^ c := by
   induction c, hc using Nat.le_induction with
@@ -64,9 +61,8 @@ theorem solutions_iff {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
 theorem signed_solutions_iff {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) :
     (a : ℤ) ^ c + (c : ℤ) ^ b - (b : ℤ) ^ a =
       (c : ℤ) ^ a - (b : ℤ) ^ c + (a : ℤ) ^ b ↔ a = c := by
-  have h : ((a : ℤ) ^ c + (c : ℤ) ^ b + (b : ℤ) ^ c =
-      (c : ℤ) ^ a + (a : ℤ) ^ b + (b : ℤ) ^ a) ↔ a = c := by
-    exact_mod_cast solutions_iff ha hb hc
+  rw [← solutions_iff ha hb hc]
+  zify
   omega
 
 /-- A version quantified over integer variables. Exponents are natural because
@@ -76,8 +72,7 @@ theorem integer_solutions_iff {a b c : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 
       c ^ a.toNat - b ^ c.toNat + a ^ b.toNat ↔ a = c := by
   have h := signed_solutions_iff (a := a.toNat) (b := b.toNat) (c := c.toNat)
     (by omega) (by omega) (by omega)
-  simp only [Int.toNat_of_nonneg (by omega : 0 ≤ a), Int.toNat_of_nonneg (by omega : 0 ≤ b),
-    Int.toNat_of_nonneg (by omega : 0 ≤ c)] at h
+  simp (disch := omega) only [Int.toNat_of_nonneg] at h
   exact h.trans (by omega)
 
 /-- A sequence of moduli answering the modular part of the question. For
@@ -86,11 +81,11 @@ theorem congruence_iff {a b c H : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤
     (haH : a ≤ H) (hbH : b ≤ H) (hcH : c ≤ H) :
     Nat.ModEq (3 * H ^ H + 1) (a ^ c + c ^ b + b ^ c) (c ^ a + a ^ b + b ^ a) ↔
       a = c := by
-  have bound {x y : ℕ} (hx : x ≤ H) (hy : y ≤ H) : x ^ y ≤ H ^ H :=
-    (pow_le_pow_left₀ (Nat.zero_le x) hx y).trans (pow_le_pow_right₀ (by omega : 1 ≤ H) hy)
   have small {x y z : ℕ} (hx : x ≤ H) (hy : y ≤ H) (hz : z ≤ H) :
       x ^ z + z ^ y + y ^ z < 3 * H ^ H + 1 := by
-    linarith only [bound hx hz, bound hz hy, bound hy hz]
+    rw [show 3 * H ^ H = H ^ H + H ^ H + H ^ H by omega]
+    apply Nat.lt_succ_of_le
+    gcongr <;> omega
   change _ % _ = _ % _ ↔ a = c
   simpa only [Nat.mod_eq_of_lt (small haH hbH hcH), Nat.mod_eq_of_lt (small hcH hbH haH)]
     using solutions_iff ha hb hc
@@ -99,12 +94,12 @@ theorem congruence_iff {a b c H : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤
 theorem fixed_modulus_has_distinct_triples (m : ℕ) (hm : 2 ≤ m) :
     ∃ a b c : ℕ, 2 ≤ a ∧ a < b ∧ b < c ∧
       Nat.ModEq m (a ^ c + c ^ b + b ^ c) (c ^ a + a ^ b + b ^ a) := by
-  have one (k : ℕ) : Nat.ModEq m (k * m + 1) 1 := by simp [Nat.ModEq, Nat.add_mod]
-  have three {x y z : ℕ} (hx : Nat.ModEq m x 1) (hy : Nat.ModEq m y 1)
-      (hz : Nat.ModEq m z 1) : Nat.ModEq m (x ^ z + z ^ y + y ^ z) 3 := by
-    simpa using ((hx.pow z).add (hz.pow y)).add (hy.pow z)
-  exact ⟨1 * m + 1, 2 * m + 1, 3 * m + 1, by omega, by omega, by omega,
-    (three (one 1) (one 2) (one 3)).trans (three (one 3) (one 2) (one 1)).symm⟩
+  have unit (k n : ℕ) : (k * m + 1) ^ n ≡ 1 [MOD m] := by
+    rw [Nat.ModEq, Nat.pow_mod]
+    simp [Nat.add_mod, Nat.mod_eq_of_lt (by omega : 1 < m)]
+  refine ⟨1 * m + 1, 2 * m + 1, 3 * m + 1, by omega, by omega, by omega, ?_⟩
+  refine Nat.ModEq.add (Nat.ModEq.add ?_ ?_) ?_
+  all_goals exact (unit _ _).trans (unit _ _).symm
 
 end SixPowers
 
