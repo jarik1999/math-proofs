@@ -9,6 +9,9 @@ The prime coefficient proof is from aishvar, pull request 113852.
 The binary-path matrix definitions and determinant recurrence in
 proofs/binary-path-spectra/BinaryPathSpectra/Continuant.lean are adapted
 from CydeWeys, pull requests 121861 and 121947.
+The definitions and well-founded recursion in
+proofs/oeis-a392406/RunResistance/Source.lean are from i-kacba,
+pull request 110823, commit f2b54999f304362adf73a16da45363a758817514.
 
 ATLAS
 Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
