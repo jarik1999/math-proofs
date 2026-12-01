@@ -1,5 +1,11 @@
 # Math proofs
 
+## OEIS A392406 · Every runs-resistance extension reaches Faye’s stopping rule
+
+Append to a list the number of run-length encodings it takes to reach a single entry, then repeat. We prove Frederik G. Faye’s conjecture that every nonempty finite integer seed eventually meets his stopping rule and thereafter appends the same integer forever. The proof rules out fifteen patterns of successive run lengths. Left to Solve lists the question as `oeis-a392406`. [Three-page paper](proofs/oeis-a392406/run-resistance.pdf) · [Lean proof and reproduction](proofs/oeis-a392406/README.md) · [Dated priority search](proofs/oeis-a392406/PRIOR-WORK.md) · [Verification record](proofs/oeis-a392406/verification.json)
+
+GitHub records the first publication of this proof under **jarik1999** on **1 December 2026 at 17:54:32 UTC**. [Original public commit](https://github.com/jarik1999/math-proofs/tree/52dd04a503a747629a87b70ac3d306c6fec0cc2d/proofs/oeis-a392406) · [Paper and verification release](https://github.com/jarik1999/math-proofs/releases/tag/oeis-a392406-2026-12-01) · [Publication record](https://github.com/jarik1999/math-proofs/pull/6)
+
 ## MathOverflow 514920 · Counting the characteristic polynomials of binary paths
 
 How many different spectra can a path matrix have when its diagonal is a word of zeros and ones? A binomial recurrence gives an integer matrix whose rational rank is the exact count for every length. A second algorithm finds every word with a given spectrum in $2^{\lfloor n/2\rfloor}$ prefix trials. [Two-page paper](proofs/binary-path-spectra/binary-path-spectra.pdf) · [Public release with paper and Lean source](https://github.com/jarik1999/math-proofs/releases/tag/binary-path-spectra-2026-12-01) · [Lean verification and runnable example](proofs/binary-path-spectra/README.md) · [Earlier work and first publication](proofs/binary-path-spectra/PRIOR-WORK.md) · [Original question](https://mathoverflow.net/questions/514920)

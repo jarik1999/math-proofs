@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\R}{\rho}
+\newcommand{\E}{E}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\pathurl}{https://github.com/jarik1999/math-proofs/tree/main/proofs/oeis-a392406}
+\hypersetup{pdftitle={Every runs-resistance extension reaches Faye's stopping rule},
+pdfauthor={jarik1999},pdfkeywords={OEIS A392406, Left to Solve, runs-resistance, Frederik Faye, run-length encoding, termination}}
+\begin{document}
+{\small \href{https://oeis.org/A392406}{OEIS A392406}\hfill
+\href{https://lefttosolve.com/p/oeis-a392406}{Left to Solve $\cdot$ oeis-a392406}}
+\par\smallskip
+{\LARGE\bfseries Every runs-resistance extension\\[2pt] reaches Faye's stopping rule\par}
+{\small \href{https://github.com/jarik1999}{jarik1999}\hfill 1 December 2026}
+\medskip
+
+Write down the lengths of the consecutive equal blocks in a finite list. Applied to
+$(1,0,0)$, this operation gives $(1,2)$, then $(1,1)$, then $(2)$. Thus $(1,0,0)$
+has \emph{runs-resistance} three. Write $\E(s)$ for the list of run lengths and
+$\R(s)$ for the number of applications of $\E$ needed to reach a singleton.
+A singleton has resistance zero. If $s$ has length greater than one, then
+$\R(s)=1+\R(\E(s))$. The count is finite because an encoding that preserves length produces a
+list of ones, which the next encoding sends to a singleton.
+
+Frederik G. Faye proposed extending a nonempty list $s$ by appending $\R(s)$,
+then doing the same to the longer list. His stopping rule applies when $s$ has
+at least two entries, its last entry equals $\R(s)$, and either $s$ has only
+one run or its last run is longer than the preceding one. For the seed $(1,0,0)$,
+the successive new entries begin $3,3,4,4,4$. The last two run lengths
+are then $2,3$, and the next entry is again $4$. \href{https://oeis.org/A392406}{[1]}
+
+\textbf{Theorem.} Every finite nonempty list of integers reaches this rule after
+finitely many extensions. All subsequent entries equal the last entry at that point.
+
+\head{When does a new run end?}
+Suppose the current word $s$ has at least two entries and its next entry
+$x=\R(s)$ differs from its last entry. Put $P=\E(s)$. After appending $i$
+copies of $x$, the run lengths are $P\cat[i]$. The next entry is
+$1+\R(P\cat[i])$, while $x=1+\R(P)$. The length $d$ of this new run, if
+finite, is therefore exactly the first positive $i$ such that
+\[
+                         \R(P\cat[i])\ne\R(P).                 \tag{1}
+\]
+At that point replace $P$ by $P\cat[d]$ and use the same rule again.
+
+If the last entry repeats forever, its run eventually outgrows the preceding
+one, so Faye's rule fires. Conversely, once it fires the entry keeps repeating.
+Indeed, lengthening the final run changes only the last number in $\E(s)$.
+When that number already exceeds its predecessor, the next encoding is
+unchanged. If $\E(s)$ is a singleton its resistance stays zero. This proves
+persistence. Any seed has at least two entries after at most one extension.
+If its last entry eventually changes again, that change starts a fresh run.
+It therefore suffices to rule out an unlimited succession of completed new runs.
+
+\newpage
+\head{Why only ones and twos matter}
+Let $a$ be the last entry of $P$. For every trial $i\ne a$ the run lengths
+of $P\cat[i]$ are $\E(P)\cat[1]$. In particular all these trials have the same
+resistance. If a completed run has length $d>2$, at least one of the two
+earlier trials $1,2$ differs from $a$. That trial left the resistance
+unchanged. By (1), $d$ must equal $a$. Two consequences follow.
+
+First, once a completed run has length one or two, all subsequent completed
+runs also have length one or two. Second, if four consecutive completed
+runs all have lengths exceeding two, their lengths are the same $a$.
+Such a block is impossible. Its four completions would each change the
+resistance when appending $a$ to the run-length word. Relabeling the integers
+by the permutation that exchanges $a$ and $1$ preserves resistance because the
+run boundaries depend only on equality. After relabeling, each trial $1$
+changes the resistance immediately. This would realize the forbidden word
+$1111$ in the following lemma.
+
+\textbf{Finite obstruction lemma.} No initial word $P$ permits twelve consecutive
+applications of (1) with all selected lengths in $\{1,2\}$.
+
+\textit{Proof.} The following fifteen blocks of selected lengths are impossible
+after any initial word. The rows group them by length.
+\[
+\begin{array}{c@{\qquad}l}
+\toprule
+\mbox{Length} & \mbox{Forbidden blocks}\\ \midrule
+4 & 1111,\ 1212,\ 2222\\
+5 & 11122,\ 12111,\ 21222,\ 22112,\ 22211\\
+6 & 112112,\ 221221,\ 222121\\
+7 & 1122122,\ 2122121,\ 2212112\\
+10& 1211221112\\ \bottomrule
+\end{array}
+\]
+For instance, just before the last trial in $11122$ the word ends in
+$1112$. Changing its final $2$ to a run of two copies changes the final
+run length from $1$ to $2$. The preceding run has length at least three.
+The two run-length lists therefore have the same next encoding. Their
+resistances agree, whereas (1) requires them to differ.
+
+Page 3 gives one finite test for all fifteen blocks. Starting with the empty
+word, append either $1$ or $2$ and discard a word when it ends in a forbidden
+block. The numbers left at lengths $0$ through $12$ are
+\[
+            1,\ 2,\ 4,\ 8,\ 13,\ 17,\ 20,\ 18,\ 15,\ 12,\ 8,\ 3,\ 0 .
+\]
+This proves the lemma. In any sixteen completed runs, one of the first
+four must have length at most two. The remaining twelve would all have
+length at most two, contradicting the lemma. Hence the process reaches
+Faye's rule. \rule{0.7em}{0.7em}
+
+\newpage
+\head{Checking a block for every possible prefix}
+For a proposed block, read its letters from left to right, starting at the
+empty suffix $u$. A letter $1$ requires $\R(Pu)\ne\R(Pu1)$. A letter $2$
+requires both $\R(Pu)=\R(Pu1)$ and $\R(Pu)\ne\R(Pu2)$. Append that letter
+to $u$ and continue. Here juxtaposition means concatenation. We thus have
+a list of comparisons between suffixes, all with the same unknown prefix $P$.
+Identical suffixes required to differ, or a pair required both to agree
+and to differ, give immediate contradictions.
+
+The following recursion rules out an arbitrary prefix in at most four
+levels for each displayed block. It returns \emph{unresolved} if its depth
+budget runs out before a contradiction. Such an outcome cannot certify a
+forbidden block.
+
+\begin{enumerate}
+\item Test the empty and singleton prefixes directly. For a singleton $[z]$,
+the possibilities for $z$ are the first symbols of the suffixes in the
+comparisons and one value different from all of them. These possibilities
+give all the equality patterns.
+\item For a prefix of length at least two, call its final symbol $z$ and its
+final run length $r\ge1$. Remove the last entry of $\E(P)$ to obtain $Q$.
+If $u$ begins with exactly $i$ copies of $z$, write $v$ for the rest. Then
+\[
+                  \E(Pu)=Q\cat[r+i]\cat\E(v).
+\]
+Replace each suffix $u$ by $[r+i]\cat\E(v)$. The new comparisons have
+common prefix $Q$, since adding one to both resistances preserves equality
+and inequality. Allowing every $Q$ can only enlarge the set of possible
+solutions.
+\item Let $W$ be the longest suffix length at this level. It suffices to try
+$1\le r\le W+1$. For $r>W+1$, relabel the integers to take
+$r+j$ to $W+1+j$ for $0\le j\le W$, fixing every integer at most $W$.
+Such a permutation moves the block of $W+1$ consecutive integers starting at
+$r$ to the front of the interval $[W+1,r+W]$, shifting the intervening
+integers to the right. All entries of $\E(v)$ are at most $W$. Applying this
+permutation to $Q$ and to every new suffix preserves their resistances.
+The branch $r=W+1$ thus covers every larger $r$.
+\end{enumerate}
+
+The program accompanying the paper checks all the comparisons and prints
+the avoidance counts. The Lean certificate keeps only the comparisons needed
+for each contradiction. It proves that each rejected branch is impossible
+for an arbitrary integer prefix and checks the fifteen finite computations
+in the kernel. Both versions handle the empty suffix and a singleton
+explicitly. \href{\pathurl}{[2]}
+
+\smallskip
+{\small [1] Frederik G. Faye, \href{https://oeis.org/A392406}{OEIS A392406}
+(January 2026). Sean A. Irvine extended the table through seed length 35.\\
+\relax[2] \href{\pathurl}{Proof, independent verifier and axiom audit}.
+The Lean definitions follow \href{https://github.com/lefttosolve2/open-math-agents/pull/110823}
+{i-kacba's 29 November 2026 statement}. This project used OpenAI Codex.}
+\end{document}
