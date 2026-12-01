@@ -13,9 +13,15 @@ upper half-plane and bounded at both cusps. The Hecke operators therefore
 act on it by scalars. The first coefficient identifies the eigenvalues, and
 the prime recurrences give multiplicativity at all coprime natural indices.
 
+The final section also treats every positive index n. Each square of side
+rad(n) has the same total residue weight. There are (n / rad(n))² such
+squares in the counting box, before division by n.
+
 The Hecke code is adapted from facebookresearch/atlas-lean at
 54b158499bed25dfc1cdee4ad8512e45b2374084. Its upstream notices are
-retained below. Source contributions are distributed under Apache 2.0.
+retained below. The matrix and coefficient definitions are adapted from
+OldForms, TwoCuspReductionSpan and CuspFormConj at that same commit.
+Source contributions are distributed under Apache 2.0.
 -/
 
 
@@ -2307,7 +2313,7 @@ open OMA.S_oeis_a366417 Finset
 open scoped BigOperators
 noncomputable section
 
-private theorem grouped_sum {n : ℕ} (hn : n ≠ 0) :
+theorem grouped_sum {n : ℕ} (hn : n ≠ 0) :
     A366450 n = (∑ u ∈ Icc 1 n ×ˢ Icc 1 n, (A023900 (Int.gcd (f u.1 u.2) n) : ℚ)) / n := by
   classical
   unfold A366450
@@ -2450,11 +2456,9 @@ def H1 : Prop := ∀ (p : ℕ) (hp : p.Prime),
 /-- Hecke multiplicativity on coprime indices. -/
 def H2 : Prop := ∀ m n : ℕ, m.Coprime n → A006571 (m*n) = A006571 m * A006571 n
 
-theorem main : H1 → H2 → type_of% @OMA.S_oeis_a366417.main := by
-  intro primes mult k _
-  let n := A005117 k
-  have hn : Squarefree n := Nat.nth_mem_of_infinite
-    (Nat.infinite_setOfPred_prime.mono fun p hp => hp.squarefree) _
+/-- The weighted count equals the eta coefficient on any squarefree integer. -/
+theorem squarefree_value (primes : H1) (mult : H2) {n : ℕ} (hn : Squarefree n) :
+    (A006571 n : ℚ) = A366450 n := by
   have hcoeff : A006571 n = ∏ p : n.primeFactors,
       (letI : NeZero (p : ℕ) := ⟨(Nat.prime_of_mem_primeFactors p.prop).ne_zero⟩
        ((p : ℕ) : ℤ) - ((univ.filter fun u : ZMod (p : ℕ) × ZMod (p : ℕ) =>
@@ -2464,10 +2468,15 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a366417.main := by
       _ = _ := (eta_product mult _ (fun _ hp => Nat.prime_of_mem_primeFactors hp)).trans <|
         (prod_coe_sort n.primeFactors A006571).symm.trans <|
         prod_congr rfl (fun p _ => primes p (Nat.prime_of_mem_primeFactors p.prop))
-  change (A006571 n : ℚ) = A366450 n
   rw [grouped_sum hn.ne_zero, eq_div_iff (Nat.cast_ne_zero.mpr hn.ne_zero)]
   exact_mod_cast (by rw [hcoeff, squarefree_sum hn, mul_comm] :
     A006571 n * (n : ℤ) = ∑ u ∈ Icc 1 n ×ˢ Icc 1 n, A023900 (Int.gcd (f u.1 u.2) n))
+
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a366417.main := by
+  intro primes mult k _
+  apply squarefree_value primes mult
+  exact Nat.nth_mem_of_infinite
+    (Nat.infinite_setOfPred_prime.mono fun p hp => hp.squarefree) _
 
 end
 end OMA.R_oeis_a366417_R1
@@ -3936,7 +3945,7 @@ theorem coefficient_eq (n : ℕ) : A006571 n = S_oeis_a002070.coeffAt n := by
 
 theorem prime_trace : R_oeis_a366417_R1.H1 := by
   intro p hp
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   rw [coefficient_eq]
   have ht := (A002070.solution p hp).trans (sum_eq_trace p hp)
   have hc : affineCount p = (Finset.univ.filter fun u : ZMod p × ZMod p =>
@@ -4008,7 +4017,6 @@ theorem slash_translate (k : ℤ) (u : ℍ → ℂ) (j : ℤ) (z : ℍ) :
     (u ∣[k] (ModularGroup.T^j)) z = u (ModularGroup.T^j • z) := by
   have hd : denom (ModularGroup.T^j : SL(2,ℤ)) z = 1 := by
     rw [ModularGroup.denom_apply]
-    change ((ModularGroup.T^j).1 1 0 : ℂ) * (z : ℂ) + ((ModularGroup.T^j).1 1 1 : ℂ) = 1
     simp [ModularGroup.coe_T_zpow]
   rw [SL_slash_apply, hd, one_zpow, mul_one]
 
@@ -4259,5 +4267,104 @@ end OMA.A366417
 
 end
 
-theorem OMA.solution : type_of% @OMA.S_oeis_a366417.main :=
-  OMA.R_oeis_a366417_R1.main OMA.A366417.prime_trace OMA.A366417.multiplicative
+
+section
+
+namespace OMA.A366417
+open OMA.S_oeis_a366417 Finset UniqueFactorizationMonoid
+
+private def weight (s : Finset ℕ) (x y : ℕ) : ℤ :=
+  ∏ p ∈ s, if (f x y : ZMod p) = 0 then 1 - (p : ℤ) else 1
+
+private theorem gcd_weight {n : ℕ} (hn : n ≠ 0) (x y : ℕ) :
+    A023900 (Int.gcd (f x y) n) = weight n.primeFactors x y := by
+  have hpos : Int.gcd (f x y) n ≠ 0 := by simp [Int.gcd, hn]
+  have he : (Int.gcd (f x y) n).primeFactors =
+      n.primeFactors.filter (fun p : ℕ => (p : ℤ) ∣ f x y) := by
+    ext p
+    simp only [Nat.mem_primeFactors_of_ne_zero hpos, mem_filter, Nat.mem_primeFactors_of_ne_zero hn]
+    rw [Int.gcd, Int.natAbs_natCast, Nat.dvd_gcd_iff]
+    simp [Int.natCast_dvd, and_assoc, and_left_comm, and_comm]
+  rw [A023900, he, prod_filter, weight]
+  exact prod_congr rfl (fun p _ => by simp only [ZMod.intCast_zmod_eq_zero_iff_dvd])
+
+private theorem weight_shift (r a b x y : ℕ) :
+    weight r.primeFactors (x+r*a) (y+r*b) = weight r.primeFactors x y := by
+  apply prod_congr rfl
+  intro p hp
+  have hr : (r : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff _ _).2 (Nat.dvd_of_mem_primeFactors hp)
+  simp [f, hr]
+
+private theorem sum_blocks (F : ℕ → ℤ) (r k : ℕ) (hf : ∀ x j, F (x+r*j) = F x) :
+    ∑ x ∈ Icc 1 (r*k), F x = (k : ℤ) * ∑ x ∈ Icc 1 r, F x := by
+  have hi (n : ℕ) : ∑ x ∈ Icc 1 n, F x = ∑ x ∈ range n, F (1+x) := by
+    rw [← Finset.Ico_succ_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
+    simp [Order.succ, Nat.add_comm]
+  rw [hi, hi]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.mul_succ, Finset.sum_range_add, ih]
+    have hsum : ∑ x ∈ range r, F (1 + (r*k+x)) = ∑ x ∈ range r, F (1+x) := by
+      apply sum_congr rfl
+      intro x _
+      rw [show 1+(r*k+x) = (1+x)+r*k by omega, hf]
+    rw [hsum]
+    push_cast
+    ring
+
+private theorem box_blocks (r k : ℕ) :
+    ∑ x ∈ Icc 1 (r*k), ∑ y ∈ Icc 1 (r*k), weight r.primeFactors x y =
+      (k:ℤ)^2 * ∑ x ∈ Icc 1 r, ∑ y ∈ Icc 1 r, weight r.primeFactors x y := by
+  have h (x : ℕ) := sum_blocks (weight r.primeFactors x) r k
+    (fun y j => by simpa using weight_shift r 0 j x y)
+  simp_rw [h]
+  rw [← mul_sum]
+  rw [sum_blocks (fun x => ∑ y ∈ Icc 1 r, weight r.primeFactors x y) r k (fun x j => by
+    apply sum_congr rfl
+    intro y _
+    simpa using weight_shift r j 0 x y)]
+  ring
+
+private theorem weighted_box {n : ℕ} (hn : n ≠ 0) :
+    A366450 n = ((∑ x ∈ Icc 1 n, ∑ y ∈ Icc 1 n, weight n.primeFactors x y : ℤ) : ℚ) / n := by
+  rw [R_oeis_a366417_R1.grouped_sum hn, sum_product]
+  simp only [gcd_weight hn, Int.cast_sum]
+
+/-- The weighted count at every positive index is determined by its squarefree radical. -/
+theorem all_indices (n : ℕ) (hn : n ≠ 0) :
+    A366450 n = (n / radical n : ℕ) * (A006571 (radical n) : ℚ) := by
+  let r := radical n
+  let k := n/r
+  have hr : r ≠ 0 := radical_ne_zero
+  have hrk : r*k = n := Nat.mul_div_cancel' radical_dvd_self
+  have hk : k ≠ 0 := fun he => hn (by rw [← hrk, he, mul_zero])
+  have hf : n.primeFactors = r.primeFactors := by
+    change n.primeFactors = (radical n).primeFactors
+    rw [← primeFactors_eq_natPrimeFactors, primeFactors_radical]
+  have hbox : (∑ x ∈ Icc 1 n, ∑ y ∈ Icc 1 n, weight n.primeFactors x y) =
+      (k:ℤ)^2 * ∑ x ∈ Icc 1 r, ∑ y ∈ Icc 1 r, weight r.primeFactors x y := by
+    rw [hf, ← hrk]
+    exact box_blocks r k
+  have scale : A366450 n = (k:ℚ) * A366450 r := by
+    rw [weighted_box hn, weighted_box hr, hbox]
+    push_cast
+    rw [← hrk, Nat.cast_mul]
+    field_simp
+  have hs := R_oeis_a366417_R1.squarefree_value prime_trace multiplicative (n := r) squarefree_radical
+  exact scale.trans (congrArg ((k:ℚ) * ·) hs.symm)
+
+end OMA.A366417
+
+end
+
+theorem OMA.solution : type_of% @OMA.S_oeis_a366417.main := by
+    intro i _
+    let m := OMA.S_oeis_a366417.A005117 i
+    have hs : Squarefree m := Nat.nth_mem_of_infinite
+      (Nat.infinite_setOfPred_prime.mono fun p hp => hp.squarefree) _
+    have hr : UniqueFactorizationMonoid.radical m = m :=
+      Nat.radical_eq_prod_primeFactors.trans (Nat.prod_primeFactors_of_squarefree hs)
+    change (OMA.S_oeis_a366417.A006571 m : ℚ) = OMA.S_oeis_a366417.A366450 m
+    simpa [hr, Nat.div_self (Nat.pos_of_ne_zero hs.ne_zero)] using
+      (OMA.A366417.all_indices m hs.ne_zero).symm
