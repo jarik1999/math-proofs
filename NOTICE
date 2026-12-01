@@ -1,0 +1,29 @@
+The Lean proof in proofs/oeis-a366417.lean is distributed under the
+Apache License, Version 2.0. The source records the adaptations.
+
+Left to Solve
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+https://github.com/lefttosolve2/open-math-agents
+The finite-count reduction is from minimumnz, pull request 112428.
+The prime coefficient proof is from aishvar, pull request 113852.
+
+ATLAS
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+https://github.com/facebookresearch/atlas-lean
+Commit 54b158499bed25dfc1cdee4ad8512e45b2374084.
+The Hecke operator code and matrix and coefficient definitions are adapted
+from HeckeOperator.lean, OldForms.lean, TwoCuspReductionSpan.lean and
+CuspFormConj.lean. They were ported to Lean 4.33.1 for this proof.
+The ATLAS license carries the following notice.
+Codebase is not intended for use to train, fine-tune, distill, evaluate, or otherwise develop ML models
+
+Portions of the Hecke operator formalization derive from
+https://github.com/anthropics/fermats-last-theorem
+at commit 6e837e75355538c7f80bab5b956861e86c4eacc2.
+Copyright (c) 2026 Anthropic, PBC. All rights reserved.
+Licensed under the Apache License, Version 2.0.
+
+Mathlib
+https://github.com/leanprover-community/mathlib4
+Copyright (c) the respective Mathlib authors, as recorded in the Mathlib
+source files. Released under the Apache License, Version 2.0.

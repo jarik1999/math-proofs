@@ -1,0 +1,20 @@
+{
+  "file": "proofs/oeis-a366417.lean",
+  "problem": "oeis-a366417",
+  "target": "type_of% @OMA.S_oeis_a366417.main",
+  "theorem": "OMA.solution",
+  "prerequisite": "statements/oeis-a366417.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lean": "4.33.1",
+  "checker_commit": "5d03623bec74536b47814fbb494f06f05e1dea24",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "116a451522d906877ff633d19f6a5dc19bb916a32f79bfa938997686e06139b0",
+  "checked_on": "2026-12-01"
+}
