@@ -1,33 +1,37 @@
 {
+  "edition": "Half-prefix reconstruction, 1 December 2026",
+  "first_public_commit": "324d35da8faac9313c7d3425e3beb98d12886120",
   "fresh_project_build": true,
   "pinned_dependency_builds_reused": true,
   "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-  "dependencies_checked": 9,
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependencies_checked": 9,
   "commands": {
     "lake build": {
       "exit_code": 0,
-      "output": "✔ [8706/8710] Built BinaryPathSpectra.Continuant (12s)\n✔ [8707/8710] Built BinaryPathSpectra (11s)\nℹ [8709/8710] Built Audit (11s)\ninfo: Audit.lean:3:0: 'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:4:0: 'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:5:0: 'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:6:0: 'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:7:0: 'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (8710 jobs).\n"
+      "output": "✔ [8706/8711] Built BinaryPathSpectra.Continuant (10s)\n✔ [8707/8711] Built BinaryPathSpectra (11s)\n✔ [8709/8711] Built BinaryPathSpectra.HalfPrefix (11s)\nℹ [8710/8711] Built Audit (11s)\ninfo: Audit.lean:3:0: 'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:4:0: 'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:5:0: 'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:6:0: 'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:7:0: 'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:8:0: 'BinaryPathSpectra.tryPrefix_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:9:0: 'BinaryPathSpectra.mem_recover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:10:0: 'BinaryPathSpectra.card_recover_le' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (8711 jobs).\n"
     },
     "lake env lean Audit.lean": {
       "exit_code": 0,
-      "output": "'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "output": "'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.tryPrefix_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.mem_recover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.card_recover_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
-    "lake env leanchecker -v BinaryPathSpectra.Continuant BinaryPathSpectra Audit": {
+    "lake env leanchecker -v BinaryPathSpectra.Continuant BinaryPathSpectra BinaryPathSpectra.HalfPrefix Audit": {
       "exit_code": 0,
-      "output": "replaying Audit\nreplaying BinaryPathSpectra\nreplaying BinaryPathSpectra.Continuant\n"
+      "output": "replaying Audit\nreplaying BinaryPathSpectra\nreplaying BinaryPathSpectra.HalfPrefix\nreplaying BinaryPathSpectra.Continuant\n"
     }
   },
-  "verified_at_utc": "2026-12-01T16:41:56+00:00",
+  "verified_at_utc": "2026-12-01T17:10:39+00:00",
   "sha256": {
     "BinaryPathSpectra/Continuant.lean": "f8e52d90f8a6e754a884410c8df1d4e169eccb3cb864876b224788f5ab1b5320",
-    "BinaryPathSpectra.lean": "d1acd11df411884fa4f6e6ea88bf2a129517b404c017cd8d930779130c6089dc",
-    "Audit.lean": "c5cdbb7c87585c95e185b5a0ce2e462e1cf3fff90ce606d34233da6e32ba7824",
+    "BinaryPathSpectra.lean": "9c86d6bce3e5f966433e56d5c16d64984fe50300fc705d57a8673be2827c12bb",
+    "BinaryPathSpectra/HalfPrefix.lean": "25d5e4ef5d5dd3bdfaee5c5918b0763a6b29905f9f7d38f180feaa8535e4d01b",
+    "Audit.lean": "e175993144a48e1cecc1c3b2469302a97dbadb644e3f1364276ecd24e80478a1",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lakefile.toml": "6959f36b724e7b941849b39a9f3ba90a7f7d050a0411f39f7455c1191c4174fd",
     "lake-manifest.json": "cb4be2992ae6ac68d241c859a1c2c2cd7bcd90ee1144b5c42d4faa387266c6a3",
-    "binary-path-spectra.tex": "ed92be5b295c2a41bfe0cb340a51670f3790c44eff044fdd3893734d9d4384b5",
-    "binary-path-spectra.pdf": "0187164e04b2242fb1cae7ebd2fb76114fddf9adcd96eadf4ff8b3e101f9a74f"
+    "binary-path-spectra.tex": "aa118ce6d3165cf1ba1fc853b17368272474e749e6be9ae10ea7130eced0c90f",
+    "binary-path-spectra.pdf": "c1d251b3125cf00c543a3634fa6896695da79760d50a64a49f36994fa886c98d",
+    "recover.py": "56b1834b200e22cc8a43a1b66b46b9a18ce54209e30be5810625d94638fb758a"
   },
   "independent_finite_checks": {
     "exact_moment_matrix_rank_against_direct_matrix_determinants_n_0_to_4": [
@@ -62,5 +66,42 @@
       "base": 13123,
       "common_evaluation": "879291006871326870242564772000227"
     }
+  },
+  "half_prefix_checks": {
+    "sympy": "1.14.0",
+    "word_lengths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "distinct_characteristic_polynomials": [
+      1,
+      2,
+      3,
+      6,
+      10,
+      20,
+      36,
+      72,
+      134
+    ],
+    "words_checked": 511,
+    "spectra_checked": 284,
+    "example_length_8": {
+      "prefixes_tested": 16,
+      "words": [
+        "00011011",
+        "00100111",
+        "11011000",
+        "11100100"
+      ]
+    },
+    "unattained_polynomials_tested": "Zero at lengths 0 through 8 and (X-7)^n at lengths 1 through 8."
   }
 }

@@ -25,7 +25,7 @@ def mixed {R : Type*} [CommRing R] (z : R) : ℕ → ℕ → ℕ → R
 def hankel {R : Type*} [CommRing R] (z : R) (n d : ℕ) : Matrix (Fin d) (Fin d) R :=
   fun i j => mixed z n (i.val + j.val) 0
 
-private theorem state_charpoly (w : List Bool) :
+theorem state_charpoly (w : List Bool) :
     (state (X : ℤ[X]) w).1 = (tridiagMat w).charpoly := by
   induction w using List.twoStepInduction
   case cons_cons c b w h0 h1 =>
@@ -157,7 +157,7 @@ private theorem bounded_eval_zero (B : ℕ) (p : ℤ[X])
     have hp := ih (fun k => by simpa using hc (k+1)) ((mul_eq_zero.mp (by simpa using he)).resolve_right hB)
     simp [hp]
 
-private theorem eval_state (w : List Bool) (z : ℤ) :
+theorem eval_state (w : List Bool) (z : ℤ) :
     ((state (X : ℤ[X]) w).1.eval z, (state (X : ℤ[X]) w).2.eval z) = state z w := by
   induction w with
   | nil => simp [state]
@@ -239,7 +239,7 @@ private theorem state_pos {z : ℤ} (hz : 3 ≤ z) (w : List Bool) :
     have hm := mul_nonneg (show 0 ≤ z - 3 by omega) (show 0 ≤ (state z w).1 by omega)
     cases b <;> simp only [state, Bool.false_eq_true, ↓reduceIte] <;> constructor <;> nlinarith
 
-private theorem decode_state {z : ℤ} (hz : 3 ≤ z) (w : List Bool) :
+theorem decode_state {z : ℤ} (hz : 3 ≤ z) (w : List Bool) :
     decode z w.length (state z w).1 (state z w).2 = some w := by
   induction w with
   | nil => simp [state, decode]
@@ -250,7 +250,7 @@ private theorem decode_state {z : ℤ} (hz : 3 ≤ z) (w : List Bool) :
       cases b <;> simp <;> nlinarith
     simp only [List.length_cons, state, decode, hbit, sub_sub_cancel, ih, Option.map_some]
 
-private theorem state_of_decode {z p q : ℤ} {n : ℕ} {v : List Bool}
+theorem state_of_decode {z p q : ℤ} {n : ℕ} {v : List Bool}
     (hv : decode z n p q = some v) : v.length = n ∧ state z v = (p, q) := by
   induction n generalizing p q v with
   | zero =>
