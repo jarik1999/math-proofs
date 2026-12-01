@@ -1,8 +1,10 @@
 # Math proofs
 
-## MathOverflow 487169 · The least periods of A001040
+## MathOverflow 487169 · The least periods of OEIS A001040
 
-For every positive modulus $N$, the sequence defined by $a_0=0$, $a_1=1$ and $a_{j+1}=j a_j+a_{j-1}$ has least period $N$ or $2N$. For odd $N$, its even-indexed terms have least period exactly $N$. For even $N$, the full period is $N$ exactly when $8$ divides $N$. [Two-page proof](proofs/mo-487169/periods.pdf) · [Lean and reproduction instructions](proofs/mo-487169/README.md) · [Prior work](proofs/mo-487169/PRIOR-WORK.md) · [Verification record](proofs/mo-487169/verification.json)
+For every positive modulus $N$, the sequence defined by $a_0=0$, $a_1=1$ and $a_{j+1}=j a_j+a_{j-1}$ has least period $N$ or $2N$. For odd $N$, its even-indexed terms have least period exactly $N$. For even $N$, the full period is $N$ exactly when $8$ divides $N$. [Two-page paper](proofs/mo-487169/periods.pdf) · [Lean proof](proofs/mo-487169/ContinuantPeriods.lean) · [Verification record](proofs/mo-487169/verification.json)
+
+GitHub records **jarik1999** publishing the paper and proof on 1 December 2026 at **15:42:52 UTC**. This is the earliest public proof located for the exact odd-modulus assertion. The search record covers both `mo-487169` and `oeis-a001040`. [Original publication](https://github.com/jarik1999/math-proofs/tree/8e72f58daaf7bfe02d83c4004fbcdb431979d2f1/proofs/mo-487169) · [Citation and reproduction instructions](proofs/mo-487169/README.md) · [Dated priority evidence](proofs/mo-487169/PRIOR-WORK.md)
 
 ## Subsets avoiding a pair sum determined by their size
 
