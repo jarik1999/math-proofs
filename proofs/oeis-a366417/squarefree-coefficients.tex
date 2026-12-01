@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A squarefree coefficient identity for OEIS A366417}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries A squarefree coefficient identity}\\[5pt]
+{\large OEIS A366417 and MathOverflow 456149}\\[4pt]
+1 December 2026
+\end{center}
+
+Mats Granvik asked whether a weighted count of integer pairs agrees with the
+coefficient of an infinite product whenever the index is squarefree. For
+example, at \(6=2\cdot3\), the count is the product of its values at \(2\)
+and \(3\), namely \((-2)(-1)=2\). The same factorization works at every
+squarefree index. It also determines the count at every other positive index.
+
+Write \(c_m\) for the coefficient of \(q^m\) in
+\[
+   F(q)=q\prod_{j\ge1}(1-q^j)^2(1-q^{11j})^2.
+\]
+Set \(f(x,y)=x^3-x^2-y^2-y\) and \(g(t)=\prod_{p\mid t}(1-p)\), where
+each prime divisor occurs once and \(g(1)=1\). For \(n\ge1\) put
+\[
+   B(n)=\frac1n\sum_{x=1}^n\sum_{y=1}^n
+       g\bigl(\gcd(f(x,y),n)\bigr).
+\]
+Grouping the pairs by their greatest common divisor gives exactly
+\href{https://oeis.org/A366450}{OEIS A366450}, and \(c_m\) is
+\href{https://oeis.org/A006571}{OEIS A006571}.
+
+\textbf{Theorem.} Let \(r=\rad(n)\) be the product of the distinct primes
+dividing \(n\), with \(\rad(1)=1\). Then
+\[
+                    \boxed{\displaystyle B(n)=\frac{n}{r}\,c_r.}
+\]
+For squarefree \(n\), this gives \(B(n)=c_n\), as conjectured in
+\href{https://oeis.org/A366417}{A366417}. At \(n=1\), both sides are \(1\).
+
+\section*{Counting pairs one divisor at a time}
+Let \(Z(d)\) count the pairs \((x,y)\) modulo \(d\) with
+\(f(x,y)\equiv0\pmod d\), including \(Z(1)=1\).
+Expanding the product defining \(g\) gives \(g(t)=\sum_{d\mid t} d\,\mu(d)\).
+Here \(\mu(d)\) is zero if a prime square divides \(d\), and otherwise is
+\((-1)^s\) for \(s\) distinct prime factors. If \(d\mid n\), each solution
+modulo \(d\) lifts to exactly \((n/d)^2\) pairs modulo \(n\). Interchanging
+two finite sums therefore gives
+\[
+ B(n)=\frac1n\sum_{d\mid n}d\,\mu(d)(n/d)^2Z(d)
+     = n\sum_{d\mid n}\frac{\mu(d) Z(d)}{d}.
+\]
+For coprime \(u,v\), the Chinese remainder theorem matches solutions modulo
+\(uv\) with pairs of solutions modulo \(u\) and \(v\). Thus \(Z(uv)=Z(u)Z(v)\).
+Expanding over subsets of the primes dividing \(n\) now gives
+\begin{equation}
+  B(n)=n\prod_{p\mid n}\left(1-\frac{Z(p)}p\right)
+      =\frac{n}{r}\prod_{p\mid n}\bigl(p-Z(p)\bigr). \tag{1}
+\end{equation}
+
+\newpage
+\section*{Identifying the prime factors}
+The remaining task is to identify \(p-Z(p)\) with \(c_p\).
+For \(p\ne11\), consider the projective elliptic curve with affine equation
+\[
+                          y^2+y=x^3-x^2 .
+\]
+Its affine points are exactly the \(Z(p)\) pairs. Homogenization gives
+\(Y^2W+YW^2=X^3-X^2W\), so its only point at infinity is \([0:1:0]\).
+The substitution \(y\mapsto -y\) identifies the equation with the model
+\(y^2-y=x^3-x^2\) used by Serre. For this precise curve and the product
+\(F\) on page 1, the Eichler--Shimura formula gives
+\[
+                Z(p)+1=\#E(\mathbb F_p)=p+1-c_p .
+\]
+This includes \(p=2\) and proves \(p-Z(p)=c_p\) at every prime of good
+reduction. Serre gives both the formula and the product explicitly
+in his \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf#page=20}{\emph{Lectures on \(N_X(p)\)}, \S2.2.3}.
+
+At \(p=11\) the cubic is singular, and both quantities can be computed
+directly. For successive \(x=0,\ldots,10\), the numbers of roots \(y\) of
+\(y(y+1)=x^2(x-1)\) are
+\[
+                    2,\ 2,\ 0,\ 0,\ 0,\ 2,\ 0,\ 1,\ 1,\ 0,\ 2 .
+\]
+Thus \(Z(11)=10\). On the product side, \(c_{11}\) is the coefficient of
+\(q^{10}\) in \(\prod_{j=1}^{10}(1-q^j)^2\).
+Multiplying the ten unsquared factors modulo \(q^{11}\) gives
+\(1-q-q^2+q^5+q^7\). In its square, only \(q^5q^5\) contributes to
+\(q^{10}\). Hence \(c_{11}=1=11-Z(11)\).
+
+Finally, the Euler product in the same section of Serre's lectures gives
+\(c_{uv}=c_uc_v\) whenever \(u,v\) are coprime. The Euler product includes
+the local factor at \(11\), so this also applies when \(11\mid uv\).
+Since \(r\) is squarefree, (1) gives
+\[
+                 B(n)=\frac n r\prod_{p\mid r}c_p=\frac n r\,c_r .
+\]
+This proves the theorem. \hfill\rule{0.45em}{0.45em}
+
+\textbf{Example.} At \(n=12\), one has \(r=6\) and \(c_6=c_2c_3=2\).
+The formula gives \(B(12)=4\). The coefficient \(c_{12}\) itself is \(-2\).
+
+\section*{Prior work}
+Granvik posed the squarefree identity in an October 2023 edit. Max Alekseyev
+and Chris Wuthrich identified the prime case in their comments.
+A later public Lean reduction factors the squarefree count over its prime
+divisors. The divisor-sum argument on page 1 gives the formula for arbitrary
+\(n\). The mathematical proof here uses the published point-count and Euler
+product theorems. \href{https://mathoverflow.net/questions/456149}{Original
+question and comments}. \href{https://github.com/lefttosolve2/open-math-agents/pull/112428}{Public squarefree reduction}.
+
+\end{document}
