@@ -1,0 +1,66 @@
+{
+  "fresh_project_build": true,
+  "pinned_dependency_builds_reused": true,
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies_checked": 9,
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": {
+    "lake build": {
+      "exit_code": 0,
+      "output": "✔ [8706/8710] Built BinaryPathSpectra.Continuant (12s)\n✔ [8707/8710] Built BinaryPathSpectra (11s)\nℹ [8709/8710] Built Audit (11s)\ninfo: Audit.lean:3:0: 'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:4:0: 'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:5:0: 'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:6:0: 'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Audit.lean:7:0: 'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (8710 jobs).\n"
+    },
+    "lake env lean Audit.lean": {
+      "exit_code": 0,
+      "output": "'BinaryPathSpectra.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPathSpectra.fibre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "lake env leanchecker -v BinaryPathSpectra.Continuant BinaryPathSpectra Audit": {
+      "exit_code": 0,
+      "output": "replaying Audit\nreplaying BinaryPathSpectra\nreplaying BinaryPathSpectra.Continuant\n"
+    }
+  },
+  "verified_at_utc": "2026-12-01T16:41:56+00:00",
+  "sha256": {
+    "BinaryPathSpectra/Continuant.lean": "f8e52d90f8a6e754a884410c8df1d4e169eccb3cb864876b224788f5ab1b5320",
+    "BinaryPathSpectra.lean": "d1acd11df411884fa4f6e6ea88bf2a129517b404c017cd8d930779130c6089dc",
+    "Audit.lean": "c5cdbb7c87585c95e185b5a0ce2e462e1cf3fff90ce606d34233da6e32ba7824",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "6959f36b724e7b941849b39a9f3ba90a7f7d050a0411f39f7455c1191c4174fd",
+    "lake-manifest.json": "cb4be2992ae6ac68d241c859a1c2c2cd7bcd90ee1144b5c42d4faa387266c6a3",
+    "binary-path-spectra.tex": "ed92be5b295c2a41bfe0cb340a51670f3790c44eff044fdd3893734d9d4384b5",
+    "binary-path-spectra.pdf": "0187164e04b2242fb1cae7ebd2fb76114fddf9adcd96eadf4ff8b3e101f9a74f"
+  },
+  "independent_finite_checks": {
+    "exact_moment_matrix_rank_against_direct_matrix_determinants_n_0_to_4": [
+      1,
+      2,
+      3,
+      6,
+      10
+    ],
+    "distinct_evaluations_against_question_n_1_to_15": [
+      2,
+      3,
+      6,
+      10,
+      20,
+      36,
+      72,
+      134,
+      270,
+      526,
+      1052,
+      2072,
+      4154,
+      8231,
+      16504
+    ],
+    "example_at_n_8": {
+      "words": [
+        "00011011",
+        "00100111"
+      ],
+      "base": 13123,
+      "common_evaluation": "879291006871326870242564772000227"
+    }
+  }
+}

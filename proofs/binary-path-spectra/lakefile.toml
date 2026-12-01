@@ -1,0 +1,13 @@
+name = "binary_path_spectra"
+defaultTargets = ["BinaryPathSpectra", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "BinaryPathSpectra"
+
+[[lean_lib]]
+name = "Audit"

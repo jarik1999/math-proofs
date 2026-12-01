@@ -1,5 +1,9 @@
 # Math proofs
 
+## MathOverflow 514920 · Counting the characteristic polynomials of binary paths
+
+How many different spectra can a path matrix have when its diagonal is a word of zeros and ones? A binomial recurrence builds an integer matrix from the path length alone. Its rational rank is the exact count for every length. The paper also gives an integer algorithm for recovering all words with a prescribed spectrum. [Two-page paper](proofs/binary-path-spectra/binary-path-spectra.pdf) · [Lean proof and reproduction instructions](proofs/binary-path-spectra/README.md) · [Earlier results and priority record](proofs/binary-path-spectra/PRIOR-WORK.md) · [Original question](https://mathoverflow.net/questions/514920)
+
 ## MathOverflow 487169 · The least periods of OEIS A001040
 
 For every positive modulus $N$, the sequence defined by $a_0=0$, $a_1=1$ and $a_{j+1}=j a_j+a_{j-1}$ has least period $N$ or $2N$. For odd $N$, its even-indexed terms have least period exactly $N$. For even $N$, the full period is $N$ exactly when $8$ divides $N$. [Two-page paper](proofs/mo-487169/periods.pdf) · [Lean proof](proofs/mo-487169/ContinuantPeriods.lean) · [Verification record](proofs/mo-487169/verification.json)

@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting the characteristic polynomials of binary paths},pdfauthor={jarik1999}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting the characteristic polynomials\\[3pt] of binary paths}\\[6pt]
+{\small jarik1999 \quad $\cdot$ \quad 1 December 2026}
+\end{center}
+
+Given a word \(w=b_1\cdots b_n\) of zeros and ones, put its letters on the diagonal
+of an \(n\times n\) matrix \(H_w\), put ones immediately above and below the
+diagonal, and put zeros elsewhere. Philip Weiss asked how many different
+polynomials \(P_w(X)=\det(XI-H_w)\) occur, and when two words have the same
+polynomial. Write \(a_n\) for the count and set \(P_{\varnothing}=1\).
+For example, \(00,01,10,11\) give \(X^2-1,X^2-X-1,X^2-X-1,(X-1)^2-1\), so \(a_2=3\).
+
+\textbf{An exact formula.}
+Fix \(n\), put \(B=2\cdot3^n+1\) and \(D=2^n\). For nonnegative \(i,j\), set
+\(M_0(i,j)=1\) if \(j=0\), and \(0\) otherwise. Form the integers
+\[
+ M_{r+1}(i,j)=
+ \sum_{h=0}^i(-1)^h\binom ih
+ \bigl(B^{\,i-h}+(B-1)^{\,i-h}\bigr)M_r(i-h+j,h).
+\]
+Then the following matrix, defined entirely by \(n\), gives the answer.
+\[
+ \boxed{\displaystyle a_n=\rank_{\mathbb Q}
+          \bigl[M_n(i+j,0)\bigr]_{0\le i,j<D}.}
+\]
+For a fixed \(i+j\), each stage uses only moments of that same total degree.
+The matrix has exponential dimension. For comparing individual words there
+is a smaller calculation.
+
+\textbf{A single integer for each word.}
+Starting with \((p,q)=(1,0)\), read the word from right to left. For a bit \(b\)
+replace the pair by \(\bigl((B-b)p-q,p\bigr)\). Two words of length \(n\)
+have the same characteristic polynomial if and only if their final first
+coordinates agree.
+
+To prove this, first use an indeterminate \(X\) in place of \(B\). Expansion
+of the tridiagonal determinant along its first row gives
+\(P_{bcw}=(X-b)P_{cw}-P_w\), with \(P_b=X-b\).
+Thus the first coordinate is \(P_w(X)\) and the second is the preceding
+continuant. Both start with coefficients of absolute value at most one.
+Each new coefficient comes from at most three old coefficients, with signs.
+Induction bounds every coefficient after \(n\) letters by \(3^n\).
+
+If \(P_u-P_v\ne0\), its first nonzero coefficient, in ascending degree,
+has absolute value strictly less than \(B\). Divide out the corresponding
+power of \(X\). If the difference vanished at \(B\), the remaining constant
+term would be a nonzero multiple of \(B\), which is impossible. Hence evaluation
+at \(B\) distinguishes all the polynomials at this length. For instance, at
+\(n=2\) the four integer values are \(360,341,341,323\).
+
+\newpage
+\textbf{Why the rank counts spectra.}
+Let \((p_w,q_w)\) be the integer pair just constructed, still using the same
+\(B\) for every intermediate length. We claim that
+\[
+ M_r(i,j)=\sum_{|w|=r}p_w^i q_w^j,\qquad 0^0=1.
+\]
+This is the stated initialization at \(r=0\). Prepending \(b\) contributes
+\(\big((B-b)p_w-q_w\big)^i p_w^j\). Expand the power by the binomial theorem
+and add the contributions for \(b=0,1\). Taking \(h\) factors of \(-q_w\)
+gives exactly the summand in the displayed recurrence.
+
+Let \(x_1,\ldots,x_m\) be the distinct final first coordinates, with
+multiplicities \(c_1,\ldots,c_m\). By the integer test \(m=a_n\).
+The moment matrix factors as
+\[
+ H=V^{\mathsf T}\operatorname{diag}(c_1,\ldots,c_m)V,\qquad
+ V_{k j}=x_k^j\quad(0\le j<D).
+\]
+This gives \(\rank H\le m\). Its leading \(m\times m\) minor has determinant
+\[
+ \left(\prod_{k=1}^m c_k\right)
+ \prod_{1\le k<\ell\le m}(x_\ell-x_k)^2\ne0
+\]
+by the Vandermonde determinant. Thus \(\rank H=m\), proving the formula.
+In the length-two example the three distinct integers give multiplicities
+\(1,2,1\). The \(4\times4\) matrix has rank three.
+
+\textbf{Recovering all words with a given spectrum.}
+Evaluate one word to get its numerator \(p\). Try the integers \(0\le q<p\).
+Starting at \((p,q)\), use the following rule \(n\) times, reading the
+recovered word \emph{from left to right}.
+\[
+ b=\begin{cases}1& p\le (B-1)q,\\0& p>(B-1)q,\end{cases}
+ \qquad (p,q)\longleftarrow\bigl(q,(B-b)q-p\bigr).
+\]
+Keep the word exactly when the final pair is \((1,0)\).
+This lists every word with the original spectrum. Discard the input and its
+reversal to obtain exactly its other partners.
+
+Indeed every forward pair \((u,v)\) satisfies \(0\le v<u\).
+The property starts at \((1,0)\) and is preserved since \(B\ge3\).
+For the next pair \((p,q)=((B-b)u-v,u)\), one has
+\(p-(B-1)q=(1-b)u-v\). Its sign recovers \(b\), and the update recovers
+\((u,v)\). Conversely, an accepted sequence of steps retraces a forward
+encoding from \((1,0)\). Its first coordinate is the prescribed \(p\),
+so the integer test gives the required polynomial. Each accepted word
+determines its starting denominator uniquely.
+
+\smallskip
+\textbf{Context and verification.}
+The \href{https://mathoverflow.net/questions/514920}{original question}
+and \href{https://mathoverflow.net/a/515106}{its earlier answer} give explicit
+non-reversal collisions, families of unbounded multiplicity and a polynomial
+Euclidean test. The count here uses the classical finite-moment
+Vandermonde factorization. The integer formula and decoder are verified
+in Lean 4.33.1. A sharp asymptotic for \(a_n\) remains open in the sources
+we found. \href{https://github.com/jarik1999/math-proofs/tree/research/binary-path-spectra-20261201/proofs/binary-path-spectra}{Proof files, priorities and references.}
+\end{document}
