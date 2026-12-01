@@ -1,0 +1,59 @@
+{
+  "source": "https://mathoverflow.net/questions/516653",
+  "checked_utc": "2026-12-01T15:18:48Z",
+  "proof": "proofs/mo-516653.lean",
+  "sha256": "acfa502e766f2293885ca2854b3a042c27aeaae12e089a8a356261d65b9c7ffc",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependency_checkout": "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_options": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "lean_exit_code": 0,
+  "lake_env_lean_exit_code": 0,
+  "axioms": {
+    "SixPowers.lt_of_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.solutions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.signed_solutions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.integer_solutions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.congruence_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixPowers.fixed_modulus_has_distinct_triples": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "kernel_replay": {
+    "command": "leanchecker --verbose SixPowers",
+    "module": "SixPowers.olean, compiled from a byte-identical copy of the proof named SixPowers.lean",
+    "mode": "Replay declarations added by the proof against the pinned imports",
+    "exit_code": 0
+  },
+  "verification_scope": "Local Lean kernel with pinned Mathlib imports"
+}
