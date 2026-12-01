@@ -6,6 +6,9 @@ Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 https://github.com/lefttosolve2/open-math-agents
 The finite-count reduction is from minimumnz, pull request 112428.
 The prime coefficient proof is from aishvar, pull request 113852.
+The binary-path matrix definitions and determinant recurrence in
+proofs/binary-path-spectra/BinaryPathSpectra/Continuant.lean are adapted
+from CydeWeys, pull requests 121861 and 121947.
 
 ATLAS
 Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
