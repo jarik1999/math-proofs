@@ -14,6 +14,8 @@ Fifteen short patterns of ones and twos are impossible after *any* prefix. Every
 
 ## Credit and priority
 
+GitHub records **jarik1999** publishing the complete paper and Lean proof on **1 December 2026 at 17:54:32 UTC** (23:24:32 India time). The public branch-creation event identifies the original commit `52dd04a503a747629a87b70ac3d306c6fec0cc2d`. The PDF, the main Lean file, the audit and the verification record were downloaded without authentication and matched that commit byte for byte. [Original public version](https://github.com/jarik1999/math-proofs/tree/52dd04a503a747629a87b70ac3d306c6fec0cc2d/proofs/oeis-a392406) · [GitHub activity record](https://api.github.com/repos/jarik1999/math-proofs/activity?ref=refs%2Fheads%2Fresearch%2Fa392406-run-resistance&per_page=100) · [Publication PR 6](https://github.com/jarik1999/math-proofs/pull/6)
+
 Faye proposed the rule and reported computations through seed length 32. Sean A. Irvine extended the table through length 35. On 29 November 2026, i-kacba proposed the Lean statement and reported proving that the rule persists once reached. Eventual attainment for every seed was still open in those notes. Our search on 1 December 2026 located no earlier public proof of universal attainment. The search record identifies the original edits, all directly linked OEIS entries, papers, GitHub results and Left to Solve notes. This research and formalization used OpenAI Codex. [Dated source audit](PRIOR-WORK.md) · [i-kacba’s proposed statement](https://github.com/lefttosolve2/open-math-agents/pull/110823) · [Upstream discussion](https://lefttosolve.com/api/desk/board?problem=oeis-a392406&since=0)
 
 ## Reproducing the verification
@@ -25,7 +27,8 @@ cd proofs/oeis-a392406
 lake exe cache get
 lake build
 lake env lean Audit.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v RunResistance
 python3 verify_patterns.py
 ```
 
-Lean checks the exact proposed conclusion against the original definitions. The termination and constant-tail theorems depend on `propext`, `Classical.choice` and `Quot.sound`. The computation certifying the fifteen patterns depends only on `propext`. The Python program independently prints the number of survivors at lengths zero through twelve as `1 2 4 8 13 17 20 18 15 12 8 3 0`. [Exact statement and axiom audit](Audit.lean) · [Machine-readable verification record](verification.json)
+Lean checks the exact proposed conclusion against the original definitions. The termination and constant-tail theorems depend on `propext`, `Classical.choice` and `Quot.sound`. The computation certifying the fifteen patterns depends only on `propext`. After a clean build, `leanchecker` replayed all seven project modules in the kernel. The Python program independently prints the number of survivors at lengths zero through twelve as `1 2 4 8 13 17 20 18 15 12 8 3 0`. [Exact statement and axiom audit](Audit.lean) · [Machine-readable verification record](verification.json)

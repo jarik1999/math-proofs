@@ -158,5 +158,49 @@
     "submission_made": false,
     "acceptance_received": false,
     "website_credit_received": false
-  }
+  },
+  "first_publication": {
+    "github_account": "jarik1999",
+    "public_repository": "jarik1999/math-proofs",
+    "branch": "refs/heads/research/a392406-run-resistance",
+    "first_public_commit": "52dd04a503a747629a87b70ac3d306c6fec0cc2d",
+    "branch_creation_utc": "2026-12-01T17:54:32Z",
+    "activity_id": 52687240630,
+    "activity_url": "https://api.github.com/repos/jarik1999/math-proofs/activity?ref=refs%2Fheads%2Fresearch%2Fa392406-run-resistance&per_page=100",
+    "pull_request": "https://github.com/jarik1999/math-proofs/pull/6",
+    "pull_request_created_utc": "2026-12-01T17:55:02Z",
+    "original_documents": "https://github.com/jarik1999/math-proofs/tree/52dd04a503a747629a87b70ac3d306c6fec0cc2d/proofs/oeis-a392406",
+    "anonymous_original_downloads_sha256": {
+      "run-resistance.pdf": "5244a87637c6d7ac667b705664845c253f40431de0812335a8ec152d701fa663",
+      "RunResistance.lean": "3b4d1eb258640e14439f12b01b13b688e1dda494da2b627edae9ff9f1a273b86",
+      "Audit.lean": "ccc577a852c200ef61a783456eb4b9acd5c623225d55ed01c0822ebfbfb2ecf1",
+      "verification.json": "0d5d0c202693b42130cba16d5c75a16d0623b2a73033358a118b3e73796b2289"
+    }
+  },
+  "project_kernel_replay": {
+    "argv": [
+      "lake",
+      "env",
+      "leanchecker",
+      "-v",
+      "RunResistance"
+    ],
+    "environment": {
+      "LEAN_NUM_THREADS": "1"
+    },
+    "started_utc": "2026-12-01T17:55:34+00:00",
+    "finished_utc": "2026-12-01T17:58:30+00:00",
+    "elapsed_seconds": 175.63,
+    "exit_code": 0,
+    "output": [
+      "replaying RunResistance",
+      "replaying RunResistance.Encoding",
+      "replaying RunResistance.Source",
+      "replaying RunResistance.Checker",
+      "replaying RunResistance.Patterns",
+      "replaying RunResistance.Certificate",
+      "replaying RunResistance.Dynamics"
+    ]
+  },
+  "project_verified_utc": "2026-12-01T17:58:30+00:00"
 }
