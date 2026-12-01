@@ -4,6 +4,8 @@ Philip Weiss asked how many different characteristic polynomials occur when a bi
 
 The paper gives an exact formula for every $n$, and an integer algorithm that recovers every word with the same polynomial as a given input. [Two-page paper](binary-path-spectra.pdf) · [LaTeX source](binary-path-spectra.tex) · [Earlier results and priority search](PRIOR-WORK.md)
 
+The paper and verification were public by **16:43:59 UTC on 1 December 2026**. Left to Solve subsequently recorded the result in its problem notes. Its formal target covers six earlier structural conclusions. [Publication record](https://github.com/jarik1999/math-proofs/pull/4) · [Catalogue note](https://lefttosolve.com/api/desk/board?problem=mo-514920&since=901310)
+
 ## The formula
 
 Set $B=2\cdot 3^n+1$ and $D=2^n$. Start with $M_0(i,j)=1$ when $j=0$ and $M_0(i,j)=0$ otherwise. For $r=0,\ldots,n-1$, compute
