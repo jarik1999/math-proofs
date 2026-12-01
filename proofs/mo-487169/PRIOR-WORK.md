@@ -2,6 +2,18 @@
 
 Sources checked on 1 December 2026. The search included mathematical statements, sequence values, names of continued fractions, both question and sequence identifiers, arXiv and journal records, MathOverflow and Mathematics Stack Exchange, GitHub issues and code, and Left to Solve briefs and note feeds. Written mathematical arguments counted as prior work irrespective of formalization.
 
+## First public proof located for the exact odd-modulus assertion
+
+The dated search found no earlier proof that the least period of $a_{2j}$ is exactly $N$ for **every odd positive modulus**. The earliest public proof located is the one uploaded by **jarik1999** on **1 December 2026 at 15:42:52 UTC**. The contemporaneous record establishes a publication date and attribution. The literature limits below qualify the priority finding, particularly for the full sequence.
+
+| GitHub event | Time on 1 December 2026 (UTC) | Evidence |
+| --- | --- | --- |
+| Creation of public research branch, activity ID `52669221543` | 15:42:52 | [GitHub activity](https://api.github.com/repos/jarik1999/math-proofs/activity?ref=refs%2Fheads%2Fresearch%2Fmo-487169-periods&per_page=100) · [Original immutable tree](https://github.com/jarik1999/math-proofs/tree/8e72f58daaf7bfe02d83c4004fbcdb431979d2f1/proofs/mo-487169) |
+| Pull request #2 opened by jarik1999 | 15:43:21 | [GitHub pull request record](https://api.github.com/repos/jarik1999/math-proofs/pulls/2) |
+| Pull request #2 merged into `main` | 15:43:51 | [Merged pull request](https://github.com/jarik1999/math-proofs/pull/2) · [Merge commit](https://github.com/jarik1999/math-proofs/commit/b57758999a1db1b0e9a2f6500e64af7ebc0fbf27) |
+
+The original commit already contains both exact conjectures, the even-modulus refinement, the two-page paper and the axiom audit. Anonymous downloads of the original public files reproduced the repository bytes. A reader can find both source identifiers, `mo-487169` and `oeis-a001040`, in the repository index. The Left to Solve catalogue returned HTTP 404 for both identifiers when rechecked after publication. [Original verification record](https://github.com/jarik1999/math-proofs/blob/8e72f58daaf7bfe02d83c4004fbcdb431979d2f1/proofs/mo-487169/verification.json) · [MathOverflow ID lookup](https://lefttosolve.com/api/problems/mo-487169) · [OEIS ID lookup](https://lefttosolve.com/api/problems/oeis-a001040)
+
 ## The selected question, MathOverflow 487169
 
 On 4 February 2025 at 10:28:42 UTC, joro asked for the periods of $a_{j+1}=j a_j+a_{j-1}$ with $a_0=0,a_1=1$, and of its even-indexed subsequence. The post has one revision. The Stack Exchange API returned no answers or comments. Searches for the question ID, its title, A001040, the recurrence, the even terms $0,1,10,225,9976$, and the numerators of $[1,2,3,\ldots]$ found no crosspost answering the two period conjectures. [Original post](https://mathoverflow.net/questions/487169/on-the-period-of-an-n-1an-1an-2-modulo-n) · [Revision](https://mathoverflow.net/posts/487169/revisions) · [Answers](https://api.stackexchange.com/2.3/questions/487169/answers?site=mathoverflow) · [Comments](https://api.stackexchange.com/2.3/questions/487169/comments?site=mathoverflow)

@@ -18,7 +18,9 @@
     "output": [
       "replaying ContinuantPeriods with --fresh"
     ],
-    "scope": "Lean rebuilt a fresh kernel environment from the imported and locally defined constants. This is a replay using the Lean kernel."
+    "scope": "Replay of the imported and locally defined constants into a fresh Lean kernel environment.",
+    "build_and_replay_started_utc": "2026-12-01T16:03:15+00:00",
+    "finished_utc": "2026-12-01T16:04:48+00:00"
   },
   "axioms_by_declaration": {
     "ContinuantPeriods.full_least_period": [
@@ -63,7 +65,7 @@
     "matches": []
   },
   "second_isolated_build": {
-    "started": "2026-12-01T15:36:42+00:00",
+    "started": "2026-12-01T16:03:15+00:00",
     "commands": [
       {
         "argv": [
@@ -92,8 +94,8 @@
         ],
         "exit_code": 0,
         "output": [
-          "✔ [3006/3007] Built ContinuantPeriods (3.1s)",
-          "Build completed successfully (3007 jobs)."
+          "✔ [1206/1207] Built ContinuantPeriods (1.7s)",
+          "Build completed successfully (1207 jobs)."
         ]
       },
       {
@@ -128,16 +130,16 @@
         ]
       }
     ],
-    "finished": "2026-12-01T15:36:59+00:00"
+    "finished": "2026-12-01T16:03:31+00:00"
   },
   "sha256": {
-    "ContinuantPeriods.lean": "97ce7d62b3a3b2f0465a2972cc1312818cf79271677f0b7bbae0e842165facd7",
+    "ContinuantPeriods.lean": "95399d9be82735391423d6d2e2beacac1d81125bb0233bfe9527869599310294",
     "Audit.lean": "27e368cf69d2c9066b583b3190b0a359b89344a2d829ce83d091a439fcbc36ca",
     "lake-manifest.json": "6e1badde0599060131f0c06f0bc0dff4185dfba3b15145a64518e57911d53b8c",
     "lakefile.toml": "7b7dd0b3eda852b732d10184e5aa0efc3ffe54e4c25380079deacf80a75831c3",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "periods.tex": "dceb4744721d2791705630219293b3ebeb5ba1c2b258064e2c6ef8292e9c3a61",
-    "periods.pdf": "95b59d00de926eb8b4c310c6befa1bb18356a40a0eaa7c9e8347fbc98f12f37a"
+    "periods.tex": "be2c5a0421155c96698d91d26a319ec825faca081329973fabe3a33e4454a3cb",
+    "periods.pdf": "9ea108ba6b1c3cb3f6f5f38a7c76ef0f81f96c9e17da1d7f199a0654972ac4f6"
   },
   "left_to_solve": {
     "checked_utc": "2026-12-01",
@@ -159,6 +161,49 @@
     "reported_cap": 55000,
     "lease_obtained": false,
     "website_submission": false,
-    "website_acceptance": false
+    "website_acceptance": false,
+    "post_publication_read_only_recheck": {
+      "utc": "2026-12-01T16:08:00+00:00",
+      "catalogue_http_by_id": {
+        "mo-487169": 404,
+        "oeis-a001040": 404
+      },
+      "website_submission": false,
+      "awarded_first_solve": false,
+      "awarded_shortest_proof": false
+    }
+  },
+  "original_publication": {
+    "repository": "jarik1999/math-proofs",
+    "visibility": "public",
+    "author_github": "jarik1999",
+    "branch_created_at_utc": "2026-12-01T15:42:52Z",
+    "branch_activity_id": 52669221543,
+    "branch_event_url": "https://api.github.com/repos/jarik1999/math-proofs/activity?ref=refs%2Fheads%2Fresearch%2Fmo-487169-periods&per_page=100",
+    "original_commit": "8e72f58daaf7bfe02d83c4004fbcdb431979d2f1",
+    "branch_ref": "refs/heads/research/mo-487169-periods",
+    "pr_url": "https://github.com/jarik1999/math-proofs/pull/2",
+    "pr_created_at_utc": "2026-12-01T15:43:21Z",
+    "merged_into_main_at_utc": "2026-12-01T15:43:51Z",
+    "merge_commit": "b57758999a1db1b0e9a2f6500e64af7ebc0fbf27",
+    "anonymous_original_downloads_matched_git_blobs": [
+      "periods.pdf",
+      "ContinuantPeriods.lean",
+      "verification.json"
+    ]
+  },
+  "length_comparison": {
+    "baseline_commit": "8e72f58daaf7bfe02d83c4004fbcdb431979d2f1",
+    "path": "proofs/mo-487169/ContinuantPeriods.lean",
+    "counter": "https://github.com/lefttosolve2/open-math-agents/blob/bd5511578089ba6a0aa0278f1c1db862e56c17c8/tools/prooflen.py",
+    "counter_sha256": "598722cd5a08e507ebcb471cf269f4a3af5cc799d2b794d668787c2cabc811b1",
+    "original_counted_characters": 5343,
+    "revised_counted_characters": 4408,
+    "saved_characters": 935,
+    "percent_shorter": 17.5,
+    "counter_output": "shorter 4408 5343",
+    "identical_public_definitions": 4,
+    "identical_public_theorem_statements": 6,
+    "comparison_scope": "Local comparison of the entire proof file in the two repository editions."
   }
 }

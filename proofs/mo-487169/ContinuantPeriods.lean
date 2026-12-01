@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Data.Nat.Periodic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-! # Periods of A001040 modulo an integer
 
@@ -29,15 +31,10 @@ private theorem v_step (N : ℕ) (z : ℤ) :
   match z with
   | .ofNat 0 => simp [v]
   | .ofNat (n + 1) =>
-    simp only [Int.ofNat_eq_natCast, v, show (↑(n + 1 : ℕ) : ℤ) + 1 = ↑(n + 2 : ℕ) by omega,
-      show (↑(n + 1 : ℕ) : ℤ) - 1 = ↑n by omega, Int.natAbs_natCast, a]
-    simp
+    change (a (n + 2) : ZMod N) = _
+    simp [a, v, show (↑n + 1 : ℤ).natAbs = n + 1 from rfl]
   | .negSucc n =>
-    simp only [Int.negSucc_eq, v, show -(↑n + 1 : ℤ) + 1 = -↑n by omega,
-      show -(↑n + 1 : ℤ) - 1 = -↑(n + 2 : ℕ) by omega, Int.natAbs_neg, Int.natAbs_natCast]
-    simp only [← Int.natCast_succ, Int.natAbs_natCast, a, Int.cast_neg, Int.cast_natCast,
-      Nat.cast_add, Nat.cast_mul]
-    push_cast
+    simp [v, show Int.negSucc n + 1 = -(n : ℤ) by simp, Int.cast_negSucc, a]
     ring
 
 private theorem mirror_at (N c : ℕ) (opp : (c : ZMod N) + c = 0)
@@ -55,74 +52,52 @@ private theorem mirror_at (N c : ℕ) (opp : (c : ZMod N) + c = 0)
     ring_nf at hp hm hi ⊢
     linear_combination hp + hm + hi
 
-private theorem mirror (N i : ℕ) : v N ((N : ℤ) + i) = v N ((N : ℤ) - i) :=
-  mirror_at N N (by simp) (by simp) i
-
-private theorem period_of_mirror (N c : ℕ)
-    (symm : ∀ i : ℕ, v N ((c : ℤ) + i) = v N ((c : ℤ) - i)) : IsPeriod N a (2 * c) := by
+private theorem period_at (N c : ℕ) (opp : (c : ZMod N) + c = 0)
+    (center : (c : ZMod N) * v N c = 0) : IsPeriod N a (2 * c) := by
   intro n
-  have h := symm (c + n)
+  have h := mirror_at N c opp center (c + n)
   rw [show (c : ℤ) + ↑(c + n) = ↑(n + 2 * c) by omega,
     show (c : ℤ) - ↑(c + n) = -(n : ℤ) by omega] at h
   simpa only [v, Int.natAbs_neg, Int.natAbs_natCast] using h
 
 private theorem reflect_period (N : ℕ) : IsPeriod N a (2 * N) :=
-  period_of_mirror N N (mirror N)
+  period_at N N (by simp) (by simp)
 
 private theorem full_dvd (N t : ℕ) (h : IsPeriod N a t) : N ∣ t := by
   have h0 : (a t : ZMod N) = 0 := by simpa [a] using h 0
   have h1 : (a (t + 1) : ZMod N) = 1 := by simpa [add_comm, a] using h 1
-  have h2 : (a (t + 2) : ZMod N) = 1 := by
-    simpa only [add_comm 2 t, show a 2 = 1 from rfl, Nat.cast_one] using h 2
-  simpa [a, h0, h1, ZMod.natCast_eq_zero_iff] using h2
+  simpa [add_comm 2 t, a, h0, h1, ZMod.natCast_eq_zero_iff] using h 2
 
 private theorem even_period (N : ℕ) : IsPeriod N evenTerms N :=
   fun n => by simpa only [evenTerms, Nat.mul_add] using reflect_period N (2 * n)
 
-private theorem pattern (N : ℕ) (c : ℤ)
-    (left : v N (c - 2) = 1) (mid : v N c = 0) (right : v N (c + 2) = 1) :
-    2 * (c : ZMod N) = 0 := by
-  have hmid : v N (c + 1) = v N (c - 1) := by simpa [mid] using v_step N c
-  have hl : (0 : ZMod N) = (c - 1 : ZMod N) * v N (c - 1) + 1 := by
-    simpa [sub_sub, left, mid] using v_step N (c - 1)
-  have hr : (1 : ZMod N) = (c + 1 : ZMod N) * v N (c - 1) := by
-    simpa [add_assoc, right, mid, hmid] using v_step N (c + 1)
-  linear_combination (c - 1 : ZMod N) * hr - (c + 1 : ZMod N) * hl
-
-private theorem even_before (N : ℕ) (hN : 0 < N) : (evenTerms (N - 1) : ZMod N) = 1 := by
-  by_cases small : N = 1
-  · subst N
-    exact Subsingleton.elim _ _
-  · have h := mirror N (N - 2)
-    rw [show (N : ℤ) + ↑(N - 2) = ↑(2 * (N - 1) : ℕ) by omega,
-      show (N : ℤ) - ↑(N - 2) = 2 by omega] at h
-    simpa only [v, Int.natAbs_natCast, evenTerms, show a (2 : ℤ).natAbs = 1 from rfl,
-      Nat.cast_one] using h
+/-- Eliminate the odd-indexed terms between three adjacent even-indexed terms. -/
+private theorem even_identity (N j : ℕ) :
+    (2 * (j : ZMod N) + 1) * (evenTerms (j + 2) : ZMod N) +
+        (2 * j + 3) * (evenTerms j : ZMod N) =
+      ((2 * j + 2) ^ 3 + (2 * j + 2)) * (evenTerms (j + 1) : ZMod N) := by
+  norm_num [evenTerms, Nat.mul_add, a]
+  ring
 
 /-- Every period of the even-indexed terms modulo a positive N satisfies N ∣ 4t. -/
 theorem modulus_dvd_four_mul_even_period (N t : ℕ) (hN : 0 < N) (h : IsPeriod N evenTerms t) :
     N ∣ 4 * t := by
-  have hl := (h (N - 1)).trans (even_before N hN)
-  have hm : (evenTerms (N + t) : ZMod N) = 0 :=
-    (h N).trans (by simpa only [zero_add, show evenTerms 0 = 0 from rfl, Nat.cast_zero]
-      using even_period N 0)
-  have hr : (evenTerms (1 + N + t) : ZMod N) = 1 :=
-    ((h (1 + N)).trans (even_period N 1)).trans (by simp [evenTerms, a])
-  have hp := pattern N (↑(2 * (N + t) : ℕ))
-  rw [show (↑(2 * (N + t) : ℕ) : ℤ) - 2 = ↑(2 * (N - 1 + t) : ℕ) by omega,
-    show (↑(2 * (N + t) : ℕ) : ℤ) + 2 = ↑(2 * (1 + N + t) : ℕ) by omega] at hp
-  have hz := hp hl hm hr
-  apply (ZMod.natCast_eq_zero_iff (4 * t) N).mp
-  norm_num [← mul_assoc] at hz ⊢
-  exact hz
-
-private theorem two_mul_le_of_period (N t : ℕ) (ht : 0 < t)
-    (h : IsPeriod N a t) (hn : ¬ IsPeriod N a N) : 2 * N ≤ t := by
-  obtain ⟨k, rfl⟩ := full_dvd N t h
-  match k with
-  | 0 => simp at ht
-  | 1 => exact (hn (by simpa using h)).elim
-  | k + 2 => simp [Nat.mul_add, Nat.mul_comm N 2]
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN.ne'
+  have mid : (evenTerms (k + 1) : ZMod (k + 1)) = 0 := by
+    simpa [evenTerms, a] using even_period (k + 1) 0
+  have right : (evenTerms (k + 2) : ZMod (k + 1)) = 1 := by
+    simpa [add_comm 1 (k + 1), evenTerms, a] using even_period (k + 1) 1
+  have hk : (k : ZMod (k + 1)) = -1 :=
+    eq_neg_of_add_eq_zero_left (by exact_mod_cast ZMod.natCast_self (k + 1))
+  -- At the zero in the middle, the identity gives the missing left neighbor.
+  have left : (evenTerms k : ZMod (k + 1)) = 1 := by
+    linear_combination (norm := (rw [hk, mid, right]; ring)) even_identity (k + 1) k
+  have shifted := even_identity (k + 1) (k + t)
+  rw [add_right_comm k t 2, add_right_comm k t 1, h, h, h,
+    mid, left, right, Nat.cast_add, hk] at shifted
+  apply (ZMod.natCast_eq_zero_iff _ _).mp
+  push_cast
+  linear_combination shifted
 
 open Classical in
 /-- The first conjecture of MathOverflow 487169, for every positive modulus. -/
@@ -132,20 +107,19 @@ theorem full_least_period (N : ℕ) (hN : 0 < N) :
     Or.inl ⟨hN, h, fun t ht hper => Nat.le_of_dvd ht (full_dvd N t hper)⟩
   else
     Or.inr ⟨Nat.mul_pos (by decide) hN, reflect_period N,
-      fun t ht hper => two_mul_le_of_period N t ht hper h⟩
+      fun t ht hper => le_of_not_gt fun hlt =>
+        h (Nat.eq_of_dvd_of_lt_two_mul ht.ne' (full_dvd N t hper) hlt ▸ hper)⟩
 
 /-- The second conjecture of MathOverflow 487169, including modulus one. -/
 theorem even_least_period (N : ℕ) (hN : Odd N) : IsLeastPeriod N evenTerms N :=
   ⟨hN.pos, even_period N, fun t ht hper =>
-    Nat.le_of_dvd ht ((hN.coprime_two_right.mul_right hN.coprime_two_right).dvd_of_dvd_mul_left
+    Nat.le_of_dvd ht ((hN.coprime_two_right.pow_right 2).dvd_of_dvd_mul_left
       (modulus_dvd_four_mul_even_period N t hN.pos hper))⟩
 
 /-- A residue can be looked up using a table indexed from 0 through 2N-1. -/
 theorem index_reduction (N m : ℕ) : a m % N = a (m % (2 * N)) % N := by
   have h : Function.Periodic (fun j : ℕ => (a j : ZMod N)) (2 * N) := reflect_period N
-  have heq := h.nat_mul (m / (2 * N)) (m % (2 * N))
-  simpa only [Nat.cast_id, Nat.mul_comm (m / (2 * N)), Nat.mod_add_div,
-    ZMod.natCast_eq_natCast_iff'] using heq
+  exact (ZMod.natCast_eq_natCast_iff' _ _ _).mp (h.map_mod_nat m).symm
 
 private theorem term_even_iff (k : ℕ) : 2 ∣ a k ↔ 4 ∣ k := by
   have h : a k % 2 = a (k % 4) % 2 := index_reduction 2 k
@@ -156,18 +130,14 @@ private theorem term_even_iff (k : ℕ) : 2 ∣ a k ↔ 4 ∣ k := by
 /-- For an even modulus N = 2k, N itself is a period exactly when 8 divides N. -/
 theorem even_modulus_period_iff (k : ℕ) (hk : 0 < k) :
     IsPeriod (2 * k) a (2 * k) ↔ 4 ∣ k := by
-  have center : ((k : ZMod (2 * k)) * v (2 * k) k = 0) ↔ 4 ∣ k :=
-    calc
-      _ ↔ 2 * k ∣ k * a k := by
-        simpa only [v, Int.natAbs_natCast, Nat.cast_mul] using
-          ZMod.natCast_eq_zero_iff (k * a k) (2 * k)
-      _ ↔ 2 ∣ a k := by
-        simpa only [Nat.mul_comm 2 k] using Nat.mul_dvd_mul_iff_left (b := 2) (c := a k) hk
-      _ ↔ 4 ∣ k := term_even_iff k
+  have center : ((k : ZMod (2 * k)) * v (2 * k) k = 0) ↔ 4 ∣ k := by
+    change (k : ZMod (2 * k)) * (a k : ZMod (2 * k)) = 0 ↔ _
+    rw [← Nat.cast_mul, ZMod.natCast_eq_zero_iff, Nat.mul_comm 2 k,
+      Nat.mul_dvd_mul_iff_left hk, term_even_iff]
   rw [← center]
   constructor
   · intro h
-    have hm := mirror (2 * k) (k - 1)
+    have hm := mirror_at (2 * k) (2 * k) (by simp) (by simp) (k - 1)
     rw [show (↑(2 * k) : ℤ) + ↑(k - 1) = ↑(k - 1 + 2 * k : ℕ) by omega,
       show (↑(2 * k) : ℤ) - ↑(k - 1) = ↑k + 1 by omega] at hm
     have neighbors : v (2 * k) (↑k + 1) = v (2 * k) (↑k - 1) := by
@@ -175,10 +145,9 @@ theorem even_modulus_period_iff (k : ℕ) (hk : 0 < k) :
       exact hm.symm.trans (h (k - 1))
     simpa [neighbors] using (v_step (2 * k) (k : ℤ)).symm
   · intro h
-    apply period_of_mirror (2 * k) k
     have opposite : (k : ZMod (2 * k)) + k = 0 := by
       simpa only [two_mul, Nat.cast_add] using (ZMod.natCast_self (2 * k))
-    exact mirror_at (2 * k) k opposite h
+    exact period_at (2 * k) k opposite h
 
 /-- A modulus larger than the term can require an output with at least n+1 bits. -/
 theorem large_output (n : ℕ) : 2 ^ n ≤ a (n + 2) % (a (n + 2) + 1) := by

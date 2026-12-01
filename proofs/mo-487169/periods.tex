@@ -6,13 +6,18 @@
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
-\hypersetup{pdftitle={The least periods of A001040 modulo an integer}}
+\hypersetup{pdftitle={The least periods of A001040 modulo an integer},
+  pdfauthor={jarik1999},pdfsubject={The two period conjectures of MathOverflow 487169},
+  pdfkeywords={MathOverflow 487169, mo-487169, OEIS A001040, oeis-a001040, least period, continuants}}
 \newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak\smallskip}
 \begin{document}
-{\small MathOverflow 487169 \hfill 1 December 2026}
+{\small \href{https://mathoverflow.net/questions/487169}{MathOverflow 487169}
+  \hfill \href{https://oeis.org/A001040}{OEIS A001040}}
 
 \smallskip
 {\LARGE\bfseries The least periods of A001040\\[2pt] modulo an integer\par}
+{\small \href{https://github.com/jarik1999}{jarik1999}
+  \hfill \href{https://github.com/jarik1999/math-proofs/pull/2}{First published 1 December 2026}\par}
 \medskip
 Start with $a_0=0$, $a_1=1$, and form each new term by the rule
 \[
@@ -55,32 +60,29 @@ Thus $N\mid t$. The least positive period is at most $2N$, so it is $N$ or $2N$.
 
 \newpage
 \heading{Three even terms force the odd-modulus answer}
-Let $b_j=a_{2j}$. The period $2N$ for $a$ gives period $N$ for $b$, including
-at signed indices. If $t$ is any period of $b$ for $j\geq0$, the equality
-$b_{j+t}\equiv b_j$ also holds for $j<0$. Indeed, add the same sufficiently
-large multiple of $N$ to both subscripts and use the equality at the resulting
-nonnegative indices.
+Write $b_j=a_{2j}$. Since $2N$ is a period of $a$, $N$ is a period of $b$.
+Take an even index $c\geq2$ where $a_c\equiv0$. The recurrence at $c$ gives
+$a_{c+1}\equiv a_{c-1}$. Write $y$ for their common remainder. The recurrences
+one step either side give
+\[
+       a_{c-2}\equiv -(c-1)y,\qquad a_{c+2}\equiv(c+1)y.
+\]
+Eliminating $y$ gives $(c-1)a_{c+2}+(c+1)a_{c-2}\equiv0$.
 
-At $j=-1,0,1$ the terms of $b$ are $1,0,1$. Translate them by $t$ and put
-$c=2t$. Then
-\[
-       a_{c-2}\equiv1,\qquad a_c\equiv0,\qquad a_{c+2}\equiv1.
-\]
-The recurrence at $c$ gives $a_{c+1}\equiv a_{c-1}$. Write $y$ for their
-common remainder. The recurrences at $c-1$ and $c+1$ give
-\[
-       (c-1)y\equiv -1,\qquad (c+1)y\equiv 1.
-\]
-Multiplying the first by $c+1$ and the second by $c-1$ gives the same left
-side, so $-(c+1)\equiv c-1$. Hence $N\mid 2c=4t$. For odd $N$ this implies
-$N\mid t$. Since $N$ itself is a period of $b$, it is the least one. The
-argument includes $N=1$.
+First take $c=2N$. We have $a_{2N}\equiv a_0=0$ and
+$a_{2N+2}\equiv a_2=1$. Since $c\equiv0$, the identity gives
+$a_{2N-2}\equiv1$. Thus $b_{N-1},b_N,b_{N+1}$ have residues $1,0,1$.
+
+Any period $t$ of $b$ repeats this triple at $N-1+t,N+t,N+1+t$.
+Now take $c=2(N+t)$. Both outside terms in the identity are congruent to $1$, so
+$(c-1)+(c+1)\equiv0$. Thus $N\mid 2c$, giving $N\mid4t$.
+For odd $N$ we can cancel $4$, so every period is a multiple of $N$.
 
 \heading{Which full period occurs for even moduli?}
 Write $N=2k$. If $k a_k\equiv0$, reflection at $c=k$ gives period $2k$.
-Conversely, if $2k$ is a period, then
-$a_{k+1}\equiv a_{1-k}=a_{k-1}$. Here the signed shift is justified as above,
-using the known period $2N$ of $a$. The recurrence at $k$ gives $k a_k\equiv0$.
+Conversely, reflection about $N=2k$ gives $a_{k+1}\equiv a_{3k-1}$.
+If $2k$ is a period, $a_{3k-1}\equiv a_{k-1}$. The recurrence at $k$
+now gives $k a_k\equiv0$.
 Thus $N$ is a period exactly when $2k$ divides $k a_k$, or equivalently when
 $a_k$ is even. Modulo $2$ the known period $4$ repeats the first four residues
 $0,1,1,1$. Hence $a_k$ is even precisely when $4\mid k$, which is equivalent to
@@ -101,5 +103,7 @@ in 2025. The signed-index symmetry was recorded by Michael Somos in
 \href{https://oeis.org/A001040}{OEIS A001040} in 2005. For earlier return
 congruences and periods of related recurrences, see
 \href{https://doi.org/10.2307/2370436}{D.\ N.\ Lehmer (1918), \S XIV}, and
-\href{https://doi.org/10.1016/j.laa.2008.04.021}{C.\ Elsner and T.\ Komatsu (2008)}.}
+\href{https://doi.org/10.1016/j.laa.2008.04.021}{C.\ Elsner and T.\ Komatsu (2008)}.
+The \href{https://github.com/jarik1999/math-proofs/tree/8e72f58daaf7bfe02d83c4004fbcdb431979d2f1/proofs/mo-487169}{original paper and Lean audit}
+were published together. This note was developed with OpenAI Codex.}
 \end{document}
