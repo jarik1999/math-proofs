@@ -4,117 +4,120 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Counting the characteristic polynomials of binary paths},pdfauthor={jarik1999}}
-\newcommand{\Z}{\mathbb Z}
 \newcommand{\rank}{\operatorname{rank}}
+\newcommand{\quo}{\operatorname{quo}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.5pt}
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Counting the characteristic polynomials\\[3pt] of binary paths}\\[6pt]
-{\small jarik1999 \quad $\cdot$ \quad 1 December 2026}
+{\small jarik1999 \quad $\cdot$ \quad Revised 1 December 2026}
 \end{center}
 
-Given a word \(w=b_1\cdots b_n\) of zeros and ones, put its letters on the diagonal
-of an \(n\times n\) matrix \(H_w\), put ones immediately above and below the
-diagonal, and put zeros elsewhere. Philip Weiss asked how many different
-polynomials \(P_w(X)=\det(XI-H_w)\) occur, and when two words have the same
-polynomial. Write \(a_n\) for the count and set \(P_{\varnothing}=1\).
-For example, \(00,01,10,11\) give \(X^2-1,X^2-X-1,X^2-X-1,(X-1)^2-1\), so \(a_2=3\).
+Put a binary word \(w\) on the diagonal of a path matrix \(H_w\), with ones
+immediately above and below the diagonal and zeros elsewhere. Philip Weiss
+asked how many distinct polynomials \(P_w(X)=\det(XI-H_w)\) occur at length
+\(n\), and which words share a polynomial. Write \(a_n\) for the count.
+For example, \(00,01,10,11\) give \(X^2-1,X^2-X-1,X^2-X-1,(X-1)^2-1\), so
+\(a_2=3\). \href{https://mathoverflow.net/questions/514920}{Original question.}
 
-\textbf{An exact formula.}
-Fix \(n\), put \(B=2\cdot3^n+1\) and \(D=2^n\). For nonnegative \(i,j\), set
-\(M_0(i,j)=1\) if \(j=0\), and \(0\) otherwise. Form the integers
+\textbf{An exact count for every length.}
+Set \(B=2\cdot3^n+1\), \(D=2^n\), and \(M_0(i,j)=1\) if \(j=0\), or \(0\)
+otherwise. For nonnegative integers \(i,j\), form
 \[
- M_{r+1}(i,j)=
- \sum_{h=0}^i(-1)^h\binom ih
- \bigl(B^{\,i-h}+(B-1)^{\,i-h}\bigr)M_r(i-h+j,h).
+ M_{r+1}(i,j)=\sum_{h=0}^i(-1)^h\binom ih
+ \bigl(B^{i-h}+(B-1)^{i-h}\bigr)M_r(i-h+j,h).
 \]
-Then the following matrix, defined entirely by \(n\), gives the answer.
+Then the following integer matrix, built from \(n\) alone, gives the answer.
 \[
- \boxed{\displaystyle a_n=\rank_{\mathbb Q}
-          \bigl[M_n(i+j,0)\bigr]_{0\le i,j<D}.}
+ \boxed{\displaystyle a_n=\rank_{\mathbb Q} H,\qquad
+ H=\bigl[M_n(i+j,0)\bigr]_{0\le i,j<D}.}
 \]
-For a fixed \(i+j\), each stage uses only moments of that same total degree.
-The matrix has exponential dimension. For comparing individual words there
-is a smaller calculation.
 
-\textbf{A single integer for each word.}
-Starting with \((p,q)=(1,0)\), read the word from right to left. For a bit \(b\)
-replace the pair by \(\bigl((B-b)p-q,p\bigr)\). Two words of length \(n\)
-have the same characteristic polynomial if and only if their final first
-coordinates agree.
+\textit{Proof.} Start the empty word with \((P,Q)=(1,0)\). Expansion of the
+tridiagonal determinant along its first row shows that prepending a bit \(b\)
+replaces the pair by
+\[
+                 (P,Q)\longmapsto ((X-b)P-Q,P).
+\]
+The first coordinate is \(P_w\). For a nonempty word the second, \(Q_w\), is
+the characteristic polynomial after deleting its first bit. Each new coefficient
+is a signed sum of at most three old ones, so its absolute value at length
+\(n\) is at most \(3^n\). Thus \(p_w=P_w(B)\) distinguishes different
+polynomials at this length. Indeed, divide a nonzero difference by its lowest
+power of \(X\). Its constant term has absolute value strictly between zero and
+\(B\), whereas vanishing at \(B\) would make that term a multiple of \(B\).
 
-To prove this, first use an indeterminate \(X\) in place of \(B\). Expansion
-of the tridiagonal determinant along its first row gives
-\(P_{bcw}=(X-b)P_{cw}-P_w\), with \(P_b=X-b\).
-Thus the first coordinate is \(P_w(X)\) and the second is the preceding
-continuant. Both start with coefficients of absolute value at most one.
-Each new coefficient comes from at most three old coefficients, with signs.
-Induction bounds every coefficient after \(n\) letters by \(3^n\).
+Write \(q_w=Q_w(B)\), keeping \(B\) fixed at intermediate lengths. The binomial
+expansion of \(((B-b)p_w-q_w)^i p_w^j\), summed over the two bits, gives the
+displayed recurrence. Hence \(M_r(i,j)=\sum_{|w|=r}p_w^i q_w^j\), with \(0^0=1\).
 
-If \(P_u-P_v\ne0\), its first nonzero coefficient, in ascending degree,
-has absolute value strictly less than \(B\). Divide out the corresponding
-power of \(X\). If the difference vanished at \(B\), the remaining constant
-term would be a nonzero multiple of \(B\), which is impossible. Hence evaluation
-at \(B\) distinguishes all the polynomials at this length. For instance, at
-\(n=2\) the four integer values are \(360,341,341,323\).
+For \(f(T)=\sum_{j<D}c_jT^j\), the \(i\)-th entry of \(Hc\) is
+\(\sum_w p_w^i f(p_w)\), and \(c^{\mathsf T}Hc=\sum_w f(p_w)^2\).
+Thus \(Hc=0\) exactly when \(f\) vanishes at every distinct \(p_w\).
+Such polynomials are precisely the multiples of \(\prod_x(T-x)\), with \(x\)
+running over the \(a_n\) distinct values. Their space in degrees below \(D\)
+has dimension \(D-a_n\). Rank--nullity proves the formula. \hfill\rule{0.65ex}{0.65ex}
 
 \newpage
-\textbf{Why the rank counts spectra.}
-Let \((p_w,q_w)\) be the integer pair just constructed, still using the same
-\(B\) for every intermediate length. We claim that
-\[
- M_r(i,j)=\sum_{|w|=r}p_w^i q_w^j,\qquad 0^0=1.
-\]
-This is the stated initialization at \(r=0\). Prepending \(b\) contributes
-\(\big((B-b)p_w-q_w\big)^i p_w^j\). Expand the power by the binomial theorem
-and add the contributions for \(b=0,1\). Taking \(h\) factors of \(-q_w\)
-gives exactly the summand in the displayed recurrence.
+\begin{center}
+{\Large\bfseries Recovering all words with a given polynomial}
+\end{center}
 
-Let \(x_1,\ldots,x_m\) be the distinct final first coordinates, with
-multiplicities \(c_1,\ldots,c_m\). By the integer test \(m=a_n\).
-The moment matrix factors as
-\[
- H=V^{\mathsf T}\operatorname{diag}(c_1,\ldots,c_m)V,\qquad
- V_{k j}=x_k^j\quad(0\le j<D).
-\]
-This gives \(\rank H\le m\). Its leading \(m\times m\) minor has determinant
-\[
- \left(\prod_{k=1}^m c_k\right)
- \prod_{1\le k<\ell\le m}(x_\ell-x_k)^2\ne0
-\]
-by the Vandermonde determinant. Thus \(\rank H=m\), proving the formula.
-In the length-two example the three distinct integers give multiplicities
-\(1,2,1\). The \(4\times4\) matrix has rank three.
+Given a length \(n\) and a target polynomial \(P\), try every binary prefix
+\(s\) of length \(k=\lfloor n/2\rfloor\). Each prefix gives at most one answer.
+The following test recovers all answers in \(2^k\) trials.
 
-\textbf{Recovering all words with a given spectrum.}
-Evaluate one word to get its numerator \(p\). Try the integers \(0\le q<p\).
-Starting at \((p,q)\), use the following rule \(n\) times, reading the
-recovered word \emph{from left to right}.
+\textbf{1. Recover the missing polynomial.}
+Compute \((A,C)=(P_s,Q_s)\) by the two-coordinate recurrence on page one.
+Put \(\delta=0\) for even \(n\) and \(\delta=1\) for odd \(n\). Form
 \[
- b=\begin{cases}1& p\le (B-1)q,\\0& p>(B-1)q,\end{cases}
- \qquad (p,q)\longleftarrow\bigl(q,(B-b)q-p\bigr).
+                      Q=\quo(CP+\delta A,A),
 \]
-Keep the word exactly when the final pair is \((1,0)\).
-This lists every word with the original spectrum. Discard the input and its
-reversal to obtain exactly its other partners.
+where \(\quo(F,A)\) is the quotient in ordinary polynomial long division by
+the monic polynomial \(A\).
 
-Indeed every forward pair \((u,v)\) satisfies \(0\le v<u\).
-The property starts at \((1,0)\) and is preserved since \(B\ge3\).
-For the next pair \((p,q)=((B-b)u-v,u)\), one has
-\(p-(B-1)q=(1-b)u-v\). Its sign recovers \(b\), and the update recovers
-\((u,v)\). Conversely, an accepted sequence of steps retraces a forward
-encoding from \((1,0)\). Its first coordinate is the prescribed \(p\),
-so the integer test gives the required polynomial. Each accepted word
-determines its starting denominator uniquely.
+\textbf{2. Read the bits.}
+Start with \(p=P(3)\), \(q=Q(3)\). Repeat the following \(n\) times, recording
+the bits from left to right.
+\[
+ b=\begin{cases}1 & p\le 2q,\\0 & p>2q,\end{cases}
+ \qquad (p,q)\longleftarrow(q,(3-b)q-p).
+\]
+Keep the word if the final pair is \((1,0)\), its prefix is \(s\), and its
+characteristic polynomial is \(P\). Removing a given word and its reversal
+leaves exactly its other partners.
 
-\smallskip
-\textbf{Context and verification.}
-The \href{https://mathoverflow.net/questions/514920}{original question}
-and \href{https://mathoverflow.net/a/515106}{its earlier answer} give explicit
-non-reversal collisions, families of unbounded multiplicity and a polynomial
-Euclidean test. The count here uses the classical finite-moment
-Vandermonde factorization. The integer formula and decoder are verified
-in Lean 4.33.1. A sharp asymptotic for \(a_n\) remains open in the sources
-we found. \href{https://github.com/jarik1999/math-proofs/tree/research/binary-path-spectra-20261201/proofs/binary-path-spectra}{Proof files, priorities and references.}
+\textit{Why the prefix suffices.} Suppose \(w=st\) has the target polynomial.
+Each forward step acts on a column by a matrix of determinant one.
+Applying the steps for \(s\) to both columns \((1,0)^{\mathsf T}\) and
+\((P_t,Q_t)^{\mathsf T}\) therefore preserves their determinant, giving
+\[
+                    A Q_w-C P_w=Q_t.
+\]
+If \(n=2k>0\), then \(Q_t\) has degree \(k-1\). If \(n=2k+1\), then \(Q_t\)
+and \(A\) are both monic of degree \(k\), so their leading terms cancel.
+In either case \(\delta A-Q_t\) has degree below \(k\). For the empty word
+the remainder is zero. Consequently
+\(CP_w+\delta A=AQ_w+(\delta A-Q_t)\), proving that the quotient is \(Q_w\).
+
+At \(X=3\) every valid pair \((u,v)\) satisfies \(0\le v<u\), by induction
+from \((1,0)\). After prepending \(b\), the new pair satisfies
+\(p-2q=(1-b)u-v\). Its sign recovers the bit and the update recovers \((u,v)\).
+Every genuine word is therefore found under its own prefix, and every output
+passes the polynomial check. \hfill\rule{0.65ex}{0.65ex}
+
+For an odd-length example, take \(w=010\). Its polynomial is
+\(P=X^3-X^2-2X\), and the prefix \(0\) gives \(A=X\), \(C=1\).
+The quotient of \(P+X\) by \(X\) is \(X^2-X-1\), the polynomial for the
+remaining word \(10\).
+
+For the question's eight-bit example, the 16 prefixes return
+\(00011011\), \(00100111\), and their two reversals \(11011000\), \(11100100\).
+The earlier answer gives infinite collision families and a polynomial Euclidean
+test. Uniqueness from half the Jacobi data has classical precedents. A sharp
+asymptotic equivalent for \(a_n\) remains open in the sources located.
+\href{https://mathoverflow.net/a/515106}{Earlier answer.}
+\href{https://authors.library.caltech.edu/records/zvw7k-jcq35}{Gesztesy and Simon.}
+\href{https://github.com/jarik1999/math-proofs/tree/main/proofs/binary-path-spectra}{Lean proofs, code and priority record.}
 \end{document}
