@@ -66,22 +66,17 @@ private theorem half_bound (s : Finset ℕ) (t : ℕ)
     (hs : ∀ x ∈ s, 0 < x ∧ x < t)
     (hp : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → x + y ≠ t) :
     s.card ≤ t / 2 := by
-  let f (x : ℕ) := min x (t - x)
-  have maps : Set.MapsTo f (s : Set ℕ) (Icc 1 (t / 2) : Finset ℕ) := by
-    intro x hx
+  suffices s.card ≤ (Icc 1 (t / 2)).card by simpa using this
+  apply card_le_card_of_injOn (fun x => min x (t - x))
+  · intro x hx
     have := hs x hx
-    apply mem_Icc.mpr
-    dsimp [f]
-    omega
-  have inj : Set.InjOn f (s : Set ℕ) := by
-    intro x hx y hy he
+    exact mem_Icc.mpr (by dsimp only; omega)
+  · intro x hx y hy he
     have hx' := hs x hx
     have hy' := hs y hy
-    by_contra hne
-    have := hp x hx y hy hne
-    dsimp [f] at he
+    have := hp x hx y hy
+    dsimp only at he
     omega
-  simpa using card_le_card_of_injOn f maps inj
 
 private theorem no_top_pair (c : ℤ) (n : ℕ) (hn : 2 * c < (n : ℤ))
     {s : Finset ℕ} (hs : s ⊆ Icc 1 n) (h : Admissible (c + 1) s)
@@ -104,41 +99,21 @@ private theorem insert_iff (c : ℤ) (n : ℕ) (hn : 2 * c < (n : ℤ))
   have hc : ((insert (n + 1) s).card : ℤ) + c = (s.card : ℤ) + (c + 1) := by
     rw [card_insert_of_notMem (without_top hs), Nat.cast_add_one]
     ring
-  constructor
-  · intro h x hx y hy hxy
-    rw [← hc]
-    exact h x (mem_insert_of_mem hx) y (mem_insert_of_mem hy) hxy
-  · intro h x hx y hy hxy
-    rw [hc]
-    rcases mem_insert.mp hx with rfl | hx
-    · have hy' := mem_of_mem_insert_of_ne hy (Ne.symm hxy)
-      simpa using no_top_pair c n hn hs h hy'
-    · rcases mem_insert.mp hy with rfl | hy
-      · simpa [add_comm (x : ℤ)] using no_top_pair c n hn hs h hx
-      · exact h x hx y hy hxy
+  have safe (good : Admissible (c + 1) s) (y : ℕ) (hy : y ∈ s) := no_top_pair c n hn hs good hy
+  simp only [Admissible, forall_mem_insert, hc, Nat.cast_add_one]
+  grind [Admissible]
 
 /-- Split by whether the subset contains the new greatest element. -/
 theorem count_step (c : ℤ) (n : ℕ) (hn : 2 * c < (n : ℤ)) :
     count c (n + 1) = count c n + count (c + 1) n := by
   classical
-  have split : family c (n + 1) = family c n ∪ (family (c + 1) n).image (insert (n + 1)) := by
-    unfold family
-    rw [← Finset.insert_Icc_right_eq_Icc_add_one (show 1 ≤ n + 1 by omega),
-      powerset_insert, filter_union, filter_image]
-    congr 2
-    apply filter_congr
-    exact fun s hs => insert_iff c n hn (mem_powerset.mp hs)
-  have omits {d : ℤ} {u : Finset ℕ} (hu : u ∈ family d n) : n + 1 ∉ u :=
-    without_top (mem_powerset.mp (mem_filter.mp hu).1)
-  have hd : Disjoint (family c n) ((family (c + 1) n).image (insert (n + 1))) := by
-    apply Finset.disjoint_left.mpr
-    rintro t ht hi
-    obtain ⟨s, _, rfl⟩ := mem_image.mp hi
-    exact omits ht (mem_insert_self _ _)
-  have hinj : Set.InjOn (insert (n + 1)) (family (c + 1) n : Set (Finset ℕ)) := by
-    intro s hs t ht he
-    simpa [omits hs, omits ht] using congrArg (fun u : Finset ℕ => u.erase (n + 1)) he
-  simp only [count, split, card_union_of_disjoint hd, card_image_of_injOn hinj]
+  simp only [count, family, Finset.card_filter]
+  rw [← Finset.insert_Icc_right_eq_Icc_add_one (show 1 ≤ n + 1 by omega),
+    sum_powerset_insert (by simp : n + 1 ∉ Icc 1 n)]
+  congr 1
+  apply sum_congr rfl
+  intro s hs
+  simp only [insert_iff c n hn (mem_powerset.mp hs)]
 
 private theorem correction (c : ℤ) :
     ∃ E : ℚ[X], (1 - PowerSeries.X) * series c - PowerSeries.X * series (c + 1) =
