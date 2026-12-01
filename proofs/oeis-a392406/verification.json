@@ -233,5 +233,23 @@
       "replaying RunResistance.Dynamics"
     ]
   },
-  "project_verified_utc": "2026-12-01T17:58:30+00:00"
+  "project_verified_utc": "2026-12-01T17:58:30+00:00",
+  "theorem_dependency_replay": {
+    "started_utc": "2026-12-01T18:07:21+00:00",
+    "finished_utc": "2026-12-01T18:09:11+00:00",
+    "elapsed_seconds": 109.76,
+    "exit_code": 0,
+    "command": "LEAN_NUM_THREADS=1 lake env lean --run tools/ReplayTheorems.lean",
+    "replay_tool_sha256": "b8f63d67c9712879d9e6f92dd9151b84c63a3b85b83073b2b9bf7f75523c361f",
+    "output": [
+      "Collected 6231 declarations.",
+      "Axiom in dependency closure: Classical.choice",
+      "Axiom in dependency closure: propext",
+      "Axiom in dependency closure: Quot.sound",
+      "Kernel replay from an empty environment passed for RunResistance.termination.",
+      "Kernel replay from an empty environment passed for RunResistance.stable_tail.",
+      "Kernel replay from an empty environment passed for RunResistance.eventually_constant."
+    ],
+    "scope": "RunResistance.termination, RunResistance.stable_tail and RunResistance.eventually_constant, all used declarations and their inductive constructor groups. The driver checks the axiom names and that all three targets are present as theorems with their original types in the new kernel environment."
+  }
 }
