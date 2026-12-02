@@ -1,0 +1,92 @@
+{
+  "verified_at_utc": "2026-12-02T13:42:59+00:00",
+  "project": "WinningTeams",
+  "source": "https://mathoverflow.net/questions/467651#comment1214143_467651",
+  "catalogue_status": "Earlier accepted disproof for the unrestricted question (six players, equal teams); this follow-up has no separate website submission.",
+  "earlier_public_proof": "https://github.com/lefttosolve2/open-math-agents/pull/74238",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "clean_build": "New directory containing only the pinned project sources; fresh project outputs; existing compiled dependencies reused.",
+  "commands": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "last_line": "Build completed successfully (3020 jobs)."
+    },
+    {
+      "command": "lake env lean Audit.lean",
+      "exit_code": 0,
+      "axioms_by_declaration": {
+        "WinningTeams.bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.strict_spectrum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.weights_no_ties": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.exact_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.odd_player_answer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.balanced_missing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WinningTeams.gap_free_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "command": "lake env leanchecker -v WinningTeams Audit",
+      "exit_code": 0,
+      "output": [
+        "replaying Audit",
+        "replaying WinningTeams"
+      ]
+    }
+  ],
+  "sha256": {
+    "WinningTeams.lean": "5bddd3f463f13ebf3ea21a9cc085bab052d1fbef250d49c2fca7321734ad6c97",
+    "Audit.lean": "850c1bebb0e15e13201c08e0e244c5df0d50846f5ca41796cfbb8ff2b0eb5c63",
+    "lakefile.toml": "3ad636b76ea8da453d03fc1f505b31c7d6556800a9d2aba206b1b48b9abfcc8f",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "4b5224a666980298751b3784d19798330a9b13010fc4d09bc6064a6df4ad3761",
+    "winning-team-counts.pdf": "e4bc1d8eaa7767eab75d5344df3ecfece473455c6db4ddb9c3ce8723c821c194",
+    "winning-team-counts.tex": "f27d7e2b7b22baf786deb2edc481dbcf646e6c60b77e5b4e1a9a8c40900b46a1",
+    "PRIOR-WORK.md": "fe3c357e35cdd94993f10a1885c0305e0866f61d98b780887624729f9d919321",
+    "README.md": "84628ddcfb1c7b0cb4553761ffb4740ba0949a9c4ecb40170c230eaa5511d784"
+  }
+}

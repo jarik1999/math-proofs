@@ -1,5 +1,9 @@
 # Math proofs
 
+## MathOverflow 467651 · Which counts of winning teams are possible?
+
+Every number between the sharp bounds occurs for an odd number of players. The same construction works for every team larger than half the field. The two-page paper and Lean proof classify all allowed team sizes, including the four-player exception. This answers the author's odd-player follow-up to the earlier balanced-team counterexample. [Paper](proofs/winning-team-counts/winning-team-counts.pdf) · [Lean proof and audit](proofs/winning-team-counts/README.md) · [Prior work](proofs/winning-team-counts/PRIOR-WORK.md) · [Original question](https://mathoverflow.net/questions/467651#comment1214143_467651)
+
 ## OEIS A392406 · Every runs-resistance extension reaches Faye’s stopping rule
 
 Append to a list the number of run-length encodings it takes to reach a single entry, then repeat. We prove Frederik G. Faye’s conjecture that every nonempty finite integer seed eventually meets his stopping rule and thereafter appends the same integer forever. The proof rules out fifteen patterns of successive run lengths. Left to Solve lists the question as `oeis-a392406`. [Three-page paper](proofs/oeis-a392406/run-resistance.pdf) · [Lean proof and reproduction](proofs/oeis-a392406/README.md) · [Dated priority search](proofs/oeis-a392406/PRIOR-WORK.md) · [Verification record](proofs/oeis-a392406/verification.json)
