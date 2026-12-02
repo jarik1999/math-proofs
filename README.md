@@ -1,5 +1,9 @@
 # Math proofs
 
+## MathOverflow 185749 · Counting clusters in a graph on Boolean functions
+
+An exact formula counts the size-$a$ sets of Boolean functions whose internal edges make up at least a proportion $b$ of their incident edges. It groups functions by the frequencies of rows in their joint truth table. The Lean proof covers every cube dimension, coordinate count, set size and real threshold. [Two-page paper](proofs/mo-185749/boolean-clustering.pdf) · [Lean proof and reproduction](proofs/mo-185749/README.md) · [Prior-work search](proofs/mo-185749/PRIOR-WORK.md) · [Original question](https://mathoverflow.net/questions/185749)
+
 ## MathOverflow 467651 · Which counts of winning teams are possible?
 
 Every number between the sharp bounds occurs for an odd number of players. The same construction works for every team larger than half the field. The two-page paper and Lean proof classify all allowed team sizes, including the four-player exception. This answers the author's odd-player follow-up to the earlier balanced-team counterexample. [Paper](proofs/winning-team-counts/winning-team-counts.pdf) · [Lean proof and audit](proofs/winning-team-counts/README.md) · [Prior work](proofs/winning-team-counts/PRIOR-WORK.md) · [Original question](https://mathoverflow.net/questions/467651#comment1214143_467651)

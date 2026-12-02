@@ -1,0 +1,109 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=.78in,bottom=.84in,left=.95in,right=.95in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\hypersetup{pdftitle={Counting clusters in a composition graph of Boolean functions},pdfauthor={jarik1999}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\ind}{1}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Counting clusters in a composition graph\\[2pt] of Boolean functions}\\[7pt]
+  {\small jarik1999 \qquad 2 December 2026}
+\end{center}
+
+Given a set of Boolean functions, how often does an edge touching that set stay
+inside it? We give an exact formula for the number of sets whose proportion of
+internal edges exceeds or equals a prescribed threshold. It answers the counting
+question posed by user61075 on 30 October 2014.
+\href{https://mathoverflow.net/questions/185749}{MathOverflow 185749.}
+
+\heading{The graph}
+Let $X=\{0,1\}^n$, let $q=2^n$, and use all functions $X\to X$ as vertices.
+Let $H$ consist of maps $h:X\to X$ for which some set of $k$ coordinates
+determines $h(x)$. Each pair $(h,g)$ with $h\in H$ gives the directed edge
+$h\circ g\longrightarrow g$. Distinct labels can give parallel edges. A label
+with several coordinate witnesses occurs only once. Count an incident loop once.
+
+\heading{The formula}
+Fix a size $a\ge0$ and a real threshold $b$. Write $[a]=\{1,\ldots,a\}$.
+A row $r\in X^a$ gives the output values of $a$ labeled functions at one input.
+Sum over all assignments of integers $m_r\ge0$ to the rows with
+$\sum_r m_r=q$. Write $U=\{r:m_r>0\}$. Keep $m$ only if every two different
+column indices $i,j$ have $r_i\ne r_j$ for some $r\in U$. For $h\in H$ put
+$d_h(z)=|\{y\in X:h(y)=z\}|$ and define
+\begin{align*}
+ I_h(m)&=\#\{j\in[a]:\ \exists i\in[a],\ h(r_j)=r_i\ \text{for every }r\in U\},\\
+ O_h(m)&=\sum_{i=1}^a\ \prod_{r\in U}d_h(r_i)^{m_r},\\
+ J(m)&=\sum_{h\in H} I_h(m),\qquad
+ L(m)=\sum_{h\in H}\bigl(a+O_h(m)-I_h(m)\bigr).
+\end{align*}
+Here $J$ counts internal edges and $L$ counts incident edges. Set $J/L=0$
+when $L=0$. This convention covers the empty set and the empty label family,
+including $k>n$. For $a>0$ and $0\le k\le n$ the denominator is positive.
+
+\textbf{Theorem.} The requested number of unordered sets is
+\[
+ \boxed{\displaystyle
+ N(n,k,a,b)=\frac{1}{a!}
+ \sum_{\substack{\sum_r m_r=q\\\mathrm{columns\ distinct}}}
+ \frac{q!}{\prod_r m_r!}\,
+ \ind\!\left\{\frac{J(m)}{L(m)}\ge b\right\}.}
+\]
+The indicator equals one when the threshold holds and zero otherwise. The sum uses row multiplicities and the fibers of each allowed map. Its
+derivation also works for any finite input set $X$ and any specified family
+of labels $H\subseteq X^X$.
+
+\newpage
+\heading{Why the histogram determines the count}
+Order the functions of a candidate set as $f_1,\ldots,f_a$. For every input
+$x\in X$, record the row $(f_1(x),\ldots,f_a(x))$. If two columns agree on
+every occurring row, they define the same function. Thus the row test in the
+formula says exactly that the selected functions are distinct.
+
+Fix a label $h$. For an edge with head $f_j$, the tail belongs to the set
+precisely when $h\circ f_j=f_i$ for some $i$. This equality holds exactly when
+$h(r_j)=r_i$ on all occurring rows. There is one edge with label $h$ and head
+$f_j$, so counting such $j$ gives $I_h(m)$.
+
+Now fix a selected function $f_i$ as the tail. To solve $h\circ g=f_i$, one may
+choose $g(x)$ freely from $h^{-1}(f_i(x))$ at each input $x$. Multiplying these
+fiber sizes and grouping identical rows gives
+$\prod_{r\in U}d_h(r_i)^{m_r}$. Different $i$ give different tails, so summing
+counts exactly $O_h(m)$ edges. There are also $a$ edges whose head is selected.
+The two counts overlap in the $I_h(m)$ internal edges. Inclusion and exclusion
+therefore give $a+O_h(m)-I_h(m)$ incident edges with this label.
+
+Finally, a histogram $m$ can be assigned to the $q$ distinct inputs in
+$q!/\prod_r m_r!$ ways. Every assignment gives a labeled list of functions.
+An unordered qualifying set occurs in exactly $a!$ such lists. Summing and
+dividing proves the formula.
+
+\heading{A two-vertex example}
+Take $n=k=1$. The four maps on a single bit are the constants $0,1$, the
+identity, and the bit flip. All four are allowed labels. For $a=2$ the six
+unordered sets divide into three groups.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+The selected pair & Number of sets & Internal & Incident & Proportion\\
+\midrule
+Two constants & 1 & 8 & 12 & $2/3$\\
+One constant and one permutation & 4 & 4 & 12 & $1/3$\\
+Two permutations & 1 & 4 & 8 & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the pair of permutations, a composition is a permutation exactly when
+both factors are permutations. All four edges with a selected tail are
+therefore internal, and eight edges touch the pair. At $b=1/2$, this pair and
+the pair of constants qualify, giving $N(1,1,2,1/2)=2$.
+
+The Lean theorem {\small\texttt{BooleanClustering.boolean\_cluster\_count}} checks the
+formula against the graph definition for every parameter choice.
+\href{https://github.com/jarik1999/math-proofs/tree/main/proofs/mo-185749}{Lean source and verification.}
+\end{document}

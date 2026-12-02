@@ -1,0 +1,64 @@
+{
+  "source": "https://mathoverflow.net/questions/185749",
+  "desk": "https://lefttosolve.com/p/mo-185749",
+  "checked_utc": "2026-12-02T14:23:28Z",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proof_sha256": "5333f8ce201c0e56956bc7a64f7e04606edc176224f6f123ceafd5980ca421a0",
+  "paper_sha256": "b5ef33e8d376d9c0f7e5d83ba6bd3810a5aa6f997471ebb83ecda0f93e31d5ed",
+  "build": {
+    "command": "lake build",
+    "exit_code": 0,
+    "autoImplicit": false,
+    "relaxedAutoImplicit": false,
+    "warningAsError": true
+  },
+  "axioms": {
+    "BooleanClustering.count_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BooleanClustering.boolean_cluster_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel_replay": {
+    "command": "lake env leanchecker --verbose BooleanClustering",
+    "mode": "replay the proof module against the pinned imports",
+    "exit_code": 0
+  },
+  "reference_checker": {
+    "checker_commit": "c1ef5feeea33e455f969fb05f55d8b466a2beaeb",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "scope": "Local execution of tools/check.sh, separately for the statement and the proof.",
+    "statement": {
+      "file": "statements/mo-185749.lean",
+      "theorem": "OMA.S_mo_185749.main",
+      "verdict": "accepted",
+      "reason": "the statement compiles; it now needs a human review of the translation",
+      "sha256": "fb5674ccd388be644f4e8284aed03e04576a1f307f153d84028a8f9e9a2d1028"
+    },
+    "proof": {
+      "file": "proofs/mo-185749.lean",
+      "theorem": "OMA.solution",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "6ab855cafbfab3ce105b678cd07fecd84f58e2ed3f0f1046d50909ff105d7b7f"
+    },
+    "solution_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "small_cases": {
+    "command": "python3 check_small.py",
+    "parameter_triples": 31,
+    "subsets_counted_separately_for_each_k": 131640,
+    "compared": "Full distributions of (internal edge count, incident edge count).",
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,14 @@
+name = "boolean_clustering"
+defaultTargets = ["BooleanClustering", "Audit"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, warningAsError = true}
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "BooleanClustering"
+
+[[lean_lib]]
+name = "Audit"
