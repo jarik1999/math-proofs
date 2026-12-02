@@ -1,6 +1,6 @@
 name = "prime_support"
 version = "1.0.0"
-defaultTargets = ["PrimeSupport", "Abundancy"]
+defaultTargets = ["PrimeSupport", "Abundancy", "Deficiency"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "PrimeSupport"
 
 [[lean_lib]]
 name = "Abundancy"
+
+[[lean_lib]]
+name = "Deficiency"

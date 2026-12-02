@@ -1,4 +1,4 @@
-# Verification of the density, exact ratio and three-prime theorems
+# Verification of the density, ratio, three-prime and deficiency theorems
 
 Verified on 2 December 2026 with Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, on arm64 macOS. The project pins mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. The build used the pinned package sources and cached mathlib objects. [Toolchain](lean-toolchain) · [Dependency manifest](lake-manifest.json)
 
@@ -12,10 +12,11 @@ lake build
 lake env lean Audit.lean
 lake env leanchecker -v PrimeSupport
 lake env leanchecker -v Abundancy
+lake env leanchecker -v Deficiency
 lake env lean --run Replay.lean
 ```
 
-`lake build` compiled both proof modules. The axiom audit reported exactly `propext`, `Classical.choice`, and `Quot.sound` for each of the 20 theorems below. Lean's `leanchecker` replayed each module against its imports. A separate run collected all 32,448 declarations in the 20 theorems' dependency closure, checked the axiom allowlist, replayed them into an empty Lean kernel environment, and compared each resulting theorem type with its original. All 20 passed. Both replay checks use Lean's own kernel. The two earlier replay records covered 14,155 and 32,273 declarations respectively. [Axiom audit](Audit.lean) · [Dependency replay](Replay.lean) · [Density-only record](https://github.com/jarik1999/math-proofs/blob/bb010f90d726f1aa2c90acb72c84b00c11ab8629/proofs/oeis-a353794/VERIFICATION.md) · [Two-prime record](https://github.com/jarik1999/math-proofs/blob/f5bdc5174d67dc148b0c8ac694512ad368df4c9a/proofs/oeis-a353794/VERIFICATION.md)
+`lake build` compiled all three proof modules. The axiom audit reported exactly `propext`, `Classical.choice`, and `Quot.sound` for each of the 23 theorems below. Lean's `leanchecker` replayed each module against its imports. A separate run collected all 32,466 declarations in the 23 theorems' dependency closure, checked the axiom allowlist, replayed them into an empty Lean kernel environment, and compared each resulting theorem type with its original. All 23 passed. Both replay checks use Lean's own kernel. Earlier replays covered 14,155, 32,273 and 32,448 declarations. [Axiom audit](Audit.lean) · [Dependency replay](Replay.lean) · [Density-only record](https://github.com/jarik1999/math-proofs/blob/bb010f90d726f1aa2c90acb72c84b00c11ab8629/proofs/oeis-a353794/VERIFICATION.md) · [Two-prime record](https://github.com/jarik1999/math-proofs/blob/f5bdc5174d67dc148b0c8ac694512ad368df4c9a/proofs/oeis-a353794/VERIFICATION.md)
 
 | Declaration in `PrimeSupport` | What it checks |
 | --- | --- |
@@ -39,8 +40,19 @@ lake env lean --run Replay.lean
 | `A353794_three_prime_powers` | Nondivisibility at original indices pᵃqᵇrᶜ for all ordered distinct primes and all positive exponents. |
 | `A353794_at_most_three` | Nondivisibility for every original n > 1 with n.primeFactors.card ≤ 3. |
 | `abundancy_below_thirteen_fifths` | If m > 1 is odd and σ(m)/m < 13/5, the exact divisibility holds if and only if σ(m)/m equals 5/3, 17/9 or 2. |
+| `deficiency_criterion` | Below 13/5, exceptions are precisely perfect inputs or deficient-perfect inputs whose omitted divisor is m/3 or m/9. |
+| `exception_iff_perfect_of_three_not_dvd` | Below 13/5, divisibility is equivalent to perfection for an odd input coprime to 3. |
+| `exclude_from_classifications` | Nondivisibility follows from two explicit premises excluding perfection and fixing the deficient-perfect pair. |
 
-`shift` sends the prime at each position to the next one and preserves exponents. `F` is the prime-factor product in A353791. `σ 1` is mathlib's sum of positive divisors. `Exception` compares `F (shift n)` with `F (σ 1 (shift n))` at n > 1. `exceptionCount` counts this predicate on the integers from 1 through X. Both theorem modules are free of `sorry`, `admit`, `native_decide`, `unsafe`, and added axioms. [Definitions and density proof](PrimeSupport.lean) · [Weight and two-prime proof](Abundancy.lean)
+`shift` sends the prime at each position to the next one and preserves exponents. `F` is the prime-factor product in A353791. `σ 1` is mathlib's sum of positive divisors. `Exception` compares `F (shift n)` with `F (σ 1 (shift n))` at n > 1. `exceptionCount` counts this predicate on the integers from 1 through X. All three theorem modules are free of `sorry`, `admit`, `native_decide`, `unsafe`, and added axioms. [Definitions and density proof](PrimeSupport.lean) · [Weight and two-prime proof](Abundancy.lean)
+
+## Scope of the four-prime and odd-index proofs
+
+The one-page paper proves the conjecture at all indices with at most four distinct prime factors and at odd indices with at most eleven. Lean verifies the new deficiency criterion in both directions and its use given the classical classifications. The four-prime and eleven-prime corollaries rely on published theorems of Sun and He and of Nielsen. This project has no end-to-end Lean proof of those two corollaries. The unconditional result for up to three primes is fully kernel-checked. [Paper](four-primes.pdf) · [Lean proof](Deficiency.lean) · [Earlier work](PRIOR-WORK.md)
+
+As an independent computational check of the four-prime case, run `python check_four.py`. Write the shifted input as m = pᵃqᵇrᶜsᵈ with increasing odd prime bases. At target 2, p ≥ 5 gives an upper bound (5/4)(7/6)³ < 2. The other two targets force 3 to divide m. Thus p = 3. The smallest possible target is 5/3, while q ≥ 30 would give an upper bound (3/2)(30/29)³ < 5/3. For either deficient target, σ(m) is odd, so none of the four exponents can be one. At target 5/3, q = 5 or 7 would already give I(m) ≥ (13/9)(57/49) > 5/3. Finally r ≥ 272 would give I(m) < (3/2)(5/4)(272/271)² < 17/9. The sole remaining target 5/3 has q ≥ 11 and hence I(m) < (3/2)(11/10)(272/271)² < 5/3. This bounds only the first three primes.
+
+The checker starts s in the entire interval [r+1, ∞). It splits a finite prime interval at its midpoint, and an infinite interval at twice its lower endpoint. It splits an exponent tail into its first integer and the remaining tail. The local factor 1+1/p+⋯+1/pᵉ increases with e and decreases with p. The upper endpoint p/(p−1) is strict whenever the exponent is free. A surviving interval at depth 52 raises an error. The independent run excluded 5/3 in 14,333 intervals, 17/9 in 19,096, and 2 in 4,240, with maximum depths of 40, 52 and 31. The 37,669 intervals cover arbitrary fourth primes and all allowed exponents. This computation uses exact rational arithmetic in Python. [Independent checker](check_four.py)
 
 ## Searching by quotient and by abundancy
 

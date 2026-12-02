@@ -1,4 +1,4 @@
-import Abundancy
+import Deficiency
 
 #print axioms PrimeSupport.support_obstruction
 #print axioms PrimeSupport.A353794_squarefree
@@ -20,3 +20,6 @@ import Abundancy
 #print axioms PrimeSupport.A353794_three_prime_powers
 #print axioms PrimeSupport.A353794_at_most_three
 #print axioms PrimeSupport.abundancy_below_thirteen_fifths
+#print axioms PrimeSupport.deficiency_criterion
+#print axioms PrimeSupport.exception_iff_perfect_of_three_not_dvd
+#print axioms PrimeSupport.exclude_from_classifications

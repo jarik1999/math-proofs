@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The four-prime case of OEIS A353794},pdfauthor={Jarik Karsten}}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE The four-prime case of OEIS A353794}\\[6pt]
+\href{https://github.com/jarik1999}{Jarik Karsten}\quad$\cdot$\quad 2 December 2026
+\end{center}
+Antti Karttunen asks whether $\mathrm{A353793}(n)$ divides $\mathrm{A353794}(n)$ only at $n=1$.
+Write $S$ for the completely multiplicative function sending each prime to the next prime.
+Write $F$ for the completely multiplicative function with $F(2)=1$ and $F(p)=(p-1)p^{-}$
+for odd primes $p$, where $p^{-}$ is the previous prime. With $m=S(n)$, the two terms are
+$F(m)$ and $F(\sigma(m))$, where $\sigma$ sums the positive divisors.
+The shift preserves exponents and the number of distinct primes. \href{https://oeis.org/A353794}{[OEIS]}
+
+\begin{theorem}
+If $n>1$ has at most four distinct prime factors, then $F(S(n))\nmid F(\sigma(S(n)))$.
+\end{theorem}
+
+\begin{proof}
+The \href{https://github.com/jarik1999/math-proofs/blob/d787ac5aca1c2ceecadff6dceadea5e93fa878eb/proofs/oeis-a353794/three-primes.pdf}{companion paper} proves the result through three prime factors. It also proves that
+for every odd $m>1$ with $I(m)=\sigma(m)/m<13/5$,
+\[
+ F(m)\mid F(\sigma(m))\quad\Longleftrightarrow\quad I(m)\in\{5/3,\,17/9,\,2\}.
+\]
+Indeed, $F$ ignores powers of two and there are exactly six possible ratios below three
+of odd inputs whose transforms divide one another.
+
+Now let $m$ have four distinct odd prime factors. For each prime power $p^a$ exactly
+dividing $m$, its contribution to $I(m)$ is $1+p^{-1}+\cdots+p^{-a}<p/(p-1)$.
+As $p/(p-1)$ decreases with $p$, multiplicativity gives
+\[
+ I(m)<\frac32\frac54\frac76\frac{11}{10}=\frac{77}{32}<\frac{13}{5}.
+\]
+If $I(m)=2$, then $m$ is odd and perfect. Nielsen proved that every odd perfect number
+has at least ten distinct prime divisors. \href{https://www.ams.org/journals/mcom/2015-84-295/S0025-5718-2015-02941-X/}{[Nielsen, 2015]}
+
+Suppose instead that $I(m)$ equals $5/3$ or $17/9$. Subtracting $\sigma(m)$ from
+$2m$ gives $d=m/3$ or $m/9$, respectively. In either case $d$ is an integer
+and a proper divisor of $m$. Thus $m$ is \emph{deficient-perfect}, meaning
+$\sigma(m)=2m-d$ for some proper divisor $d\mid m$.
+Sun and He classified all odd deficient-perfect numbers with four distinct prime divisors.
+The sole example is $M=3^2\cdot7^2\cdot11^2\cdot13^2=9\,018\,009$. Its omitted divisor is
+\[
+ 2M-\sigma(M)=2M-13\cdot57\cdot133\cdot183=819,\qquad M/819=11\,011.
+\]
+The two required quotients are $3$ and $9$. This excludes both remaining cases.
+\href{https://arxiv.org/abs/1908.04932}{[Sun and He, 2019]}
+\href{https://math.colgate.edu/~integers/x5/x5.pdf}{[Yang and Togb\'e, 2023]}
+\end{proof}
+
+\textbf{Odd original indices.} The conjecture also holds for every \emph{odd} $n>1$ with
+at most eleven distinct prime factors. For such $n$, the shifted integer $m=S(n)$
+has no factor $3$, since $2$ is the only prime sent to $3$. With
+$P=\{5,7,11,13,17,19,23,29,31,37,41\}$, the same decreasing-factor bound gives
+$I(m)<\prod_{p\in P}p/(p-1)<23/10<13/5$. The fractions $5/3$ and $17/9$ in lowest
+terms require $3\mid m$. The remaining value $2$ would give an odd perfect number
+coprime to $3$, which Nielsen proved must have at least twelve distinct prime factors.
+\href{https://arxiv.org/abs/math/0602485}{[Nielsen, 2006 preprint, Theorem 23]}
+
+\small
+\textbf{Prior work and scope.}
+Tang and Feng had already ruled out every odd deficient-perfect number with three
+distinct prime divisors. The contribution here is the application of the transform
+criterion to Karttunen's question. The cited classifications supply the ordinary
+divisor-sum results. An odd perfect number would itself give an exception to the
+unrestricted conjecture. \href{https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-deficientperfect-numbers/146C6AF556E1D0D593F8FBDC786B9F00}{[Tang and Feng, 2014]}
+\href{https://github.com/jarik1999/math-proofs/tree/research/a353794-prime-support/proofs/oeis-a353794}{[Project and verification record]}
+
+\end{document}

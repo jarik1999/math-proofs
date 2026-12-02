@@ -30,8 +30,10 @@ unsafe def main : IO Unit := do
     `PrimeSupport.A353794_two_prime_powers, `PrimeSupport.A353794_at_most_two,
     `PrimeSupport.mass_le_nine_iff, `PrimeSupport.divisibility_below_three,
     `PrimeSupport.sigma_divisibility_below_three, `PrimeSupport.A353794_three_prime_powers,
-    `PrimeSupport.A353794_at_most_three, `PrimeSupport.abundancy_below_thirteen_fifths]
-  Lean.withImportModules #[{ module := `Abundancy }] {} fun source => do
+    `PrimeSupport.A353794_at_most_three, `PrimeSupport.abundancy_below_thirteen_fifths,
+    `PrimeSupport.deficiency_criterion, `PrimeSupport.exception_iff_perfect_of_three_not_dvd,
+    `PrimeSupport.exclude_from_classifications]
+  Lean.withImportModules #[{ module := `Deficiency }] {} fun source => do
     let deps ← tops.foldlM (fun seen name => collectDeps source name seen) {}
     IO.println s!"Collected {deps.size} declarations."
     for (name, info) in deps.toList do

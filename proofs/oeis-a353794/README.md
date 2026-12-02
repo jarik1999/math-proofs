@@ -1,6 +1,8 @@
-# OEIS A353794 · Three-prime indices, exact ratios and a density-one theorem
+# OEIS A353794 · Four-prime indices, exact ratios and a density-one theorem
 
-Antti Karttunen asked whether A353793(n) divides A353794(n) only at n = 1. We prove the conjecture for every n > 1 with at most three distinct prime factors, and for every squarefree n > 1. The set of exceptional indices has natural density zero. The universal conjecture remains open. [Original OEIS entry](https://oeis.org/A353794) · [Left to Solve listing](https://lefttosolve.com/p/oeis-a353794)
+Antti Karttunen asked whether A353793(n) divides A353794(n) only at n = 1. We prove the conjecture for every n > 1 with at most four distinct prime factors, for every odd n > 1 with at most eleven distinct prime factors, and for every squarefree n > 1. The set of exceptional indices has natural density zero. The universal conjecture remains open. [Original OEIS entry](https://oeis.org/A353794) · [Left to Solve listing](https://lefttosolve.com/p/oeis-a353794)
+
+The one-page supplement proves the four-prime and odd-index results by combining our exact ratio theorem with published theorems of Sun and He and of Nielsen. Lean checks the divisor-sum reduction and the implication from the classifications. The cited classifications are external inputs to the paper. An independent exact interval computation also excludes the three candidate abundancies at four-prime inputs. [Four-prime paper](four-primes.pdf) · [LaTeX source](four-primes.tex) · [Lean reduction](Deficiency.lean) · [Independent checker](check_four.py)
 
 The four-page three-prime paper classifies the ratios b/a < 3 for which A353791(a) divides A353791(b), for positive odd a,b. Exactly six occur. For any odd shifted input m > 1 of ordinary abundancy below 13/5, the divisibility in Karttunen's question is equivalent to σ(m)/m being one of 5/3, 17/9 or 2. An interval argument excludes all three at three-prime indices for every choice of exponents. [Read the three-prime paper](three-primes.pdf) · [LaTeX source](three-primes.tex) · [Lean proofs](Abundancy.lean) · [Independent interval counts](check_three.py)
 
