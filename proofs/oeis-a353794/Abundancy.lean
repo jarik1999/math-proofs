@@ -1,5 +1,14 @@
 import PrimeSupport
 
+/-!
+# Divisibility and abundancy for OEIS A353794
+
+The rational weight recovers an odd input after squaring. `TwoPrimeFactors`
+proves the sharp-gap application with a small congruence argument. `QuotientSpectrum`
+classifies every ratio below three. `ThreePrimeCheck` uses this classification and
+a kernel-checked interval argument for unrestricted prime exponents.
+-/
+
 namespace PrimeSupport
 
 open ArithmeticFunction
@@ -568,6 +577,568 @@ theorem A353794_at_most_two {n : ℕ} (hn : 1 < n) (hs : n.primeFactors.card ≤
       (Nat.prime_of_mem_primeFactors hqm) (Nat.prime_of_mem_primeFactors hpm) hl (hpos q hqm)
 
 end TwoPrimeFactors
+
+section QuotientSpectrum
+
+/-- Candidates for H(n) ≤ 9, proved exhaustive by simultaneous induction below. -/
+private def light : List ℕ := [1, 2, 3, 4, 5, 6, 7, 9, 11, 13]
+/-- Candidates for H(n)/n² > 4/27 in the other half of the same induction. -/
+private def heavy : List ℕ := [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 32, 64]
+
+private def listedMass : ℕ → ℚ
+  | 1 => 1
+  | 2 => 3
+  | 3 => 25/9
+  | 4 => 9
+  | 5 => 147/25
+  | 6 => 25/3
+  | 7 => 3025/441
+  | 8 => 27
+  | 9 => 625/81
+  | 10 => 441/25
+  | 11 => 169/25
+  | 12 => 25
+  | 13 => 289/81
+  | 16 => 81
+  | 17 => 9747/625
+  | 19 => 13225/507
+  | 32 => 243
+  | 64 => 729
+  | _ => 0
+
+private theorem listed_mass {n : ℕ} (h : n ∈ light ∨ n ∈ heavy ∨ n = 17 ∨ n = 19) :
+    mass n = listedMass n := by
+  obtain ⟨m3, m5, m7, m11, m13⟩ := small_masses
+  have m4 : mass 4 = 9 := by change mass (2^2) = _; rw [map_pow, mass_two]; norm_num
+  have m8 : mass 8 = 27 := by change mass (2^3) = _; rw [map_pow, mass_two]; norm_num
+  have m16 : mass 16 = 81 := by change mass (2^4) = _; rw [map_pow, mass_two]; norm_num
+  have m32 : mass 32 = 243 := by change mass (2^5) = _; rw [map_pow, mass_two]; norm_num
+  have m64 : mass 64 = 729 := by change mass (2^6) = _; rw [map_pow, mass_two]; norm_num
+  have m6 : mass 6 = 25/3 := by change mass (2*3) = _; rw [map_mul, mass_two, m3]; norm_num
+  have m9 : mass 9 = 625/81 := by change mass (3*3) = _; rw [map_mul, m3]; norm_num
+  have m10 : mass 10 = 441/25 := by change mass (2*5) = _; rw [map_mul, mass_two, m5]; norm_num
+  have m12 : mass 12 = 25 := by change mass (3*4) = _; rw [map_mul, m3, m4]; norm_num
+  have m17 : mass 17 = 9747/625 := by
+    have hP : nextPrime 17 = 19 := consecutive (by decide) (by decide) (by decide)
+      (by intro j hl hu; interval_cases j ; decide)
+    rw [mass_prime_rule (by decide : Nat.Prime 17) (by decide), hP]
+    change (19:ℚ)^2 / (3*mass 9) = _
+    rw [m9]
+    norm_num
+  have m19 : mass 19 = 13225/507 := by
+    have hP : nextPrime 19 = 23 := consecutive (by decide) (by decide) (by decide)
+      (by intro j hl hu; interval_cases j <;> decide)
+    rw [mass_prime_rule (by decide : Nat.Prime 19) (by decide), hP]
+    change (23:ℚ)^2 / (3*mass 11) = _
+    rw [m11]
+    norm_num
+  simp only [light, heavy, List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) | (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) | rfl | rfl <;>
+    simp only [listedMass, map_one, mass_two, *]
+
+private abbrev Adjacent (r t : ℕ) : Prop := r.Prime ∧ (2*t+1).Prime ∧
+  r < 2*t+1 ∧ ∀ j ∈ List.range (2*t+1), r < j → ¬ Nat.Prime j
+
+set_option maxRecDepth 8192 in
+private theorem prime_table_low : ∀ t ∈ heavy, ∀ r ∈ List.range (2*t+1),
+    Adjacent r t → r ∈ light := by decide
+
+private theorem prime_table_high : ∀ t ∈ light, ∀ r ∈ List.range (2*t+1), Adjacent r t →
+    (r ∈ light ∨ r ∈ heavy ∨ r = 17 ∨ r = 19) ∧
+    (4*(r:ℚ)^2 < 27*listedMass r → r ∈ heavy) := by decide +kernel
+
+private theorem product_table_low : ∀ a ∈ light, ∀ b ∈ light,
+    listedMass a * listedMass b ≤ 9 → a*b ∈ light := by decide +kernel
+
+private theorem product_table_high : ∀ a ∈ heavy, ∀ b ∈ heavy,
+    4*((a:ℚ)*b)^2 < 27*(listedMass a * listedMass b) → a*b ∈ heavy := by decide +kernel
+
+private def Classified (n : ℕ) : Prop :=
+  (mass n ≤ 9 → n ∈ light) ∧ (4*(n:ℚ)^2 < 27*mass n → n ∈ heavy)
+
+private theorem classified_prime {r : ℕ} (hr : r.Prime) (h : 2 < r)
+    (ih : ∀ t < r, 0 < t → Classified t) : Classified r := by
+  let P := nextPrime r
+  let t := (P-1)/2
+  have hP : P = 2*t+1 := odd_successor hr
+  have ⟨hl, hu, hleast⟩ := successor_spec hr
+  change r < P at hl
+  change P ≤ 2*r at hu
+  have ht : 2 ≤ t := by omega
+  obtain ⟨lower, upper⟩ := ih t (by omega) (by omega)
+  have hpos : 0 < 3*mass t := by linarith [(mass_bounds t ht).1]
+  have hPr : P.Prime := Nat.prime_nth_prime _
+  have hadj : Adjacent r t := ⟨hr, hP ▸ hPr, by omega, fun j hj hrj hjp ↦
+    (List.mem_range.mp hj).not_ge (hP ▸ hleast j hjp hrj)⟩
+  have hmem : r ∈ List.range (2*t+1) := List.mem_range.mpr (by omega)
+  have hrec : mass r = (P:ℚ)^2 / (3*mass t) := mass_prime_rule hr h
+  have hpq : (P:ℚ) = 2*(t:ℚ)+1 := by exact_mod_cast hP
+  constructor
+  · intro hlow
+    rw [hrec, div_le_iff₀ hpos] at hlow
+    have hh : 4*(t:ℚ)^2 < 27*mass t := by rw [hpq] at hlow; nlinarith only [hlow, show (0:ℚ) ≤ t by positivity]
+    exact prime_table_low t (upper hh) r hmem hadj
+  intro hhigh
+  rw [hrec, ← mul_div_assoc, lt_div_iff₀ hpos] at hhigh
+  have hlow : mass t ≤ 9 := by
+    by_contra! hbad
+    have hsq := pow_le_pow_left₀ (show (0:ℚ) ≤ P by positivity) (show (P:ℚ) ≤ 2*r by exact_mod_cast hu) 2
+    nlinarith only [hhigh, hsq, mul_nonneg (sq_nonneg (r:ℚ)) (sub_nonneg.mpr hbad.le)]
+  obtain ⟨hlst, hcheck⟩ := prime_table_high t (lower hlow) r hmem hadj
+  apply hcheck
+  rwa [← listed_mass hlst, hrec, ← mul_div_assoc, lt_div_iff₀ hpos]
+
+private theorem one_le_mass {n : ℕ} (h : 0 < n) : 1 ≤ mass n := by
+  rcases eq_or_lt_of_le (show 1 ≤ n by omega) with he | hgt
+  · simp [← he]
+  · linarith [(mass_bounds n (by omega)).1]
+
+private theorem classified_mul {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (haC : Classified a) (hbC : Classified b) : Classified (a*b) := by
+  have ha1 := one_le_mass ha
+  have hb1 := one_le_mass hb
+  constructor
+  · rw [map_mul]
+    intro h
+    have haL := haC.1 ((le_mul_of_one_le_right (by linarith : 0 ≤ mass a) hb1).trans h)
+    have hbL := hbC.1 ((le_mul_of_one_le_left (by linarith : 0 ≤ mass b) ha1).trans h)
+    exact product_table_low a haL b hbL (by rwa [← listed_mass (Or.inl haL), ← listed_mass (Or.inl hbL)])
+  rw [map_mul, Nat.cast_mul]
+  intro h
+  have factor (a b : ℕ) (h : 4*((a:ℚ)*b)^2 < 27*(mass a*mass b))
+      (hb : 0 ≤ mass b) : 4*(a:ℚ)^2 < 27*mass a := by
+    by_contra! hn
+    have := mul_le_mul hn (mass_le_sq b) hb (by positivity)
+    nlinarith only [this, h]
+  have haH := haC.2 (factor a b h (by linarith))
+  have hbH := hbC.2 (factor b a (by simpa only [mul_comm] using h) (by linarith))
+  exact product_table_high a haH b hbH (by rwa [← listed_mass (Or.inr (Or.inl haH)), ← listed_mass (Or.inr (Or.inl hbH))])
+
+private theorem classified (n : ℕ) (hn : 0 < n) : Classified n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hsmall : n ≤ 2
+    · interval_cases n <;> simp [Classified, light, heavy]
+    by_cases hp : n.Prime
+    · exact classified_prime hp (by omega) ih
+    obtain ⟨a, b, ha, hb, h⟩ := (Nat.not_prime_iff_exists_mul_eq (by omega : 2 ≤ n)).mp hp
+    subst n
+    have hpos : 0 < a ∧ 0 < b := ⟨Nat.pos_of_ne_zero (by rintro rfl; simp at hn), Nat.pos_of_ne_zero (by rintro rfl; simp at hn)⟩
+    exact classified_mul hpos.1 hpos.2 (ih a ha hpos.1) (ih b hb hpos.2)
+
+/-- The complete list of positive integer quotients whose rational weight is at most nine. -/
+theorem mass_le_nine_iff {k : ℕ} (hk : 0 < k) :
+    mass k ≤ 9 ↔ k ∈ ([1,2,3,4,5,6,7,9,11,13] : List ℕ) := by
+  refine ⟨(classified k hk).1, fun h ↦ ?_⟩
+  rw [listed_mass (Or.inl h)]
+  exact (by decide +kernel : ∀ j ∈ light, listedMass j ≤ 9) k h
+
+private def ratios : List ℚ := [1,5/3,17/9,13/5,55/21,25/9]
+
+private def rootFor : ℕ → ℚ
+  | 1 => 1
+  | 3 => 5/3
+  | 7 => 55/21
+  | 9 => 25/9
+  | 11 => 13/5
+  | 13 => 17/9
+  | _ => 0
+
+private theorem root_table : ∀ k ∈ light, IsSquare (listedMass k) → listedMass k < 9 →
+    (rootFor k)^2 = listedMass k ∧ 0 ≤ rootFor k ∧ rootFor k ∈ ratios := by decide +kernel
+
+private theorem necessary_ratios {a b : ℕ} (ha : Odd a) (hb : Odd b) (hl : b < 3*a)
+    (hd : F a ∣ F b) : (b:ℚ)/a ∈ ratios := by
+  obtain ⟨k, he⟩ := hd
+  have hm := congrArg (fun v ↦ mass v) he
+  simp only [map_mul, mass_F ha, mass_F hb] at hm
+  let x : ℚ := (b:ℚ)/a
+  have haQ : (0:ℚ) < a := by exact_mod_cast Nat.pos_of_ne_zero (odd_ne_zero ha)
+  have hx : 0 < x := div_pos (by exact_mod_cast Nat.pos_of_ne_zero (odd_ne_zero hb)) haQ
+  have h3 : x < 3 := (div_lt_iff₀ haQ).mpr (by exact_mod_cast hl)
+  have hs : x^2 = mass k := by dsimp [x]; rw [div_pow, div_eq_iff (by positivity)]; linarith only [hm]
+  have hkpos : 0 < k := by
+    by_contra! h
+    have hk : k = 0 := by omega
+    rw [hk, _root_.map_zero] at hs
+    exact (sq_pos_of_pos hx).ne' hs
+  have h9 : mass k < 9 := by nlinarith only [hs, mul_pos (sub_pos.mpr h3) (by linarith : 0 < 3+x)]
+  have hL := (mass_le_nine_iff hkpos).mp h9.le
+  rw [listed_mass (Or.inl hL)] at hs h9
+  obtain ⟨hsq, hsgn, hlist⟩ := root_table k hL ⟨x, by simpa only [pow_two] using hs.symm⟩ h9
+  have heq := (sq_eq_sq₀ hx.le hsgn).mp (hs.trans hsq.symm)
+  change x ∈ ratios
+  rwa [heq]
+
+private theorem transfer_ratio {a b u v : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (hu : 0 < u) (hv : 0 < v)
+    (hf : 0 < F v ∧ F v ∣ F u) (h : (b:ℚ)/a = (u:ℚ)/v) : F a ∣ F b := by
+  have hab : b*v = u*a := by
+    exact_mod_cast (div_eq_div_iff (by exact_mod_cast ha) (by exact_mod_cast hv.ne')).mp h
+  have he := congrArg (fun n : ℕ ↦ extend weight n) hab
+  simp only [map_mul, ← F_eq (hb), ← F_eq (ha),
+    ← F_eq hu.ne', ← F_eq hv.ne'] at he
+  obtain ⟨k, hk⟩ := hf.2
+  exact ⟨k, Nat.eq_of_mul_eq_mul_right hf.1 (by simpa only [hk, mul_comm, mul_left_comm, mul_assoc] using he)⟩
+
+/-- Below three the ratio of odd inputs completely determines divisibility of
+their transforms, with no bound on either input or on the integer quotient. -/
+theorem divisibility_below_three {a b : ℕ} (ha : Odd a) (hb : Odd b) (hl : b < 3*a) :
+    F a ∣ F b ↔ (b:ℚ)/a ∈ ([1,5/3,17/9,13/5,55/21,25/9] : List ℚ) := by
+  refine ⟨necessary_ratios ha hb hl, fun h ↦ ?_⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with h | h | h | h | h | h
+  · exact transfer_ratio (u := 1) (v := 1) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) (by simpa using h)
+  · exact transfer_ratio (u := 5) (v := 3) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 17) (v := 9) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 13) (v := 5) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 55) (v := 21) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 25) (v := 9) (odd_ne_zero ha) (odd_ne_zero hb) (by decide) (by decide) (by decide +kernel) h
+
+/-- An exact test for A353794 whenever the odd part of the divisor sum is less
+than three times the odd shifted input. -/
+theorem sigma_divisibility_below_three {m s e : ℕ} (hm : Odd m) (hs : Odd s)
+    (he : σ 1 m = 2^e*s) (hl : s < 3*m) :
+    F m ∣ F (σ 1 m) ↔ (s:ℚ)/m ∈ ([1,5/3,17/9,13/5,55/21,25/9] : List ℚ) := by
+  rw [he, remove_twos _ (odd_ne_zero hs)]
+  exact divisibility_below_three hm hs hl
+
+end QuotientSpectrum
+
+section ThreePrimeCheck
+
+private def geom (p : ℕ) : ℕ → ℚ
+  | 0 => 1
+  | e+1 => 1 + geom p e / p
+
+private theorem abundancy_eq_geom {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    abundancy (p^e) = geom p e := by
+  induction e with
+  | zero => simp [geom, abundancy]
+  | succ e ih =>
+    rw [geom, ← ih]
+    unfold abundancy
+    rw [sigma_one_apply_prime_pow hp, sigma_one_apply_prime_pow hp, Finset.sum_range_succ]
+    push_cast
+    rw [pow_succ]
+    field_simp [show (p:ℚ) ≠ 0 by exact_mod_cast hp.ne_zero]
+    ring
+
+private theorem geom_mono (p : ℕ) : Monotone (geom p) := by
+  apply monotone_nat_of_le_succ
+  intro e
+  induction e with
+  | zero => simp [geom]
+  | succ e ih => exact add_le_add_right (div_le_div_of_nonneg_right ih (by positivity : (0:ℚ) ≤ p)) 1
+
+/-- One exponent is either fixed at `start` or can be any integer at least `start`. -/
+private structure Band where
+  base : ℕ
+  start : ℕ
+  fixed : Bool
+
+private def Band.low (s : Band) := geom s.base s.start
+private def Band.high (s : Band) : ℚ :=
+  if s.fixed then s.low else (s.base:ℚ)/(s.base-1)
+private def Band.pin (s : Band) : Band := {s with fixed := true}
+private def Band.bump (s : Band) : Band := {s with start := s.start+1, fixed := false}
+private def Band.Valid (s : Band) (e : ℕ) : Prop :=
+  s.base.Prime ∧ (if s.fixed then s.start = e else s.start ≤ e)
+
+private theorem Band.branches {s : Band} {e : ℕ} (h : s.Valid e) :
+    s.pin.Valid e ∨ s.bump.Valid e := by
+  by_cases he : s.start = e
+  · exact Or.inl ⟨h.1, he⟩
+  · apply Or.inr
+    refine ⟨h.1, ?_⟩
+    have hh := h.2
+    split at hh <;> simp_all [Band.bump]
+    omega
+
+private theorem Band.bounds {s : Band} {e : ℕ} (h : s.Valid e) :
+    0 < s.low ∧ s.low ≤ geom s.base e ∧ geom s.base e ≤ s.high ∧
+    (s.fixed = false → geom s.base e < s.high) := by
+  have hpos : 0 < s.low := (show (0:ℚ) < geom s.base 0 by norm_num [geom]).trans_le
+    (geom_mono _ (Nat.zero_le _))
+  have hu := abundancy_prime_pow h.1 e
+  rw [abundancy_eq_geom h.1] at hu
+  obtain ⟨_, hh⟩ := h
+  cases hf : s.fixed <;> simp [hf] at hh ⊢
+  · exact ⟨hpos, geom_mono _ hh, by simpa [Band.high, hf] using hu.le, by simpa [Band.high, hf] using hu⟩
+  · subst e
+    exact ⟨hpos, le_rfl, by simp [Band.high, hf, Band.low]⟩
+
+private abbrev Separates (R : ℚ) (a b c : Band) : Prop :=
+  R < a.low*b.low*c.low ∨ a.high*b.high*c.high < R ∨
+    (a.high*b.high*c.high = R ∧ (a.fixed = false ∨ b.fixed = false ∨ c.fixed = false))
+
+private theorem not_separates {a b c : Band} {i j k : ℕ}
+    (ha : a.Valid i) (hb : b.Valid j) (hc : c.Valid k) :
+    ¬ Separates (geom a.base i * geom b.base j * geom c.base k) a b c := by
+  obtain ⟨al, aL, aH, aS⟩ := Band.bounds ha
+  obtain ⟨bl, bL, bH, bS⟩ := Band.bounds hb
+  obtain ⟨cl, cL, cH, cS⟩ := Band.bounds hc
+  have ap := al.trans_le aL
+  have bp := bl.trans_le bL
+  have cp := cl.trans_le cL
+  have ahi := ap.trans_le aH
+  have bhi := bp.trans_le bH
+  have chi := cp.trans_le cH
+  rintro (h | h | ⟨h, hf | hf | hf⟩)
+  · exact h.not_ge (by gcongr)
+  · exact h.not_ge (by gcongr)
+  · exact h.symm.not_lt ((mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right (aS hf) bp) cp).trans_le (by gcongr))
+  · exact h.symm.not_lt ((mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left (bS hf) ap) cp).trans_le (by gcongr))
+  · exact h.symm.not_lt ((mul_lt_mul_of_pos_left (cS hf) (mul_pos ap bp)).trans_le (by gcongr))
+
+private def Band.width (s : Band) := s.high / s.low
+
+/-- Test the product of three geometric-sum bounds with exact rationals. Splitting
+an exponent only at its current lower endpoint covers all its larger values. -/
+private def checkBox : ℕ → ℚ → Band → Band → Band → Bool
+  | 0, R, a, b, c => decide (Separates R a b c)
+  | fuel+1, R, a, b, c =>
+    if Separates R a b c then true
+    else if b.width ≤ a.width ∧ c.width ≤ a.width then
+      checkBox fuel R a.pin b c && checkBox fuel R a.bump b c
+    else if c.width ≤ b.width then
+      checkBox fuel R a b.pin c && checkBox fuel R a b.bump c
+    else checkBox fuel R a b c.pin && checkBox fuel R a b c.bump
+
+private theorem checkBox_sound (fuel : ℕ) {a b c : Band} {i j k : ℕ}
+    (ha : a.Valid i) (hb : b.Valid j) (hc : c.Valid k) :
+    checkBox fuel (geom a.base i * geom b.base j * geom c.base k) a b c = false := by
+  induction fuel generalizing a b c with
+  | zero => exact decide_eq_false (not_separates ha hb hc)
+  | succ fuel ih =>
+    rw [checkBox, if_neg (not_separates ha hb hc)]
+    split
+    · rcases Band.branches ha with h | h
+      · exact Bool.and_eq_false_iff.mpr (Or.inl (ih h hb hc))
+      · exact Bool.and_eq_false_iff.mpr (Or.inr (ih h hb hc))
+    · split
+      · rcases Band.branches hb with h | h
+        · exact Bool.and_eq_false_iff.mpr (Or.inl (ih ha h hc))
+        · exact Bool.and_eq_false_iff.mpr (Or.inr (ih ha h hc))
+      · rcases Band.branches hc with h | h
+        · exact Bool.and_eq_false_iff.mpr (Or.inl (ih ha hb h))
+        · exact Bool.and_eq_false_iff.mpr (Or.inr (ih ha hb h))
+
+private def startBand (p : ℕ) : Band := ⟨p, 1, false⟩
+
+private def smallPrimes : List ℕ :=
+  [5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131]
+
+private theorem smallPrimes_complete : ∀ p ∈ List.range 136, 5 ≤ p → Nat.Prime p →
+    p ∈ smallPrimes := by decide +kernel
+
+private def candidateIndices : List ℚ := [5/3,17/9,2]
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 4000000 in
+/-- All 435 pairs of primes and all three candidate indices pass in at most 13 splits. -/
+private theorem box_certificate : ∀ q ∈ smallPrimes, ∀ r ∈ smallPrimes, q < r →
+    ∀ R ∈ candidateIndices, checkBox 13 R (startBand 3) (startBand q) (startBand r) = true := by
+  decide +kernel
+
+private theorem abundancy_mul {u v : ℕ} (h : Nat.Coprime u v) :
+    abundancy (u*v) = abundancy u * abundancy v := by
+  simp only [abundancy, isMultiplicative_sigma.map_mul_of_coprime h, Nat.cast_mul, div_mul_div_comm]
+
+private theorem triple_index {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p < q) (hqr : q < r) (a b c : ℕ) :
+    abundancy (p^a*q^b*r^c) = geom p a * geom q b * geom r c := by
+  have cop {x y : ℕ} (hx : x.Prime) (hy : y.Prime) (h : x < y) (i j : ℕ) :=
+    ((Nat.coprime_primes hx hy).mpr h.ne).pow_left i |>.pow_right j
+  rw [abundancy_mul ((cop hp hr (hpq.trans hqr) a c).mul_left (cop hq hr hqr b c)),
+    abundancy_mul (cop hp hq hpq a b), abundancy_eq_geom hp, abundancy_eq_geom hq, abundancy_eq_geom hr]
+
+private theorem three_candidates {m : ℕ} (hm : 1 < m) (ho : Odd m) (hu : abundancy m < 13/5)
+    (hd : F m ∣ F (σ 1 m)) : abundancy m ∈ candidateIndices := by
+  obtain ⟨e, s, hs, hsplit, hg⟩ := sigma_gap ho hd
+  have h1 := lt_sigma hm
+  have hmQ : (0:ℚ) < m := by exact_mod_cast (show 0 < m by omega)
+  have huN : 5*σ 1 m < 13*m := by
+    unfold abundancy at hu
+    rw [div_lt_div_iff₀ hmQ (by norm_num)] at hu
+    exact_mod_cast (by linarith only [hu] : 5*((σ 1 m : ℕ):ℚ) < 13*m)
+  cases e with
+  | zero =>
+    simp only [pow_zero, one_mul] at hsplit
+    rw [hsplit] at hd h1 huN
+    have hh := necessary_ratios ho hs (by omega) hd
+    have hlt : 1 < (s:ℚ)/m := (one_lt_div hmQ).mpr (by exact_mod_cast h1)
+    unfold abundancy at hu ⊢
+    rw [hsplit] at hu ⊢
+    simp only [ratios, candidateIndices, List.mem_cons, List.not_mem_nil, or_false] at hh ⊢
+    rcases hh with h | h | h | h | h | h <;> first | exact Or.inl h | exact Or.inr (Or.inl h) | linarith
+  | succ e =>
+    have h2 : 2 ≤ 2^(e+1) := by rw [pow_succ]; have := Nat.two_pow_pos e; omega
+    have hss := Nat.mul_le_mul_right s h2
+    have hse : m = s := by rcases hg with hg | hg <;> omega
+    subst s
+    have he2 : 2^(e+1) = 2 := by
+      by_contra h
+      have h3 : 3 ≤ 2^(e+1) := by omega
+      have := Nat.mul_le_mul_right m h3
+      omega
+    rw [he2] at hsplit
+    suffices abundancy m = 2 by simp [candidateIndices, this]
+    simp [abundancy, hsplit, hmQ.ne']
+
+private theorem geom_one_le (p e : ℕ) : 1 ≤ geom p e := geom_mono p (Nat.zero_le e)
+
+private theorem triple_upper {p q r a b c : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p < q) (hqr : q < r) (A B C : ℚ) (hA : (p:ℚ) ≤ A*(p-1))
+    (hB : (q:ℚ) ≤ B*(q-1)) (hC : (r:ℚ) ≤ C*(r-1)) :
+    abundancy (p^a*q^b*r^c) < A*B*C := by
+  have fac {t : ℕ} (ht : t.Prime) (e : ℕ) (U : ℚ) (h : (t:ℚ) ≤ U*(t-1)) : geom t e < U := by
+    rw [← abundancy_eq_geom ht]
+    exact (abundancy_prime_pow ht _).trans_le (upper_factor ht.one_lt h)
+  have pos (t e : ℕ) : 0 ≤ geom t e := (by decide : (0:ℚ) ≤ 1).trans (geom_one_le t e)
+  rw [triple_index hp hq hr hpq hqr]
+  exact mul_lt_mul'' (mul_lt_mul'' (fac hp a A hA) (fac hq b B hB) (pos _ _) (pos _ _))
+    (fac hr c C hC) (mul_nonneg (pos _ _) (pos _ _)) (pos _ _)
+
+private theorem two_le_exp {p e : ℕ} (hp : p.Prime) (ho : Odd p) (he : 0 < e)
+    (hs : Odd (σ 1 (p^e))) : 2 ≤ e := by
+  by_contra! hl
+  have h1 : e = 1 := by omega
+  rw [h1, sigma_one_apply_prime_pow hp] at hs
+  simp [Finset.sum_range_succ] at hs
+  obtain ⟨x, hx⟩ := ho
+  obtain ⟨y, hy⟩ := hs
+  omega
+
+/-- The conjecture at shifted inputs with three distinct odd prime bases. -/
+theorem three_prime_case {p q r a b c : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hop : Odd p)
+    (hpq : p < q) (hqr : q < r) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    ¬ F (p^a*q^b*r^c) ∣ F (σ 1 (p^a*q^b*r^c)) := by
+  let m := p^a*q^b*r^c
+  have hp3 : 3 ≤ p := by obtain ⟨v,h⟩ := hop; have := hp.two_le; omega
+  have hoq := hq.odd_of_ne_two (by omega)
+  have hor := hr.odd_of_ne_two (by omega)
+  have hq5 : 5 ≤ q := by obtain ⟨v,h⟩ := hoq; omega
+  have hr7 : 7 ≤ r := by obtain ⟨v,h⟩ := hor; omega
+  have hm : 1 < m := (one_lt_pow' hp.one_lt ha.ne').trans_le
+    ((Nat.le_mul_of_pos_right _ (pow_pos hq.pos b)).trans (Nat.le_mul_of_pos_right _ (pow_pos hr.pos c)))
+  have hmo : Odd m := (hop.pow.mul hoq.pow).mul hor.pow
+  have hi : abundancy m = geom p a * geom q b * geom r c := triple_index hp hq hr hpq hqr a b c
+  have up := triple_upper (a:=a) (b:=b) (c:=c) hp hq hr hpq hqr
+  have hpQ : (3:ℚ) ≤ p := by exact_mod_cast hp3
+  have hqQ : (5:ℚ) ≤ q := by exact_mod_cast hq5
+  have hrQ : (7:ℚ) ≤ r := by exact_mod_cast hr7
+  have hu : abundancy m < 35/16 := by convert up (3/2) (5/4) (7/6) (by linarith) (by linarith) (by linarith) using 1; norm_num
+  intro hd
+  have hlist := three_candidates hm hmo (by linarith only [hu]) hd
+  have hchoices := hlist
+  simp only [candidateIndices, List.mem_cons, List.not_mem_nil, or_false] at hchoices
+  have hlo : 5/3 ≤ abundancy m := by rcases hchoices with h | h | h <;> linarith
+  have hpeq : p = 3 := by
+    by_contra h
+    have hp5 : 5 ≤ p := by obtain ⟨v,h⟩ := hop; omega
+    have hq7 : 7 ≤ q := by obtain ⟨v,h⟩ := hoq; omega
+    have hr11 : 11 ≤ r := by
+      by_contra! hl
+      have hr8 : 8 ≤ r := by omega
+      interval_cases r <;> norm_num at hr
+    have hU : abundancy m < (5/4)*(7/6)*(11/10) := up _ _ _
+      (by linarith [show (5:ℚ) ≤ p by exact_mod_cast hp5])
+      (by linarith [show (7:ℚ) ≤ q by exact_mod_cast hq7])
+      (by linarith [show (11:ℚ) ≤ r by exact_mod_cast hr11])
+    linarith
+  have hrBound : r < 136 := by
+    by_contra! hlarge
+    have hr136 : (136:ℚ) ≤ r := by exact_mod_cast hlarge
+    have hU : abundancy m < (3/2)*(5/4)*(136/135) := up _ _ _ (by linarith) (by linarith) (by linarith)
+    have heq : abundancy m = 5/3 := by rcases hchoices with h | h | h <;> linarith
+    have hqsmall : q < 11 := by
+      by_contra! h11
+      have hV : abundancy m < (3/2)*(11/10)*(136/135) := up _ _ _ (by linarith)
+        (by linarith [show (11:ℚ) ≤ q by exact_mod_cast h11]) (by linarith)
+      linarith
+    have hqcases : q = 5 ∨ q = 7 := by interval_cases q <;> first | decide | norm_num at hq
+    have hsEq : 3*σ 1 m = 5*m := by
+      have h := (div_eq_div_iff (by exact_mod_cast (show m ≠ 0 by omega)) (by norm_num : (3:ℚ) ≠ 0)).mp heq
+      exact_mod_cast (by linarith only [h] : 3*((σ 1 m : ℕ):ℚ) = 5*m)
+    have hodd : Odd (σ 1 m) := by obtain ⟨v,hv⟩ := hmo; exact ⟨(σ 1 m)/2, by omega⟩
+    have cop {x y : ℕ} (hx : x.Prime) (hy : y.Prime) (h : x < y) (i j : ℕ) :=
+      ((Nat.coprime_primes hx hy).mpr h.ne).pow_left i |>.pow_right j
+    change Odd (σ 1 (p^a*q^b*r^c)) at hodd
+    rw [isMultiplicative_sigma.map_mul_of_coprime ((cop hp hr (hpq.trans hqr) a c).mul_left (cop hq hr hqr b c)),
+      isMultiplicative_sigma.map_mul_of_coprime (cop hp hq hpq a b)] at hodd
+    have hodd2 := hodd.of_dvd_nat (dvd_mul_right _ _)
+    have ha2 := two_le_exp hp hop ha (hodd2.of_dvd_nat (dvd_mul_right _ _))
+    have hb2 := two_le_exp hq hoq hb (hodd2.of_dvd_nat (dvd_mul_left _ _))
+    have hga : 13/9 ≤ geom p a := (by norm_num [hpeq, geom] : 13/9 ≤ geom p 2).trans (geom_mono p ha2)
+    have hgb : 57/49 ≤ geom q b := by
+      apply le_trans _ (geom_mono q hb2)
+      rcases hqcases with h | h <;> norm_num [h, geom]
+    have hge : 13/9 * (57/49) * 1 ≤ abundancy m := by
+      rw [hi]
+      exact mul_le_mul (mul_le_mul hga hgb (by norm_num) (by linarith)) (geom_one_le r c) (by norm_num) (mul_nonneg (by linarith) (by linarith))
+    linarith only [hge, heq]
+  have hqm := smallPrimes_complete q (List.mem_range.mpr (by omega)) hq5 hq
+  have hrm := smallPrimes_complete r (List.mem_range.mpr hrBound) (by omega) hr
+  have check := box_certificate q hqm r hrm hqr _ hlist
+  have haV : (startBand p).Valid a := ⟨hp, ha⟩
+  have hbV : (startBand q).Valid b := ⟨hq, hb⟩
+  have hcV : (startBand r).Valid c := ⟨hr, hc⟩
+  have hfalse := checkBox_sound 13 haV hbV hcV
+  change checkBox 13 (geom p a * geom q b * geom r c) (startBand p) (startBand q) (startBand r) = false at hfalse
+  rw [← hi, hpeq] at hfalse
+  exact Bool.noConfusion (check.symm.trans hfalse)
+
+/-- Karttunen's nondivisibility at original indices with three ordered prime bases. -/
+theorem A353794_three_prime_powers {p q r a b c : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p < q) (hqr : q < r) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    ¬ F (shift (p^a*q^b*r^c)) ∣ F (σ 1 (shift (p^a*q^b*r^c))) := by
+  rw [shift_eq (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hp.ne_zero) (pow_ne_zero _ hq.ne_zero))
+    (pow_ne_zero _ hr.ne_zero)), map_mul, map_mul, map_pow, map_pow, map_pow,
+    extend_prime _ hp, extend_prime _ hq, extend_prime _ hr]
+  exact three_prime_case (Nat.prime_nth_prime _) (Nat.prime_nth_prime _) (Nat.prime_nth_prime _)
+    ((Nat.prime_nth_prime _).odd_of_ne_two (ne_of_gt (hp.two_le.trans_lt (successor_spec hp).1)))
+    (((successor_spec hp).2.2 _ hq hpq).trans_lt (successor_spec hq).1)
+    (((successor_spec hq).2.2 _ hr hqr).trans_lt (successor_spec hr).1) ha hb hc
+
+/-- Every original index with at most three distinct prime factors satisfies Karttunen's
+conjecture, with no bound on its exponents. -/
+theorem A353794_at_most_three {n : ℕ} (hn : 1 < n) (hs : n.primeFactors.card ≤ 3) :
+    ¬ F (shift n) ∣ F (σ 1 (shift n)) := by
+  by_cases h2 : n.primeFactors.card ≤ 2
+  · exact A353794_at_most_two hn h2
+  have h3 : n.primeFactors.card = 3 := by omega
+  let f := n.primeFactors.orderEmbOfFin h3
+  have hm (i : Fin 3) : f i ∈ n.primeFactors := Finset.orderEmbOfFin_mem _ _ i
+  have hp (i : Fin 3) := Nat.prime_of_mem_primeFactors (hm i)
+  have he (i : Fin 3) := (hp i).factorization_pos_of_dvd (by omega : n ≠ 0) (Nat.dvd_of_mem_primeFactors (hm i))
+  have h01 := f.strictMono (by decide : (0:Fin 3) < 1)
+  have h12 := f.strictMono (by decide : (1:Fin 3) < 2)
+  have hset : {f 0, f 1, f 2} = n.primeFactors := by
+    apply Finset.eq_of_subset_of_card_le
+    · simp [Finset.insert_subset_iff, hm]
+    · simp [h3, h01.ne, h12.ne, (h01.trans h12).ne]
+  have hprod := Nat.prod_primeFactors_pow_factorization (by omega : n ≠ 0)
+  simp [← hset, h01.ne, h12.ne, (h01.trans h12).ne, ← mul_assoc] at hprod
+  have result := A353794_three_prime_powers (hp 0) (hp 1) (hp 2) h01 h12 (he 0) (he 1) (he 2)
+  simpa only [← hprod] using result
+
+/-- Anywhere below ordinary abundancy 13/5, only these three exact
+divisor-sum equations can be exceptional, and each equation suffices. -/
+theorem abundancy_below_thirteen_fifths {m : ℕ} (hm : 1 < m) (ho : Odd m)
+    (hu : abundancy m < 13/5) :
+    F m ∣ F (σ 1 m) ↔ abundancy m ∈ ([5/3,17/9,2] : List ℚ) := by
+  refine ⟨three_candidates hm ho hu, fun h ↦ ?_⟩
+  have hz := odd_ne_zero ho
+  have hs := (ArithmeticFunction.sigma_pos 1 m hz).ne'
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with h | h | h
+  · exact transfer_ratio (u := 5) (v := 3) hz hs (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 17) (v := 9) hz hs (by decide) (by decide) (by decide +kernel) h
+  · exact transfer_ratio (u := 2) (v := 1) hz hs (by decide) (by decide) (by decide +kernel) (by simpa [abundancy] using h)
+
+end ThreePrimeCheck
 
 end
 end PrimeSupport

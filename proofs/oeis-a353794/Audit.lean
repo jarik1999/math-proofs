@@ -14,3 +14,9 @@ import Abundancy
 #print axioms PrimeSupport.A353794_prime_power
 #print axioms PrimeSupport.A353794_two_prime_powers
 #print axioms PrimeSupport.A353794_at_most_two
+#print axioms PrimeSupport.mass_le_nine_iff
+#print axioms PrimeSupport.divisibility_below_three
+#print axioms PrimeSupport.sigma_divisibility_below_three
+#print axioms PrimeSupport.A353794_three_prime_powers
+#print axioms PrimeSupport.A353794_at_most_three
+#print axioms PrimeSupport.abundancy_below_thirteen_fifths

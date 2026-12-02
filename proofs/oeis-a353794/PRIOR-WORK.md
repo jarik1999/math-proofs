@@ -1,6 +1,6 @@
 # Dated prior-work record for OEIS A353794
 
-Checked on 2 December 2026. The exact question is whether A353793(n) divides A353794(n) at any n > 1. We found no earlier proof of the A353791 sharp gap, the all-exponent two-prime result, the squarefree result or the density theorem, and no resolution of the universal conjecture in the sources below. A search cannot establish absolute priority. [Original entry](https://oeis.org/A353794) · [Complete edit history](https://oeis.org/history?seq=A353794)
+Checked on 2 December 2026. The exact question is whether A353793(n) divides A353794(n) at any n > 1. We found no earlier proof of the A353791 sharp gap, its six ratios below three, the all-exponent three-prime result, the squarefree result or the density theorem, and no resolution of the universal conjecture in the sources below. A search cannot establish absolute priority. [Original entry](https://oeis.org/A353794) · [Complete edit history](https://oeis.org/history?seq=A353794)
 
 ## What the earlier records establish
 
@@ -25,6 +25,10 @@ Checked on 2 December 2026. The exact question is whether A353793(n) divides A35
 - Achim Flammenkamp's database, dated 31 December 2022, supplies factorizations and multiplicities of 5,932 listed multiperfect numbers including the unit. Applying the odd-part identity to its 5,931 even entries is a new finite test here. The largest ratio is 1/3. [Flammenkamp's archive](https://wwwhomes.uni-bielefeld.de/achim/mpn.html) · [Computation and exact scope](VERIFICATION.md)
 
 Searches by A353791, A353793 and A353794, by the preceding-prime product and its multiplicative inverse, by the two-prime divisibility statement, and by the proposed abundancy fractions found the classical restrictions above. A fresh global open-and-closed GitHub PR search for A353794 returned the upstream statement and our earlier density draft. Checks included the histories and available public desk notes under A388012, A388016, A153501, A171929 and A388269. [Global A353794 PR results](https://github.com/search?q=is%3Apr+A353794&type=pullrequests) · [A353791 history](https://oeis.org/history?seq=A353791) · [Original density record](https://github.com/jarik1999/math-proofs/pull/9)
+
+### The three-prime theorem and the exact ratio list
+
+Pace P. Nielsen's 2015 paper proves that an odd perfect number has at least ten distinct prime divisors. It therefore already rules out the ordinary abundancy 2 with three prime divisors. Combined with Weiner's theorem it also rules out ordinary abundancy 5/3 in that range. Our formal interval proof independently excludes these two ordinary abundancies and 17/9. The new application is the exact reduction of Karttunen's divisibility to those ordinary equations and the resulting three-prime theorem. Searches included “13/5”, “17/9”, “25/9” and “55/21” with “abundancy”, alongside the original prime-transform statement. Short prime interval theorems such as Nagura's were also inspected; Bertrand's postulate suffices for the published proof. [Nielsen's paper](https://www.ams.org/journals/mcom/2015-84-295/S0025-5718-2015-02941-X/S0025-5718-2015-02941-X.pdf) · [Nagura's paper](https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf)
 
 ### Original density and prime-support audit
 

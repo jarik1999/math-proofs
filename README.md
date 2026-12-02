@@ -61,6 +61,6 @@ cp ../math-proofs/proofs/oeis-a366417.lean proofs/oeis-a366417.lean
 tools/oma.sh check oeis-a366417
 ```
 
-## OEIS A353794 · Two-prime indices and density in Karttunen's conjecture
+## OEIS A353794 · Three-prime indices and density in Karttunen's conjecture
 
-The divisibility conjecture holds for every index greater than one with at most two distinct prime factors, with arbitrary exponents. It also holds at every squarefree index greater than one, and the proportion of exceptions tends to zero. The universal question remains open. [Two-prime paper and sharp gap](proofs/oeis-a353794/abundancy-gap.pdf) · [Density paper](proofs/oeis-a353794/density.pdf) · [Lean verification](proofs/oeis-a353794/VERIFICATION.md) · [Prior work](proofs/oeis-a353794/PRIOR-WORK.md)
+The divisibility conjecture holds for every index greater than one with at most three distinct prime factors, with arbitrary exponents. It also holds at every squarefree index greater than one, and the proportion of exceptions tends to zero. The new paper classifies all six possible ratios below three between odd inputs whose transforms divide one another. The universal question remains open. [Three-prime paper](proofs/oeis-a353794/three-primes.pdf) · [Sharp-gap companion](proofs/oeis-a353794/abundancy-gap.pdf) · [Density paper](proofs/oeis-a353794/density.pdf) · [Lean verification](proofs/oeis-a353794/VERIFICATION.md) · [Prior work](proofs/oeis-a353794/PRIOR-WORK.md)

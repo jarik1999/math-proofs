@@ -1,4 +1,4 @@
-# Verification of the density, sharp gap and two-prime theorems
+# Verification of the density, exact ratio and three-prime theorems
 
 Verified on 2 December 2026 with Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, on arm64 macOS. The project pins mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. The build used the pinned package sources and cached mathlib objects. [Toolchain](lean-toolchain) · [Dependency manifest](lake-manifest.json)
 
@@ -15,7 +15,7 @@ lake env leanchecker -v Abundancy
 lake env lean --run Replay.lean
 ```
 
-`lake build` compiled both proof modules. The axiom audit reported exactly `propext`, `Classical.choice`, and `Quot.sound` for each of the 14 theorems below. Lean's `leanchecker` replayed each module against its imports. A separate run collected all 32,273 declarations in the 14 theorems' dependency closure, checked the axiom allowlist, replayed them into an empty Lean kernel environment, and compared each resulting theorem type with its original. All 14 passed. Both replay checks use Lean's own kernel. The earlier density-only record covered 14,155 declarations. [Axiom audit](Audit.lean) · [Dependency replay](Replay.lean) · [Dated density-only record](https://github.com/jarik1999/math-proofs/blob/bb010f90d726f1aa2c90acb72c84b00c11ab8629/proofs/oeis-a353794/VERIFICATION.md)
+`lake build` compiled both proof modules. The axiom audit reported exactly `propext`, `Classical.choice`, and `Quot.sound` for each of the 20 theorems below. Lean's `leanchecker` replayed each module against its imports. A separate run collected all 32,448 declarations in the 20 theorems' dependency closure, checked the axiom allowlist, replayed them into an empty Lean kernel environment, and compared each resulting theorem type with its original. All 20 passed. Both replay checks use Lean's own kernel. The two earlier replay records covered 14,155 and 32,273 declarations respectively. [Axiom audit](Audit.lean) · [Dependency replay](Replay.lean) · [Density-only record](https://github.com/jarik1999/math-proofs/blob/bb010f90d726f1aa2c90acb72c84b00c11ab8629/proofs/oeis-a353794/VERIFICATION.md) · [Two-prime record](https://github.com/jarik1999/math-proofs/blob/f5bdc5174d67dc148b0c8ac694512ad368df4c9a/proofs/oeis-a353794/VERIFICATION.md)
 
 | Declaration in `PrimeSupport` | What it checks |
 | --- | --- |
@@ -33,10 +33,20 @@ lake env lean --run Replay.lean
 | `A353794_prime_power` | Nondivisibility at every prime power with positive exponent in the original indices. |
 | `A353794_two_prime_powers` | Nondivisibility at original indices of the form pᵃqᵇ with p < q prime, a > 0 and b ≥ 0. |
 | `A353794_at_most_two` | Nondivisibility for every original n > 1 with n.primeFactors.card ≤ 2. |
+| `mass_le_nine_iff` | Classifies all positive integer quotients of weight at most 9, without a bound on the quotient. |
+| `divisibility_below_three` | Gives both directions of the six-ratio characterization for all odd inputs a,b with b < 3a. |
+| `sigma_divisibility_below_three` | Applies the characterization to the odd part of the divisor sum in the exact conjecture. |
+| `A353794_three_prime_powers` | Nondivisibility at original indices pᵃqᵇrᶜ for all ordered distinct primes and all positive exponents. |
+| `A353794_at_most_three` | Nondivisibility for every original n > 1 with n.primeFactors.card ≤ 3. |
+| `abundancy_below_thirteen_fifths` | If m > 1 is odd and σ(m)/m < 13/5, the exact divisibility holds if and only if σ(m)/m equals 5/3, 17/9 or 2. |
 
 `shift` sends the prime at each position to the next one and preserves exponents. `F` is the prime-factor product in A353791. `σ 1` is mathlib's sum of positive divisors. `Exception` compares `F (shift n)` with `F (σ 1 (shift n))` at n > 1. `exceptionCount` counts this predicate on the integers from 1 through X. Both theorem modules are free of `sorry`, `admit`, `native_decide`, `unsafe`, and added axioms. [Definitions and density proof](PrimeSupport.lean) · [Weight and two-prime proof](Abundancy.lean)
 
 ## Searching by quotient and by abundancy
+
+The five proper ratios found in the initial experiment below now have a proof of exhaustiveness for every quotient. Simultaneous induction reduces both weight inequalities to explicit lists. Each finite table in that proof is checked by the Lean kernel. The three-prime proof tests 435 prime pairs against three rational targets. For each exponent it covers both the exact lower endpoint and the entire infinite tail above it. The soundness theorem `checkBox_sound` proves that this covers every exponent. The finite certificate uses `decide +kernel`. [Three-prime paper](three-primes.pdf) · [Lean proof](Abundancy.lean)
+
+An independent evaluation using `python check_three.py` reproduced 877 intervals for 5/3, 839 for 17/9 and 467 for 2, with respective maximum split depths of 11, 13 and 7. The Python program evaluates a closed geometric-series formula. Lean uses a recurrence and proves its connection to the divisor sum. [Independent checker](check_three.py)
 
 The new Python experiment uses exact fractions and independently checks F(a)=kF(b) for each reduced ratio a/b it reports. For 1 ≤ k ≤ 10,000 the rational square roots of H(k) strictly between 1 and 3 occurred at (k, a/b) = (3, 5/3), (7, 55/21), (9, 25/9), (11, 13/5) and (13, 17/9). Each pair concerns two odd inputs. It gives an exceptional index only if the odd part of a divisor sum actually realizes the required ratio. [Reproducible checker](check_quotients.py)
 
