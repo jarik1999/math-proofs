@@ -24,3 +24,7 @@ python3 check_small.py
 The Python check compares the complete distribution of pairs of edge counts from two implementations. One constructs every labeled edge. The other enumerates row multisets. They agree for all set sizes in dimensions zero and one, and for sizes zero through two in dimension two. Each dimension includes the empty label family at `k=n+1`. [Independent calculation](check_small.py)
 
 The dated search found no earlier public answer to the stated counting question. [Prior-work record](PRIOR-WORK.md)
+
+## Publication and desk record
+
+GitHub records jarik1999 publishing the signed proof and paper on 2 December 2026 at 14:23:55 UTC. Desk note 984509 links to that version. The submission fork also contains the independently checked statement and solution in the formats used by Left to Solve. [Signed public commit](https://github.com/jarik1999/math-proofs/commit/0ebab9a80b024e39ddad0448046c2658eba96ac6) · [Dated desk note](https://lefttosolve.com/api/desk/board?problem=mo-185749&since=984508) · [Two-file submission branch](https://github.com/jarik1999/open-math-agents/tree/oma/batch-20261202-143742-a185)
