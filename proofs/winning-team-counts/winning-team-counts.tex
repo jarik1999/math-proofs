@@ -1,0 +1,113 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which counts of winning teams are possible?},pdfauthor={jarik1999}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\bfseries #1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which counts of winning teams are possible?}\\[7pt]
+{\small jarik1999 \qquad 2 December 2026}
+\end{center}
+
+Give each of $n$ players a positive skill, with no player stronger than all the
+others combined. A team wins if its total skill exceeds its opponents' total.
+Let $w_k$ count the $k$-player teams that win or tie against their complement.
+In 2024, bernardorim asked whether, for odd $n$, every integer between the
+smallest and largest possible $w_k$ can occur. The answer is yes.
+\href{https://mathoverflow.net/questions/467651#comment1214143_467651}{Original follow-up.}
+
+\textbf{Theorem.}
+Suppose $n\ge4$ and $n/2\le k\le n-2$. The minimum and maximum of $w_k$ are
+\[
+                 L=\binom{n-1}{k-1},\qquad U=\binom nk .
+\]
+Every integer in $[L,U]$ occurs if and only if $2k>n$ or $(n,k)=(4,2)$.
+When $2k>n$, positive integer skills suffice and all matches with a $k$-player
+team can be made tie-free.
+
+\sect{Moving one team at a time}
+Assume $d=2k-n>0$. Number the players from $0$ to $n-1$. For each integer
+$t\ge1$, give player $i$ skill $a_i=d\,2^i+2t$. Together the other players outweigh the strongest by $2t(n-2)-d>0$, since $k\le n-2$.
+
+Write $b(S)=\sum_{i\in S}2^i$. This integer identifies the team $S$
+by its binary digits. For a $k$-player team, subtracting its opponents' score
+from its own gives
+\[
+    d\bigl(2b(S)-(2^n-1)\bigr)+2t(2k-n)
+       = d\bigl(2(b(S)+t)-2^n+1\bigr).
+\]
+The factor in parentheses is odd. Thus $S$ wins precisely when
+$b(S)+t\ge 2^{n-1}$.
+
+At $t=1$, every team containing player $n-1$ wins. A team without that
+player omits at least one of the $n-1$ smaller players. Its binary sum is
+at most $(2^{n-1}-1)-1$, so it loses. Exactly $L$ teams win. At
+$t=2^{n-1}$ every team wins. Each time $t$ increases by one, the cutoff on
+$b(S)$ drops by one. At most one team has that particular binary sum.
+The count therefore visits every integer from $L$ to $U$.
+
+For example, with $n=5$, $k=3$, the four triples omitting the strongest player
+have binary sums $7,11,13,14$. Choosing $t=1,2,3,5,9$ gives respectively
+$6,7,8,9,10$ winning triples.
+
+\newpage
+\sect{Why these are the endpoints}
+The upper bound counts all $k$-player teams. To see the lower bound, follow
+Ilya Bogdanov's observation. The complement of any losing team holds strictly
+more than half the total skill, so two such complements must meet. They form
+an intersecting family of $(n-k)$-element sets. Since $n-k\le n/2$, the
+Erd\H{o}s--Ko--Rado theorem bounds the size of that family by
+$\binom{n-1}{n-k-1}=\binom{n-1}{k}$. Subtracting from $\binom nk$ gives $L$.
+\href{https://mathoverflow.net/questions/467651#comment1214123_467651}{Bogdanov's argument.}
+\href{https://www.renyi.hu/~p_erdos/1961-07.pdf}{Erd\H{o}s, Ko and Rado.}
+
+Equal skills attain $U$. To attain $L$ for any allowed $k$, give one player
+skill $n-1$ and all the others skill $1$. The side containing the distinguished
+player always wins, since both sides have at least two members.
+
+\sect{When the teams have equal size}
+Suppose $n=2k$ and $k\ge3$. We show that $U-1$ is impossible. If some team
+$A$ loses to $B$, write $a$ and $b$ for their total skills and
+$\delta=b-a>0$. Exchange the strongest member of $A$ with the weakest
+member of $B$. Their respective skills $x,y$ satisfy
+$x\ge a/k$ and $y\le b/k$. The new team in place of $A$ gains $y-x$ while
+its opponent loses $y-x$. Its deficit is therefore
+\[
+     \delta-2(y-x)\ \ge\ (1-2/k)\delta\ >\ 0 .
+\]
+We have found a second, distinct losing team. Thus either every team avoids
+defeat or at least two teams lose.
+
+At $n=4$, $k=2$ the counts $3,4,5,6$ all occur. With equal team sizes each
+untied complementary pair contributes one to $w_2$, and each tied pair
+contributes two.
+\[
+\begin{array}{c|cccc}
+\text{skills}&(1,2,3,5)&(1,2,3,4)&(1,1,2,2)&(1,1,1,1)\\
+\hline
+\text{tied complementary pairs}&0&1&2&3\\
+w_2&3&4&5&6
+\end{array}
+\]
+This also shows why the obstruction needs $k\ge3$. Together with the
+construction on page one, it proves the classification.\hfill\rule{5pt}{5pt}
+
+\sect{Provenance and verification}
+Bogdanov identified the obstruction for balanced teams in the original
+discussion. Left to Solve credits xor2k with the formal counterexample
+$(n,k,w_k)=(6,3,19)$. The strict-majority construction above answers the
+author's subsequent question and covers even $n$ whenever $2k>n$.
+\href{https://mathoverflow.net/questions/467651}{Discussion.}
+\href{https://github.com/lefttosolve2/open-math-agents/pull/74238}{Earlier Lean counterexample.}
+
+The accompanying Lean development verifies the bounds, the integer witnesses,
+the absence of ties for those witnesses, and the classification for all
+allowed $n,k$. The manuscript and formalization were prepared with AI
+assistance.
+\href{https://github.com/jarik1999/math-proofs/tree/winning-team-counts-2026-12-02/proofs/winning-team-counts}{Proof, axiom audit, and priority search.}
+
+\end{document}
