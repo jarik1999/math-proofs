@@ -1,6 +1,6 @@
 name = "prime_support"
 version = "1.0.0"
-defaultTargets = ["PrimeSupport"]
+defaultTargets = ["PrimeSupport", "Abundancy"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "PrimeSupport"
+
+[[lean_lib]]
+name = "Abundancy"
