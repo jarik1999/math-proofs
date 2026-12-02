@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A density-one theorem for Karttunen's divisibility conjecture},pdfauthor={Jarik Karsten},pdfkeywords={OEIS A353794, OEIS A353793, natural density, divisibility}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OEseq}[1]{\href{https://oeis.org/#1}{\textup{#1}}}
+\setlength{\parskip}{3pt}
+\title{A density-one theorem for Karttunen's\\divisibility conjecture}
+\author{\href{https://github.com/jarik1999}{Jarik Karsten}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antti Karttunen conjectured that the $n$th term of OEIS A353793 divides the $n$th term of A353794 only at $n=1$. We prove that every squarefree $n>1$ satisfies the conjecture and that its exceptional indices have natural density zero. The proof locates a prime missing from the proposed multiple and then counts integers with a large square divisor. Both conclusions are verified in Lean. The universal conjecture remains open.
+\end{abstract}
+
+\section{The two sequences}
+For each prime $p$, write $p^+$ for the next prime, and for $p>2$ write $p^-$ for the previous prime. Two completely multiplicative functions $S,F$ are specified by their values on primes,
+\[
+ S(p)=p^+,\qquad F(2)=1,\qquad F(p)=(p-1)p^-\quad(p>2).
+\]
+Complete multiplicativity means that to evaluate either function we replace the prime factors and multiply, keeping their exponents. For instance $S(10)=3\cdot7=21$. If $\sigma(m)$ denotes the sum of the positive divisors of $m$, Karttunen's sequences are
+\[
+ \OEseq{A353793}(n)=F(S(n)),\qquad \OEseq{A353794}(n)=F(\sigma(S(n))).
+\]
+At $n=10$ the two values are $F(21)=4\cdot30=120$ and $F(32)=1$. The prime $5$ divides the first and is absent from the second. At $n=1$ both values are $1$.
+
+Call an index $n>1$ \emph{exceptional} if $F(S(n))\mid F(\sigma(S(n)))$. Write $E(X)$ for the number of exceptional positive integers at most $X$.
+\begin{theorem}\label{thm:main}
+No squarefree index $n>1$ is exceptional. Moreover,
+\[
+                         \lim_{X\to\infty}\frac{E(X)}{X}=0.
+\]
+\end{theorem}
+Here $X$ runs through positive integers. The density is measured in the original indices $n$ of the sequences. This matters because replacing primes by their successors changes the sizes of the integers being counted.
+
+\newpage
+\section{A prime that prevents divisibility}
+\begin{lemma}\label{lem:missing}
+Let $P>2$ be a prime factor of $m$. If every prime factor of a positive integer $s$ is smaller than $P$, then $F(m)\nmid F(s)$.
+\end{lemma}
+\begin{proof}
+Put $R=P^-$. The factor $F(P)=(P-1)R$ ensures that $R\mid F(m)$. Each prime $q\mid s$ satisfies $q\le R$. Every prime dividing $F(q)$ is strictly smaller than $q$, since $F(2)=1$ and the two factors $q-1,q^-$ are both smaller than $q$ for odd $q$. Hence $R\nmid F(s)$.
+\end{proof}
+
+Suppose $n>1$ is squarefree. Then $m=S(n)$ is a product of distinct odd primes. Write $P$ for the largest. Since $\sigma(m)=\prod_{q\mid m}(q+1)$, every prime dividing $\sigma(m)$ divides $q+1$ for some $q\le P$. The even integer $q+1\ge 4$ is composite, so every prime factor is at most $(q+1)/2<q$. Lemma~\ref{lem:missing} with $s=\sigma(m)$ proves the squarefree assertion.
+
+For a general index write $n=\prod_{p\mid n}p^{e_p}$. Then
+\begin{equation}\label{eq:sig}
+ \sigma(S(n))=\prod_{p\mid n}\sigma((p^+)^{e_p}).
+\end{equation}
+If $n$ is exceptional, Lemma~\ref{lem:missing} shows that some prime at least as large as the largest prime $P$ of $S(n)$ divides the left side of \eqref{eq:sig}. A factor with $e_p=1$ cannot supply that prime, by the same $q+1$ argument. It follows that
+\begin{equation}\label{eq:cap}
+   p<P\le \max_{\substack{t\mid n\ \mathrm{prime}\\ e_t\ge2}}
+                     \sigma((t^+)^{e_t}) \qquad\text{for every prime }p\mid n.
+\end{equation}
+In particular, fixing the repeated prime powers of $n$ leaves only finitely many possibilities for its other prime factors if $n$ is to be exceptional.
+
+\section{Counting the exceptional indices}
+\begin{lemma}\label{lem:square}
+For each integer $K\ge1$ there is an explicit $B(K)$ such that every exceptional $n>B(K)$ has a divisor $d^2$ with $d>K$.
+\end{lemma}
+\begin{proof}
+Assume instead that $d^2\mid n$ implies $d\le K$. Each repeated prime $p$ of $n$ is at most $K$. Also, for every $p^{e_p}$ exactly dividing $n$, the square of $p^{\lfloor e_p/2\rfloor}$ divides $n$. Since $j<p^j$ for all integers $j\ge0$ and all primes $p$, we have $\lfloor e_p/2\rfloor<K+1$, so $e_p\le 2K+1$.
+
+Put $H=2K+1$. Let $C$ be the maximum of $1$ and all the numbers $\sigma((p^+)^e)$ with $p\le K$ prime and $2\le e\le H$. For an exceptional index, \eqref{eq:cap} bounds each prime divisor by $C$. Its exponent is at most $H$. Hence $n\mid (C!)^H$, and $B(K)=(C!)^H$ suffices.
+\end{proof}
+
+\newpage
+For fixed $K\ge1$, count the at most $B(K)$ small indices first. Each remaining exceptional index is a multiple of a square $d^2$ with $d>K$. There are $\lfloor X/d^2\rfloor$ such multiples up to $X$. Overcounting indices with several square divisors gives
+\[
+ E(X)\le B(K)+\sum_{K<d\le\sqrt X}\left\lfloor\frac{X}{d^2}\right\rfloor
+       \le B(K)+\frac{X}{K}.
+\]
+The last inequality follows by summing $1/d^2\le 1/(d-1)-1/d$. Divide by $X$ and let $X$ tend to infinity with $K$ fixed. The upper limit is at most $1/K$ for every $K$, proving Theorem~\ref{thm:main}.
+
+\section{What the universal assertion would imply}
+The shift $S$ is a bijection from positive integers to positive odd integers. Its inverse replaces each odd prime by its predecessor. Therefore an odd perfect number $m>1$ would give an exceptional $n=S^{-1}(m)$, since
+\[
+                   F(\sigma(m))=F(2m)=F(2)F(m)=F(m).
+\]
+A proof of Karttunen's conjecture for every $n>1$ would consequently rule out odd perfect numbers. Karttunen had already noted the same odd-perfect-number obstruction for the related fixed-point problem in \OEseq{A326042} (August 2020). The density theorem allows individual exceptions.
+
+\paragraph{Original question and prior data.}
+Karttunen proposed the divisibility condition in \OEseq{A353794} (May 2022) and supplied values through $n=65{,}537$. His related sequence \OEseq{A353795} lists indices satisfying $n\mid F(\sigma(S(n)))$. That test is weaker, since $F(S(n))=n\prod_{p\mid n}(p^+-1)^{e_p}$. For example, $4$ is in A353795, while $F(S(4))=16$ does not divide $F(\sigma(S(4)))=132$. Amiram Eldar subsequently gave summatory asymptotics for \OEseq{A353791} and \OEseq{A353793} (December 2022). These concern the sizes of sequence terms. The \href{https://lefttosolve.com/p/oeis-a353794}{Left to Solve listing} links the original conjecture.
+
+\paragraph{Verification and computation.}
+The accompanying \texttt{PrimeSupport.lean} proves Theorem~\ref{thm:main}, Lemmas~\ref{lem:missing} and~\ref{lem:square}, and the finite counting inequality. The proofs use no numerical search. A separate exact computation found no exceptional index for which the product of the repeated prime powers of $S(n)$ is at most $10^{12}$. This covered 799,137 nontrivial such products and all their squarefree completions. The \href{https://github.com/jarik1999/math-proofs}{public repository} contains the search argument, code, and audit. The note and formalization were prepared with OpenAI Codex.
+\end{document}

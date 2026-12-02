@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp divisibility gap and the two-prime case of OEIS A353794},pdfauthor={Jarik Karsten},pdfkeywords={OEIS A353794, A353793, A353791, abundancy index, prime shift, divisibility}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\seq}[1]{\href{https://oeis.org/#1}{\textup{#1}}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{A sharp divisibility gap and the two-prime case\\of OEIS A353794}
+\author{\href{https://github.com/jarik1999}{Jarik Karsten}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antti Karttunen asked whether the $n$th term of A353793 ever divides the $n$th term of A353794 for $n>1$. We prove nondivisibility for every index with at most two distinct prime factors, with arbitrary exponents. The proof constructs a positive rational weight that recovers an odd integer from its transformed value. It gives the best possible lower bound $5/3$ for the ratio of two distinct odd inputs whose transformed values divide one another. Both theorems are formalized in Lean.
+\end{abstract}
+
+\section{The question and the gap}
+Write $p^+$ for the next prime after $p$, and $p^-$ for the previous prime when $p$ is odd. Define two functions by replacing each prime factor according to
+\[
+   S(p)=p^+,\qquad F(2)=1,\qquad F(p)=(p-1)p^-\quad(p>2),
+\]
+and multiplying the results, with the original exponents. Thus $S$ and $F$ are completely multiplicative. If $m=S(n)$ and $\sigma(m)$ is the sum of its positive divisors, the two terms in Karttunen's question are $F(m)$ and $F(\sigma(m))$. The shift $S$ preserves exponents and sends the positive integers bijectively to the positive odd integers.
+
+\begin{theorem}\label{th:main}
+If $n>1$ has at most two distinct prime factors, then
+\[
+                     F(S(n))\nmid F(\sigma(S(n))).
+\]
+\end{theorem}
+For instance, at $n=12$ the shifted input is $m=45$. Its divisor sum is $78$, and $F(78)=F(39)$ because $F(2)=1$. The two terms are $192$ and $528$. In this example one can see why divisibility fails just by comparing the odd inputs $45$ and $39$.
+\begin{theorem}\label{th:gap}
+If $a,b$ are positive odd integers and $F(a)\mid F(b)$, then either $a=b$ or $b/a\ge5/3$. Equality in the bound occurs at $a=3$, $b=5$, where $F(3)=4$ and $F(5)=12$.
+\end{theorem}
+
+\newpage
+\section{Recovering the odd input}
+We construct a positive rational function $H$ with $H(F(m))=m^2$ for odd $m$. Put $H(1)=1$, $H(2)=3$. For an odd prime $r$ write $P=r^+$ and $t=(P-1)/2$, and set
+\begin{equation}\label{eq:rec}
+                     H(r)=\frac{P^2}{3H(t)}.
+\end{equation}
+Extend $H$ completely multiplicatively. Bertrand's postulate gives $P\le2r$, so $2\le t<r$ and the recursion uses only previously defined prime values. If $p\ge5$ is prime, applying \eqref{eq:rec} to $r=p^-$ gives
+\[
+                   H(F(p))=H(p-1)H(p^-)=p^2.
+\]
+At $p=3$, $H(F(3))=H(4)=9$. Multiplication proves the identity for every positive odd $m$.
+
+\begin{lemma}\label{lem:bounds}
+For all integers $j\ge2$,
+\[
+ \frac{25}{9}\le H(j)\le \frac34j^2.
+\]
+The upper estimate improves to $9j^2/16$ for $j\ge3$, and to $12j^2/25$ for $j\ge3$, $j\ne4$.
+\end{lemma}
+\begin{proof}
+Use strong induction. At $j=2$ the value is $3$. If $j=r$ is an odd prime, the induction hypothesis gives $H(t)\ge25/9$, whence
+\[
+                    H(r)\le\frac{(2r)^2}{3(25/9)}=\frac{12}{25}r^2.
+\]
+For the lower bound, $t=2$ gives $P=5$, $r=3$ and $H(3)=25/9$. The case $t=4$ is impossible since $P$ is prime. For all other $t$, the strongest inductive upper bound gives $H(r)\ge (2t+1)^2/(3\cdot12t^2/25)>25/9$.
+
+If $j=uv$ with $u,v\ge2$, the two lower bounds multiply. The first upper bounds give $H(j)\le9j^2/16$. If $j\ne4$, at least one factor is at least $3$, giving $H(j)\le(3/4)(9/16)j^2<12j^2/25$. This proves all the estimates together.
+\end{proof}
+To prove Theorem~\ref{th:gap}, write $F(b)=kF(a)$. Applying $H$ gives
+\[
+                        (b/a)^2=H(k).
+\]
+If $k=1$, positivity gives $a=b$. Otherwise Lemma~\ref{lem:bounds} gives $b/a\ge5/3$. The values stated in the theorem prove sharpness.
+
+Write $\sigma(m)=2^e s$ with $s$ odd. If $F(m)\mid F(\sigma(m))$, then $s=m$ or $s/m\ge5/3$. For $m>1$, $\sigma(m)>m$, so the first case gives $\sigma(m)/m=2^e\ge2$. It follows that \emph{every odd $m>1$ of abundancy $\sigma(m)/m<5/3$ satisfies the conjecture}. In particular this includes all odd prime powers $p^a$, since $\sigma(p^a)/p^a<p/(p-1)\le3/2$.
+
+\newpage
+\section{Restricting the quotient when two primes occur}
+Let $m=p^a q^b$ with $p<q$ odd primes and $a,b\ge1$. Comparing each finite geometric sum with its infinite sum gives
+\begin{equation}\label{eq:ab}
+  1<\frac{\sigma(m)}{m}<\frac{p}{p-1}\frac{q}{q-1}\le\frac{15}{8}<2.
+\end{equation}
+Suppose $F(m)\mid F(\sigma(m))$. The odd part $s$ of $\sigma(m)$ is at least $m$ by Theorem~\ref{th:gap}, so \eqref{eq:ab} forces $s=\sigma(m)$. If $p\ge5$, the middle product is at most $(5/4)^2<5/3$. If $q\ge11$, it is at most $(3/2)(11/10)<5/3$. The low-abundancy result therefore leaves only
+\[
+                    \{p,q\}=\{3,5\}\quad\text{or}\quad\{3,7\}.
+\]
+All prime divisors of $M=F(m)$ now belong to $\{2,3,5\}$, since the three prime weights are $4,12,30$. Write $F(s)=kM$. Then
+\[
+                   1<H(k)=(s/m)^2<225/64.
+\]
+The integer $k$ is prime, since a product of two integers greater than one has weight at least $(25/9)^2$.
+
+\begin{lemma}\label{lem:top}
+If $F(s)=kM$ with $k$ prime and every prime divisor of $M$ at most $k$, then $k^+-1\mid M$.
+\end{lemma}
+\begin{proof}
+Some prime $z\mid s$ has $k\mid F(z)$. It is odd. Every prime divisor of $(z-1)z^-$ is at most $z^-$, so $k\le z^-$. Conversely $z^-\mid F(s)$ and every prime in $F(s)$ is at most $k$. Thus $z^-=k$ and $z=k^+$. Cancelling $k$ from $F(z)=k(k^+-1)\mid kM$ proves the assertion.
+\end{proof}
+Suppose $k\ge17$. Put $P=k^+$, $t=(P-1)/2$. Then $t\ge9$ and $t\mid M$ by Lemma~\ref{lem:top}. We claim that $3H(t)\le t^2$. Indeed, if $3\mid t$ or $5\mid t$ use
+\[
+         H(3)=25/9\le 3^2/3,\qquad H(5)=147/25\le 5^2/3.
+\]
+Otherwise $t$ is a power of $2$ and $16\mid t$. Here $H(16)=81\le16^2/3$. In each case write $t=du$ with $d=3,5$, or $16$. Since $H(u)\le u^2$ for every $u\ge1$ by Lemma~\ref{lem:bounds}, multiplication proves the claim. Now \eqref{eq:rec} gives $H(k)\ge(P/t)^2>4$, contradicting $H(k)<225/64$.
+
+\newpage
+\section{The six small primes}
+Applying \eqref{eq:rec} to the remaining primes gives the complete table
+\[
+\begin{array}{c|rrrrrr}
+ k&2&3&5&7&11&13\\ \hline
+ H(k)&3&25/9&147/25&3025/441&169/25&289/81.
+\end{array}
+\]
+The value $3$ is not a rational square. The last four entries exceed $225/64$. This leaves $k=3$ and $s/m=5/3$, hence $5\mid\sigma(m)$.
+
+For $p=3,5,7$, let $u_j=\sigma(p^j)$. The recurrence $u_0=1$, $u_{j+1}=pu_j+1$ gives the following cycles modulo $10$.
+\[
+\begin{array}{c|l}
+ p&u_0,u_1,u_2,\ldots\pmod {10}\\ \hline
+ 3&1,4,3,0,1,\ldots\\
+ 5&1,6,1,6,\ldots\\
+ 7&1,8,7,0,1,\ldots
+\end{array}
+\]
+An odd divisor sum in any of these rows is coprime to $5$. Both factors of $s=\sigma(p^a)\sigma(q^b)$ are odd. Their product therefore contradicts $5\mid s$. Together with the prime-power case, this proves Theorem~\ref{th:main}.
+
+\paragraph{The remaining question.}
+Any exceptional index must have at least three distinct prime factors. Its shifted input must have abundancy at least $5/3$. An odd perfect number $m$ would give $F(\sigma(m))=F(2m)=F(m)$ and hence an exception. Whether any exception exists remains open.
+
+\paragraph{Sources and verification.}\raggedright
+Antti Karttunen introduced the functions and the question in \seq{A353791}, \seq{A353793} and \seq{A353794} in May 2022. The ratio $5/3$ also occurs in classical work on abundancy. P. A. Weiner proved that $\sigma(m)/m=5/3$ implies $5m$ is an odd perfect number (\href{https://www.jstor.org/stable/2690980}{\emph{Math. Mag.} 73 (2000), 307--310, Theorem 3}). The argument above excludes that ratio in the two-prime case by a residue computation. Peter Munn and Antti Karttunen discuss the same classical ratio in \seq{A388012}. The earlier companion paper proves a density-one result for the original indices.
+
+The \href{https://github.com/jarik1999/math-proofs/tree/research/a353794-prime-support/proofs/oeis-a353794}{public project} contains both papers, the Lean source \texttt{Abundancy.lean}, the axiom audit, and instructions for replaying the proofs. The theorem \texttt{A353794\_at\_most\_two} uses the number of distinct prime factors of the original index. The paper and formalization were prepared with OpenAI Codex.
+\end{document}

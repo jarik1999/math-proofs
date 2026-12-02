@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={All divisibility ratios below three and the three-prime case of OEIS A353794},pdfauthor={Jarik Karsten},pdfkeywords={OEIS A353794, A353793, A353791, abundancy index, prime shift, Lean}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\oddpart}{\operatorname{oddpart}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{All divisibility ratios below three and the\\three-prime case of OEIS A353794}
+\author{\href{https://github.com/jarik1999}{Jarik Karsten}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Karttunen's multiplicative function $F$, we classify exactly the ratios $b/a<3$ of positive odd integers for which $F(a)$ divides $F(b)$. There are six, including $1$. As a consequence, Karttunen's divisibility conjecture holds at every index with at most three distinct prime factors, for all exponents. Lean verifies both assertions, including the finite interval argument for the last three divisor-sum equations.
+\end{abstract}
+\section{Two odd inputs}
+Let $p^+$ be the next prime after $p$, and $p^-$ the preceding prime for $p>2$. The completely multiplicative functions $S$ and $F$ are defined by
+\[
+ S(p)=p^+,\qquad F(2)=1,\qquad F(p)=(p-1)p^-\quad(p>2).
+\]
+At index $n$, the two terms that Antti Karttunen compares in \href{https://oeis.org/A353794}{OEIS A353794} are $F(m)$ and $F(\sigma(m))$, where $m=S(n)$ and $\sigma$ is the sum of the positive divisors. The map $S$ ranges over the positive odd integers and preserves the number of distinct prime factors.
+
+\begin{theorem}\label{th:rat}
+For positive odd integers $a,b$ with $b<3a$, one has
+\[
+ F(a)\mid F(b)\quad\Longleftrightarrow\quad
+ \frac ba\in\left\{1,\frac53,\frac{17}{9},\frac{13}{5},\frac{55}{21},\frac{25}{9}\right\}.
+\]
+\end{theorem}
+For example $F(9)=16$ and $F(17)=208=13\cdot16$. Multiplying both inputs by the same odd integer preserves this quotient. The theorem says precisely which other reduced fractions can arise below $3$.
+
+\begin{theorem}\label{th:three}
+For every $n>1$ having at most three distinct prime factors,
+\[
+                    F(S(n))\nmid F(\sigma(S(n))).
+\]
+\end{theorem}
+The general conjecture remains open. All the bounds here concern the original indices or ratios. There is no upper bound on the size of $n$.
+
+\newpage
+\section{Two finite lists with an inductive proof}
+We use the rational weight from the companion paper. It is completely multiplicative, $H(2)=3$, and for an odd prime $r$ it satisfies
+\[
+             P=r^+,\qquad t=(P-1)/2,\qquad H(r)=P^2/(3H(t)).
+\]
+Bertrand's postulate gives $t<r$ and $P\le2r$. The companion proves $1\le H(n)\le n^2$ for $n\ge1$ and $H(F(a))=a^2$ for odd $a$. Thus a quotient $F(b)=kF(a)$ forces $H(k)=(b/a)^2$.
+
+\begin{lemma}\label{lem:lists}
+The positive $n$ with $H(n)\le9$ form the list $L$ below. Those with $27H(n)>4n^2$ form the list $U$.
+\[
+\begin{aligned}
+ L&=\{1,2,3,4,5,6,7,9,11,13\},\\
+ U&=\{1,2,3,4,5,6,8,10,12,16,32,64\}.
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Prove necessity for both lists by strong induction. The values at $1,2$ are immediate. For an odd prime $r$, if $H(r)\le9$ then $27H(t)\ge P^2>4t^2$, so $t\in U$. The primes $P=2t+1$ from this list have predecessors $2,3,5,7,11,13$, all in $L$. Conversely, if $27H(r)>4r^2$, the recursion and $P\le2r$ imply $H(t)<9$, so $t\in L$. The possible predecessors are $2,3,5,7,11,17,19$. Of these, only $2,3,5$ pass $27H(r)>4r^2$.
+
+For $n=uv$ with $u,v>1$, $H(n)\le9$ implies $u,v\in L$ since all weights are at least $1$. Likewise $H(n)/n^2>4/27$ implies $u,v\in U$, since each normalized factor is at most $1$. Multiplication of the finite lists gives the following possible unordered factor pairs, grouped by the smaller factor.
+\[
+\begin{array}{c|c|l}
+ \text{test}&u&\text{possible }v\\ \hline
+ H(uv)\le9 &2&2,3\\
+ &3&3\\ \hline
+ 27H(uv)>4(uv)^2 &2&2,3,4,5,6,8,16,32\\
+ &3&4\\ &4&4,8,16\\ &8&8
+\end{array}
+\]
+All products belong to the claimed list. For the finite arithmetic and the reverse inclusions, the prime weights needed are
+\[
+\begin{array}{c|rrrrrrrr}
+ r&2&3&5&7&11&13&17&19\\ \hline
+ H(r)&3&25/9&147/25&3025/441&169/25&289/81&9747/625&13225/507 .
+\end{array}
+\]
+Each entry follows from the prime recursion. This completes the induction.
+\end{proof}
+
+\newpage
+For $k\in L$ the rational squares $H(k)<9$ occur at $k=1,3,7,9,11,13$. Their positive square roots give the six fractions in Theorem~\ref{th:rat}. Conversely, direct evaluation at the reduced numerator and denominator gives the following quotients.
+\[
+\begin{array}{c|rrrrrr}
+ u/v&1&5/3&17/9&13/5&55/21&25/9\\ \hline
+ F(u)/F(v)&1&3&13&11&7&9.
+\end{array}
+\]
+Complete multiplicativity preserves these quotients on multiplying both inputs by the same positive integer. This proves Theorem~\ref{th:rat}.
+
+\section{Which divisor sums can be exceptional?}
+Put $I(m)=\sigma(m)/m$ for the ordinary abundancy. For odd $m>1$ with $I(m)<13/5$, Theorem~\ref{th:rat} gives the exact test
+\begin{equation}\label{eq:ordinary}
+ F(m)\mid F(\sigma(m))\quad\Longleftrightarrow\quad
+                 I(m)\in\{5/3,17/9,2\}.
+\end{equation}
+Indeed, write $\sigma(m)=2^e s$ with $s$ odd. Then $F(\sigma(m))=F(s)$ and $s/m<3$. If $e=0$ we have $I(m)>1$ and the list leaves $5/3$ and $17/9$. If $e>0$, the only possible $s/m$ is $1$, forcing $I(m)=2$. Conversely $F(2)=1$ handles $I(m)=2$, and the first two proper fractions in the table give the other two cases.
+
+The companion proves Theorem~\ref{th:three} for one or two distinct primes. Consider $m=p^a q^b r^c$ with $p<q<r$ odd primes and positive exponents. Since $I(p^a)=1+p^{-1}+\cdots+p^{-a}<p/(p-1)$, we have
+\[
+  I(m)<\frac p{p-1}\frac q{q-1}\frac r{r-1}\le\frac{35}{16}<\frac{13}{5}.
+\]
+If $p\ge5$ the upper bound improves to $(5/4)(7/6)(11/10)=77/48<5/3$. Thus an exception requires $p=3$.
+
+Suppose $r\ge136$. Then $I(m)<(3/2)(5/4)(136/135)=17/9$, leaving only $I(m)=5/3$. If $q\ge11$, the upper bound becomes $(3/2)(11/10)(136/135)<5/3$. Hence $q=5$ or $7$. Now $3\sigma(m)=5m$ makes $\sigma(m)$ odd. A prime factor with exponent one would contribute the even divisor sum $p+1$, so $a,b\ge2$. But
+\[
+          I(m)\ge I(3^2)I(7^2)=\frac{13}{9}\frac{57}{49}>\frac53.
+\]
+All potential exceptions have therefore been reduced to $m=3^a q^b r^c$ with $5\le q<r<136$. There are 435 prime pairs. The exponents remain unrestricted.
+
+\newpage
+\section{An interval proof for all exponents}
+For a fixed base $p$ write $J_p(d)=1+p^{-1}+\cdots+p^{-d}$. For an exponent fixed at $d$, its factor in $I(m)$ is exactly $J_p(d)$. For any exponent at least $d$, its factor lies in
+\[
+                          [J_p(d),\ p/(p-1)).
+\]
+Start with the three exponents at least $1$. Multiply the lower and upper endpoints of the three intervals. The upper endpoint of the product is open whenever any exponent is still variable. If the target is outside the product interval, every exponent triple represented by it is excluded.
+
+Otherwise choose the interval with the largest upper-to-lower ratio, breaking ties left to right. Split its exponents into the singleton $d$ and the entire tail $d+1,d+2,\ldots$. The two children cover the parent's exponents. The following counts use exact rational arithmetic.
+\[
+\begin{array}{c|r|r|r}
+ I(m)&\text{initial prime pairs}&\text{intervals tested}&\text{maximum split depth}\\ \hline
+ 5/3&435&877&11\\
+ 17/9&435&839&13\\
+ 2&435&467&7
+\end{array}
+\]
+Every leaf excludes its target. Lean proves that a successful check excludes every exponent triple in the interval, then verifies the checks for all three targets in its kernel. The separate Python script evaluates $J_p(d)=(p^{d+1}-1)/((p-1)p^d)$ and reproduces the counts. This proves Theorem~\ref{th:three}.
+
+\paragraph{Earlier results.}
+Karttunen posed the original question in May 2022. Two of the three ordinary abundancy equations have stronger classical obstructions. P. A. Weiner proved that $I(m)=5/3$ implies $5m$ is an odd perfect number. P. P. Nielsen proved that an odd perfect number needs at least ten distinct primes. These results already exclude $I(m)=5/3$ and $I(m)=2$ in the three-prime case. The exact list of transform ratios on page 1 explains why these equations arise here. See \href{https://www.jstor.org/stable/2690980}{Weiner, \emph{Math. Mag.} 73 (2000), Theorem 3}, and \href{https://www.ams.org/journals/mcom/2015-84-295/S0025-5718-2015-02941-X/}{Nielsen, \emph{Math. Comp.} 84 (2015), 2549--2567}.
+
+\paragraph{Proof files.}\raggedright
+The \href{https://github.com/jarik1999/math-proofs/tree/research/a353794-prime-support/proofs/oeis-a353794}{public project} contains the companion paper on the sharp $5/3$ gap, the proof module \texttt{Abundancy.lean}, the auxiliary script \texttt{check\_three.py} and the verification record. The principal Lean declarations are \texttt{divisibility\_below\_three}, \texttt{abundancy\_below\_thirteen\_fifths} and \texttt{A353794\_at\_most\_three}. Prepared with OpenAI Codex.
+\end{document}

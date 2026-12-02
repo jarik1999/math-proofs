@@ -60,3 +60,7 @@ mkdir -p proofs
 cp ../math-proofs/proofs/oeis-a366417.lean proofs/oeis-a366417.lean
 tools/oma.sh check oeis-a366417
 ```
+
+## OEIS A353794 · Four-prime indices and density in Karttunen's conjecture
+
+The divisibility conjecture holds for every index greater than one with at most four distinct prime factors, and for every odd index greater than one with at most eleven distinct prime factors. Both conclusions allow arbitrary exponents. It also holds at every squarefree index greater than one, and the proportion of exceptions tends to zero. The new paper classifies all six possible ratios below three between odd inputs whose transforms divide one another. The universal question remains open. [One-page four-prime paper and odd-index corollary](proofs/oeis-a353794/four-primes.pdf) · [Kernel-verified three-prime paper](proofs/oeis-a353794/three-primes.pdf) · [Sharp-gap companion](proofs/oeis-a353794/abundancy-gap.pdf) · [Density paper](proofs/oeis-a353794/density.pdf) · [Lean verification](proofs/oeis-a353794/VERIFICATION.md) · [Prior work](proofs/oeis-a353794/PRIOR-WORK.md)
