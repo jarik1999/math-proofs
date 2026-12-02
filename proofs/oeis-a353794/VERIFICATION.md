@@ -1,0 +1,53 @@
+# Verification of the density theorem
+
+Verified on 2 December 2026 with Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, on arm64 macOS. The project pins mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. The build used the pinned package sources and cached mathlib objects. [Toolchain](lean-toolchain) · [Dependency manifest](lake-manifest.json)
+
+## Reproduce the formal proof
+
+From this directory, with the pinned Lean toolchain installed, run the following commands. The first command obtains precompiled mathlib dependencies for a fresh checkout.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v PrimeSupport
+lake env lean --run Replay.lean
+```
+
+`lake build` compiled the proof. The axiom audit reported exactly `propext`, `Classical.choice`, and `Quot.sound` for each of the six theorems below. Lean's `leanchecker` replayed the module against its imports. The separate replay tool then collected all 14,155 declarations in the six theorems' dependency closure, checked the axiom allowlist, replayed that closure into an empty Lean kernel environment, and compared each resulting theorem type with the original. All six passed. Both replay checks use Lean's own kernel. [Axiom audit](Audit.lean) · [Dependency replay](Replay.lean)
+
+| Declaration in `PrimeSupport` | What it checks |
+| --- | --- |
+| `support_obstruction` | A prime dividing the first input whose size exceeds every prime factor of the second input prevents divisibility of their transformed values, provided it is odd. |
+| `A353794_squarefree` | Nondivisibility for every squarefree original index n > 1. |
+| `repeated_prime_bound` | Bounding the divisor sums from repeated factors in an exceptional index bounds every input prime. |
+| `large_square_divisor` | For every K, sufficiently large exceptions have a divisor d² with d > K. |
+| `count_bound` | For every K ≥ 1 there is a B with E(X) ≤ B + X/K for all X. |
+| `density_zero` | The real sequence E(X)/X converges to zero as X tends to infinity. |
+
+`shift` sends the prime at each position to the next one and preserves exponents. `F` is the prime-factor product in A353791. `σ 1` is mathlib's sum of positive divisors. `Exception` compares `F (shift n)` with `F (σ 1 (shift n))` at n > 1. `exceptionCount` counts this predicate on the integers from 1 through X. The proof module contains no `sorry`, `admit`, `native_decide`, `unsafe`, or added axioms. [Definitions and proofs](PrimeSupport.lean)
+
+## Independent finite computation
+
+Write m = S(n) = C u, where C contains the entire power pᵉ for each repeated prime, and u is squarefree and coprime to C. At C = 1 the squarefree theorem applies. The Python checker treated every odd C with 1 < C ≤ 10¹² and all its squarefree completions. Its output was
+
+```text
+bound=1000000000000 nontrivial_odd_cores=799137 exceptional_completions=0
+```
+
+For a small run use `python check_cores.py 100000`. The full command below used Python and SymPy 1.14.0 with integer arithmetic. A separate implementation using Z3's Boolean linear inequalities returned the same count and no timeouts. The Lean theorems above are independent of both runs. [Reproducible checker](check_cores.py)
+
+```sh
+python -m pip install sympy==1.14.0
+python check_cores.py 1000000000000
+```
+
+### Why a search with unbounded squarefree completions terminates
+
+For an integer a > 0 write vᵣ(a) for the exponent of r in a. Track the vector of exponents in the rational number F(σ(C))/F(C), keeping negative entries. Including an optional prime p changes this vector by the exponents in F(p + 1)/F(p). These changes add because σ is multiplicative on coprime inputs and F is completely multiplicative. All final exponents must be nonnegative.
+
+The greatest nonzero coordinate in the change for p is its predecessor prime r, and the change there is negative. Indeed, F(p) has the factor r, and every prime factor of F(p + 1) is strictly smaller than r. This last fact follows because each prime dividing p + 1 is at most r, and its weight has only smaller prime factors. A change with no positive coordinate can be discarded from any successful completion.
+
+Start with the positive coordinates of the vector for C. For each such r, consider the optional prime immediately after r. If it is allowed and has positive changes, add those coordinates and repeat. Each step goes to smaller primes, so the resulting list is finite. It contains every useful prime in any successful completion after discarding changes with no gains. To see this, consider the largest omitted prime p of such a completion. Its loss at r must be supplied either by C or by another optional prime with a positive change at r. Any such supplier is larger than p and has already been included in the list. Either possibility would have put p on the list, a contradiction.
+
+The checker branches on inclusion and exclusion of the resulting primes. It discards a branch whenever a negative coordinate would stay negative even after adding every positive contribution still available. Every odd C with no prime of exponent one has a unique representation a²b³ with b squarefree. For an odd exponent at least three, put one copy of the prime in b and halve the remaining even exponent for a. This gives an exact enumeration using integer square and cube roots.

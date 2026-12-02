@@ -60,3 +60,7 @@ mkdir -p proofs
 cp ../math-proofs/proofs/oeis-a366417.lean proofs/oeis-a366417.lean
 tools/oma.sh check oeis-a366417
 ```
+
+## OEIS A353794 · A density-one result for Karttunen's conjecture
+
+The divisibility conjecture holds for every squarefree index greater than one. Among all positive indices up to X, the proportion that could violate it tends to zero. The universal question remains open. [Paper](proofs/oeis-a353794/density.pdf) · [Lean proof and verification](proofs/oeis-a353794/VERIFICATION.md) · [Prior work](proofs/oeis-a353794/PRIOR-WORK.md)
